@@ -4,14 +4,14 @@
     "concurso": 2473,
     "data": "26/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
+    "concursoEspecial": false,
     "dezenasOrdemSorteio": [
-      "07",
-      "11",
-      "16",
-      "20",
       "23",
       "41",
+      "07",
+      "16",
+      "11",
+      "20",
       "42"
     ],
     "dezenas": [
@@ -24,7 +24,7 @@
       "42"
     ],
     "trevos": [],
-    "timeCoracao": null,
+    "timeCoracao": "SAO JOSE /RS",
     "mesSorte": null,
     "premiacoes": [
       {

@@ -106,14 +106,16 @@
     "concurso": 410,
     "data": "25/11/2026",
     "local": "Espaço da Sorte em SAO PAULO, SP",
-    "concursoEspecial": true,
+    "concursoEspecial": false,
     "dezenasOrdemSorteio": [
-      "07",
-      "10",
-      "17",
       "19",
       "24",
-      "39"
+      "07",
+      "10",
+      "39",
+      "17",
+      "02",
+      "06"
     ],
     "dezenas": [
       "07",

@@ -75,15 +75,15 @@
     "concurso": 1357,
     "data": "26/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
+    "concursoEspecial": false,
     "dezenasOrdemSorteio": [
+      "17",
+      "08",
+      "26",
+      "28",
       "05",
       "06",
-      "08",
-      "17",
-      "20",
-      "26",
-      "28"
+      "20"
     ],
     "dezenas": [
       "05",
@@ -96,7 +96,7 @@
     ],
     "trevos": [],
     "timeCoracao": null,
-    "mesSorte": null,
+    "mesSorte": "Maio",
     "premiacoes": [
       {
         "descricao": "7 acertos",
