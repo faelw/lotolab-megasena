@@ -250,20 +250,50 @@ def deduplicar(jogos: list[dict]) -> list[dict]:
 # HTTP
 # =============================================================================
 
+# [FIX 11] Disjuntor por host. Quando a Caixa bloqueia o IP, ela bloqueia
+# TUDO: insistir 3x em cada um de milhares de concursos queima minutos de job
+# e enche o log. Depois de N falhas seguidas num host, paramos de chamar esse
+# host neste processo. Os outros seguem normais, e um 200 zera o contador.
+LIMITE_FALHAS_HOST = 5
+_falhas_host: dict[str, int] = {}
+_hosts_desistidos: set[str] = set()
+
+def _host(url: str) -> str:
+    try:
+        return url.split("/")[2]
+    except IndexError:
+        return url
+
+def host_desistido(url: str) -> bool:
+    return _host(url) in _hosts_desistidos
+
 def _get(url: str, verify: bool | str = VERIFY_SSL, raw: bool = False) -> Any | None:
-    """[FIX 5] Retry com backoff. [FIX 9] Erros logados, nunca engolidos."""
+    """[FIX 5] Retry com backoff. [FIX 9] Erros logados, nunca engolidos.
+    [FIX 11] Para de tentar um host que ja falhou demais."""
+    host = _host(url)
+    if host in _hosts_desistidos:
+        return None
+
     for tentativa in range(1, MAX_RETRIES + 1):
         try:
             r = SESSAO.get(url, timeout=TIMEOUT, verify=verify)
             if r.status_code == 200:
+                _falhas_host[host] = 0
                 return r.content if raw else r.json()
             if r.status_code == 404:
+                _falhas_host[host] = 0   # host saudavel, recurso inexistente
                 return None
             log.warning(f"! HTTP {r.status_code} em {url} ({tentativa}/{MAX_RETRIES})")
         except (requests.RequestException, ValueError) as erro:
             log.warning(f"! {type(erro).__name__} em {url} ({tentativa}/{MAX_RETRIES}): {erro}")
         if tentativa < MAX_RETRIES:
             time.sleep(RETRY_DELAY * tentativa)
+
+    _falhas_host[host] = _falhas_host.get(host, 0) + 1
+    if _falhas_host[host] >= LIMITE_FALHAS_HOST:
+        _hosts_desistidos.add(host)
+        log.warning(f"! {host} falhou {_falhas_host[host]}x seguidas - "
+                    "desistindo deste host pelo resto da execucao")
     return None
 
 # =============================================================================
@@ -629,6 +659,9 @@ def atualizar() -> int:
         log.info(f"~ {len(incompletos)} concurso(s) sem premiacao; "
                  f"completando ate {MAX_REPAROS} neste run")
         for i in sorted(incompletos, reverse=True)[:MAX_REPAROS]:
+            if host_desistido(CAIXA_URL) and all(host_desistido(b) for b in ESPELHOS_API):
+                log.info("~ Nenhuma fonte de premiacao disponivel - parando o reparo")
+                break
             nova = buscar_jogo_caixa(int(banco[i]["concurso"]))
             if nova and (nova.get("premiacoes") or []):
                 banco[i] = nova
