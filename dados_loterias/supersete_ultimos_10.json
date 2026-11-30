@@ -65,8 +65,7 @@
     "concurso": 925,
     "data": "23/11/2026",
     "local": "Espaço da Sorte em SAO PAULO, SP",
-    "concursoEspecial": false,
-    "dezenasOrdemSorteio": [
+    "dezenas": [
       "08",
       "03",
       "06",
@@ -75,7 +74,7 @@
       "03",
       "09"
     ],
-    "dezenas": [
+    "dezenasOrdemSorteio": [
       "08",
       "03",
       "06",
@@ -119,25 +118,15 @@
         "valorPremio": 6.0
       }
     ],
-    "estadosPremiados": [],
-    "observacao": "",
     "acumulou": true,
-    "proximoConcurso": 926,
-    "dataProximoConcurso": "25/11/2026",
-    "localGanhadores": [],
-    "valorArrecadado": 570822.0,
-    "valorAcumuladoConcurso_0_5": 0.0,
-    "valorAcumuladoConcursoEspecial": 0.0,
-    "valorAcumuladoProximoConcurso": 595753.47,
-    "valorEstimadoProximoConcurso": 700000.0
+    "fonte": "espelho-guto"
   },
   {
     "loteria": "supersete",
     "concurso": 924,
     "data": "18/11/2026",
     "local": "Espaço da Sorte em SAO PAULO, SP",
-    "concursoEspecial": false,
-    "dezenasOrdemSorteio": [
+    "dezenas": [
       "02",
       "07",
       "08",
@@ -146,7 +135,7 @@
       "04",
       "06"
     ],
-    "dezenas": [
+    "dezenasOrdemSorteio": [
       "02",
       "07",
       "08",
@@ -190,25 +179,15 @@
         "valorPremio": 6.0
       }
     ],
-    "estadosPremiados": [],
-    "observacao": "",
     "acumulou": true,
-    "proximoConcurso": 925,
-    "dataProximoConcurso": "23/11/2026",
-    "localGanhadores": [],
-    "valorArrecadado": 418806.0,
-    "valorAcumuladoConcurso_0_5": 0.0,
-    "valorAcumuladoConcursoEspecial": 0.0,
-    "valorAcumuladoProximoConcurso": 508499.6,
-    "valorEstimadoProximoConcurso": 650000.0
+    "fonte": "espelho-guto"
   },
   {
     "loteria": "supersete",
     "concurso": 923,
     "data": "16/11/2026",
     "local": "Espaço da Sorte em SAO PAULO, SP",
-    "concursoEspecial": false,
-    "dezenasOrdemSorteio": [
+    "dezenas": [
       "02",
       "04",
       "00",
@@ -217,7 +196,7 @@
       "04",
       "01"
     ],
-    "dezenas": [
+    "dezenasOrdemSorteio": [
       "02",
       "04",
       "00",
@@ -261,25 +240,15 @@
         "valorPremio": 6.0
       }
     ],
-    "estadosPremiados": [],
-    "observacao": "",
     "acumulou": true,
-    "proximoConcurso": 924,
-    "dataProximoConcurso": "18/11/2026",
-    "localGanhadores": [],
-    "valorArrecadado": 435132.0,
-    "valorAcumuladoConcurso_0_5": 0.0,
-    "valorAcumuladoConcursoEspecial": 0.0,
-    "valorAcumuladoProximoConcurso": 427698.35,
-    "valorEstimadoProximoConcurso": 550000.0
+    "fonte": "espelho-guto"
   },
   {
     "loteria": "supersete",
     "concurso": 922,
     "data": "13/11/2026",
     "local": "Espaço da Sorte em SAO PAULO, SP",
-    "concursoEspecial": false,
-    "dezenasOrdemSorteio": [
+    "dezenas": [
       "06",
       "09",
       "01",
@@ -288,7 +257,7 @@
       "02",
       "08"
     ],
-    "dezenas": [
+    "dezenasOrdemSorteio": [
       "06",
       "09",
       "01",
@@ -332,25 +301,15 @@
         "valorPremio": 6.0
       }
     ],
-    "estadosPremiados": [],
-    "observacao": "",
     "acumulou": true,
-    "proximoConcurso": 923,
-    "dataProximoConcurso": "16/11/2026",
-    "localGanhadores": [],
-    "valorArrecadado": 412446.0,
-    "valorAcumuladoConcurso_0_5": 0.0,
-    "valorAcumuladoConcursoEspecial": 0.0,
-    "valorAcumuladoProximoConcurso": 362925.38,
-    "valorEstimadoProximoConcurso": 450000.0
+    "fonte": "espelho-guto"
   },
   {
     "loteria": "supersete",
     "concurso": 921,
     "data": "11/11/2026",
     "local": "Espaço da Sorte em SAO PAULO, SP",
-    "concursoEspecial": false,
-    "dezenasOrdemSorteio": [
+    "dezenas": [
       "01",
       "01",
       "09",
@@ -359,7 +318,7 @@
       "06",
       "00"
     ],
-    "dezenas": [
+    "dezenasOrdemSorteio": [
       "01",
       "01",
       "09",
@@ -403,25 +362,15 @@
         "valorPremio": 6.0
       }
     ],
-    "estadosPremiados": [],
-    "observacao": "",
     "acumulou": true,
-    "proximoConcurso": 922,
-    "dataProximoConcurso": "13/11/2026",
-    "localGanhadores": [],
-    "valorArrecadado": 408390.0,
-    "valorAcumuladoConcurso_0_5": 0.0,
-    "valorAcumuladoConcursoEspecial": 0.0,
-    "valorAcumuladoProximoConcurso": 283227.61,
-    "valorEstimadoProximoConcurso": 350000.0
+    "fonte": "espelho-guto"
   },
   {
     "loteria": "supersete",
     "concurso": 920,
     "data": "09/11/2026",
     "local": "Espaço da Sorte em SAO PAULO, SP",
-    "concursoEspecial": false,
-    "dezenasOrdemSorteio": [
+    "dezenas": [
       "05",
       "08",
       "01",
@@ -430,7 +379,7 @@
       "02",
       "00"
     ],
-    "dezenas": [
+    "dezenasOrdemSorteio": [
       "05",
       "08",
       "01",
@@ -474,25 +423,15 @@
         "valorPremio": 6.0
       }
     ],
-    "estadosPremiados": [],
-    "observacao": "",
     "acumulou": true,
-    "proximoConcurso": 921,
-    "dataProximoConcurso": "11/11/2026",
-    "localGanhadores": [],
-    "valorArrecadado": 437877.0,
-    "valorAcumuladoConcurso_0_5": 0.0,
-    "valorAcumuladoConcursoEspecial": 0.0,
-    "valorAcumuladoProximoConcurso": 205545.39,
-    "valorEstimadoProximoConcurso": 300000.0
+    "fonte": "espelho-guto"
   },
   {
     "loteria": "supersete",
     "concurso": 919,
     "data": "06/11/2026",
     "local": "Espaço da Sorte em SAO PAULO, SP",
-    "concursoEspecial": false,
-    "dezenasOrdemSorteio": [
+    "dezenas": [
       "03",
       "01",
       "09",
@@ -501,7 +440,7 @@
       "02",
       "02"
     ],
-    "dezenas": [
+    "dezenasOrdemSorteio": [
       "03",
       "01",
       "09",
@@ -545,25 +484,15 @@
         "valorPremio": 6.0
       }
     ],
-    "estadosPremiados": [],
-    "observacao": "",
     "acumulou": true,
-    "proximoConcurso": 920,
-    "dataProximoConcurso": "09/11/2026",
-    "localGanhadores": [],
-    "valorArrecadado": 396732.0,
-    "valorAcumuladoConcurso_0_5": 0.0,
-    "valorAcumuladoConcursoEspecial": 0.0,
-    "valorAcumuladoProximoConcurso": 139324.75,
-    "valorEstimadoProximoConcurso": 250000.0
+    "fonte": "espelho-guto"
   },
   {
     "loteria": "supersete",
     "concurso": 918,
     "data": "04/11/2026",
     "local": "Espaço da Sorte em SAO PAULO, SP",
-    "concursoEspecial": false,
-    "dezenasOrdemSorteio": [
+    "dezenas": [
       "00",
       "05",
       "00",
@@ -572,7 +501,7 @@
       "04",
       "01"
     ],
-    "dezenas": [
+    "dezenasOrdemSorteio": [
       "00",
       "05",
       "00",
@@ -616,25 +545,15 @@
         "valorPremio": 6.0
       }
     ],
-    "estadosPremiados": [],
-    "observacao": "",
     "acumulou": true,
-    "proximoConcurso": 919,
-    "dataProximoConcurso": "06/11/2026",
-    "localGanhadores": [],
-    "valorArrecadado": 531552.0,
-    "valorAcumuladoConcurso_0_5": 0.0,
-    "valorAcumuladoConcursoEspecial": 0.0,
-    "valorAcumuladoProximoConcurso": 79625.38,
-    "valorEstimadoProximoConcurso": 200000.0
+    "fonte": "espelho-guto"
   },
   {
     "loteria": "supersete",
     "concurso": 917,
     "data": "30/10/2026",
     "local": "Espaço da Sorte em SAO PAULO, SP",
-    "concursoEspecial": false,
-    "dezenasOrdemSorteio": [
+    "dezenas": [
       "01",
       "09",
       "02",
@@ -643,7 +562,7 @@
       "06",
       "05"
     ],
-    "dezenas": [
+    "dezenasOrdemSorteio": [
       "01",
       "09",
       "02",
@@ -687,25 +606,7 @@
         "valorPremio": 6.0
       }
     ],
-    "estadosPremiados": [],
-    "observacao": "",
     "acumulou": false,
-    "proximoConcurso": 918,
-    "dataProximoConcurso": "04/11/2026",
-    "localGanhadores": [
-      {
-        "ganhadores": 1,
-        "municipio": "DEODAPOLIS",
-        "nomeFatansiaUL": "",
-        "serie": "",
-        "posicao": 1,
-        "uf": "MS"
-      }
-    ],
-    "valorArrecadado": 1653846.0,
-    "valorAcumuladoConcurso_0_5": 0.0,
-    "valorAcumuladoConcursoEspecial": 0.0,
-    "valorAcumuladoProximoConcurso": 0.0,
-    "valorEstimadoProximoConcurso": 100000.0
+    "fonte": "espelho-guto"
   }
 ]
