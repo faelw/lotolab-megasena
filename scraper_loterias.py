@@ -1,24 +1,15 @@
 """
 ===============================================================================
-SCRAPER LOTERIAS - formato Legacy (LotoLab)
+SYNC LOTERIAS - LotoLab Brasil  (v2: Multi-Fonte + Correcoes de Integridade)
 ===============================================================================
-Mesmo SCHEMA DE SAIDA da versao anterior (nada no app precisa mudar).
-O que muda e a robustez:
-
-  [FIX 1] Escrita atomica (.tmp + fsync + replace) - nunca deixa JSON truncado
-  [FIX 2] GUARDA ANTI-WIPE: recusa salvar se o banco encolher ou zerar
-  [FIX 3] Banco corrompido vira .bak e aborta, em vez de ser sobrescrito
-  [FIX 4] Lacunas no meio do historico sao detectadas (nao usa mais so o max)
-  [FIX 5] Retries com backoff + timeout realista (era 5s sem retry)
-  [FIX 6] Download em lote da Caixa: 1a execucao em 1 requisicao
-  [FIX 7] Espelhos como fallback quando a Caixa da 403
-  [FIX 8] Validacao de integridade (recusa sorteio com dezenas faltando)
-  [FIX 9] Zero `except:` nu - erros aparecem no log
-  [FIX 10] Multi-modalidade via variavel de ambiente LOTERIA
-
-Uso:
-    python scraper_loterias_legacy.py
-    LOTERIA=megasena python scraper_loterias_legacy.py
+Mudancas em relacao a v1:
+  [FIX 1] resumir() preserva mesSorte / timeCoracao / trevos / jogos
+  [FIX 2] Loteca tratada com schema proprio (nao tem listaDezenas)
+  [FIX 3] Lacunas no MEIO do historico sao detectadas e preenchidas
+  [FIX 4] Download em lote da Caixa (1 requisicao = historico completo)
+  [FIX 5] Cadeia de 4 fontes com adaptadores de schema
+  [FIX 6] Header Referer/Accept-Language (reduz 403 da Caixa)
+  [FIX 7] Alerta quando campo esperado vem vazio
 ===============================================================================
 """
 
@@ -30,10 +21,8 @@ import json
 import logging
 import os
 import re
-import shutil
-import sys
 import time
-from typing import Any
+from typing import Any, Callable
 
 import requests
 import urllib3
@@ -44,216 +33,190 @@ urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 # CONFIGURACAO
 # =============================================================================
 
-LOTERIA = os.getenv("LOTERIA", "lotofacil").strip().lower()
-OUT_DIR = os.getenv("OUT_DIR", "api")
+LOTERIAS = [
+    "megasena", "quina", "lotomania", "timemania", "duplasena",
+    "diadesorte", "supersete", "maismilionaria", "loteca",
+]
 
-FILE_DB = os.path.join(OUT_DIR, f"{LOTERIA}.json")
-FILE_COMPACT = os.path.join(OUT_DIR, f"{LOTERIA}_compacto.json")
-FILE_LATEST = os.path.join(OUT_DIR, f"{LOTERIA}_detalhada.json")
+CAIXA_URL = "https://servicebus2.caixa.gov.br/portaldeloterias/api"
+CAIXA_DOWNLOAD_URL = f"{CAIXA_URL}/resultados/download"
+OUTPUT_DIR = os.getenv("OUT_DIR", "dados_loterias")
 
-CAIXA_URL = f"https://servicebus2.caixa.gov.br/portaldeloterias/api/{LOTERIA}"
-CAIXA_DOWNLOAD_URL = "https://servicebus2.caixa.gov.br/portaldeloterias/api/resultados/download"
-
+# --- Espelhos (fallback quando a Caixa bloqueia/cai) -------------------------
+# 'schema' diz qual adaptador usar; 'nomes' traduz o slug interno p/ o da fonte.
 # ---------------------------------------------------------------------------
 # FONTES (verificadas em 30/11/2026)
-# A Caixa recusa IP de fora do Brasil (403). Runner do GitHub Actions fica
-# fora do Brasil -> por isso o sync para. Estas sao as fontes que sobraram.
+# A Caixa recusa IP de fora do Brasil (403). Na GitHub Actions o runner fica
+# fora do Brasil, entao as fontes abaixo e que sustentam o sync.
 #
 #   herokuapp          vivo, costuma ficar 1-2 concursos atras
-#   eitchtee (GitHub)  vivo, Action diaria 01:00 UTC (22:00 BRT, pos-sorteio)
-#   rjaugusto (GitHub) vivo, so Lotofacil, traz premiacoes
+#   eitchtee (GitHub)  vivo, Action diaria pos-sorteio, sem bloqueio de IP
 #
-# Removidos por estarem fora do ar ou abandonados:
+# Removidos por nao servirem mais:
 #   loterias-gutotech.herokuapp.com   fora do ar
-#   api.guidi.dev.br                  fora do ar
-#   maickon/free-apiloterias          parado no concurso 3657 (abr/2026)
-#   guilhermeasn/loteria.json         ultimo commit nov/2024
+#   loterias-caixa-gov.herokuapp.com  fora do ar
+#   api.guidi.dev.br                  so aceita IP do Brasil (mudanca 12/07/2026)
 # ---------------------------------------------------------------------------
 
-ESPELHOS_API = ["https://loteriascaixa-api.herokuapp.com/api"]
+ESPELHOS: list[dict] = [
+    {
+        "nome": "herokuapp",
+        "base": "https://loteriascaixa-api.herokuapp.com/api",
+        "schema": "guto",
+        "nomes": {},
+    },
+]
 
-# Datasets de historico completo servidos pelo raw.githubusercontent.com.
-# Vem sem premiacoes (ou com, no caso do rjaugusto); o reparo completa depois.
-DATASETS = [
+# Historico completo servido pelo raw.githubusercontent.com: 1 requisicao,
+# sem bloqueio geografico e sem rate limit relevante. Vem sem premiacoes.
+DATASETS: list[dict] = [
     {
         "nome": "eitchtee",
         "url": "https://raw.githubusercontent.com/eitchtee/loterias.json/main/data/{slug}.json",
-        "schema": "eitchtee",
-        "slugs": {
+        "nomes": {
             "megasena": "mega-sena", "duplasena": "dupla-sena",
             "diadesorte": "dia-de-sorte", "supersete": "super-sete",
             "maismilionaria": "mais-milionaria",
         },
-        "loterias": None,   # None = serve todas
-    },
-    {
-        "nome": "rjaugusto",
-        "url": "https://raw.githubusercontent.com/rjaugusto/lotofacil-dados/main/historico.json",
-        "schema": "rjaugusto",
-        "slugs": {},
-        "loterias": {"lotofacil"},
     },
 ]
 
-# Quantas dezenas o sorteio deve ter / maior faixa de acerto.
-PERFIL = {
-    "lotofacil":      {"dezenas": 15, "maior_acerto": 15},
-    "megasena":       {"dezenas": 6,  "maior_acerto": 6},
-    "quina":          {"dezenas": 5,  "maior_acerto": 5},
-    "lotomania":      {"dezenas": 20, "maior_acerto": 20},
-    "timemania":      {"dezenas": 7,  "maior_acerto": 7},
-    "duplasena":      {"dezenas": 6,  "maior_acerto": 6},
-    "diadesorte":     {"dezenas": 7,  "maior_acerto": 7},
-    "supersete":      {"dezenas": 7,  "maior_acerto": 7},
-    "maismilionaria": {"dezenas": 6,  "maior_acerto": 6},
-}
+# Nome da modalidade no endpoint de download em lote da Caixa.
+# Se um retornar 404, ajuste aqui (a Caixa usa o nome de exibicao).
 MODALIDADE_DOWNLOAD = {
-    "lotofacil": "Lotofácil", "megasena": "Mega-Sena", "quina": "Quina",
-    "lotomania": "Lotomania", "timemania": "Timemania", "duplasena": "Dupla-Sena",
-    "diadesorte": "Dia-de-Sorte", "supersete": "Super-Sete",
+    "megasena": "Mega-Sena",
+    "quina": "Quina",
+    "lotomania": "Lotomania",
+    "timemania": "Timemania",
+    "duplasena": "Dupla-Sena",
+    "diadesorte": "Dia-de-Sorte",
+    "supersete": "Super-Sete",
     "maismilionaria": "Mais-Milionaria",
+    "loteca": "Loteca",
 }
 
-QTD_DEZENAS = PERFIL.get(LOTERIA, {}).get("dezenas", 0)
-MAIOR_ACERTO = PERFIL.get(LOTERIA, {}).get("maior_acerto", 0)
+# Quantas dezenas cada modalidade deve ter (valida integridade). 0 = nao checa.
+DEZENAS_ESPERADAS = {
+    "megasena": 6, "quina": 5, "lotomania": 20, "timemania": 7,
+    "duplasena": 6, "diadesorte": 7, "supersete": 7, "maismilionaria": 6,
+    "loteca": 0,
+}
+
+# Modalidades sem dezenas sorteadas (schema proprio)
+SEM_DEZENAS = {"loteca"}
 
 HEADERS = {
-    "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                   "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36"),
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/140.0 Safari/537.36"
+    ),
     "Accept": "application/json,text/plain,*/*",
+    # [FIX 6] A Caixa checa origem; sem isso o 403 e mais frequente.
     "Accept-Language": "pt-BR,pt;q=0.9",
-    "Origin": "https://loterias.caixa.gov.br",
     "Referer": "https://loterias.caixa.gov.br/",
 }
 
-QTD_DETALHADA = 15      # quantos concursos vao no arquivo detalhado
-JANELA_REPARO = 3       # quantos concursos recentes revalidar
-MAX_LACUNAS = 200       # trava: nao vira maratona num unico run
-MAX_REPAROS = 30        # quantos registros sem premiacao completar por run
-TIMEOUT = 20            # era 5 - curto demais para a Caixa
 MAX_RETRIES = 3
 RETRY_DELAY = 1.5
-DELAY_REQ = 0.5
+REQUEST_TIMEOUT = 20
+DELAY_ENTRE_REQ = 0.50
 
-# Mantidos vazios para nao alterar o schema que o app ja consome.
-# Ligue so se o app souber ler esses campos preenchidos.
-INCLUIR_GANHADORES = os.getenv("INCLUIR_GANHADORES", "0") == "1"
+ULTIMOS_QTD = 10
+VALIDAR_10_NA_CAIXA = True
+USAR_FONTE_LOTE = True
+USAR_DOWNLOAD_LOTE = True       # [FIX 4] tenta o XLS/HTML completo primeiro
+PREENCHER_LACUNAS = True        # [FIX 3] varre buracos no meio do historico
+MAX_LACUNAS_POR_RUN = 300       # trava de seguranca: nao vira maratona
 
 # A Caixa serve servicebus2 com cadeia de certificado incompleta desde 2022.
-VERIFY_SSL: bool | str = False
-
-logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
-log = logging.getLogger(LOTERIA)
-
-SESSAO = requests.Session()
-SESSAO.headers.update(HEADERS)
+# Mantido False para preservar o comportamento que ja funciona na sua maquina.
+# Se quiser endurecer: baixe o .cer da Caixa e aponte VERIFY_CAIXA p/ o arquivo.
+VERIFY_CAIXA: bool | str = False
 
 # =============================================================================
-# IO ATOMICO
+# LOG
 # =============================================================================
 
-def _escrever_atomico(caminho: str, texto: str) -> None:
-    """[FIX 1] Grava em .tmp, sincroniza e so entao troca o arquivo.
-    Se o processo morrer no meio, o arquivo original fica intacto."""
-    os.makedirs(os.path.dirname(caminho) or ".", exist_ok=True)
-    tmp = caminho + ".tmp"
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(message)s",
+    handlers=[logging.StreamHandler(), logging.FileHandler("sync_loterias.log", encoding="utf-8")],
+)
+log = logging.getLogger(__name__)
+
+# =============================================================================
+# UTILITARIOS
+# =============================================================================
+
+def numero_concurso(valor: Any) -> int:
     try:
-        with open(tmp, "w", encoding="utf-8") as f:
-            f.write(texto)
-            f.flush()
-            os.fsync(f.fileno())
-        os.replace(tmp, caminho)
-    finally:
-        if os.path.exists(tmp):
+        if valor is None:
+            return 0
+        return int(float(str(valor).strip().replace(".", "")))
+    except (TypeError, ValueError):
+        return 0
+
+def ordenar_por_concurso(dados: list[dict]) -> list[dict]:
+    return sorted(dados, key=lambda x: numero_concurso(x.get("concurso")), reverse=True)
+
+def deduplicar_por_concurso(dados: list[dict]) -> list[dict]:
+    """Ordem de entrada e preservada em empates (sort estavel): o 1o ganha."""
+    resultado, vistos = [], set()
+    for item in ordenar_por_concurso(dados):
+        n = numero_concurso(item.get("concurso"))
+        if n > 0 and n not in vistos:
+            vistos.add(n)
+            resultado.append(item)
+    return resultado
+
+def ler_json(caminho: str) -> list:
+    if not os.path.exists(caminho) or os.path.getsize(caminho) == 0:
+        return []
+    try:
+        with open(caminho, "r", encoding="utf-8") as arquivo:
+            dados = json.load(arquivo)
+        return dados if isinstance(dados, list) else []
+    except (OSError, json.JSONDecodeError):
+        return []
+
+def salvar_json(caminho: str, dados: list, indent: int | None = None) -> bool:
+    os.makedirs(os.path.dirname(caminho) or OUTPUT_DIR, exist_ok=True)
+    temporario = caminho + ".tmp"
+    try:
+        with open(temporario, "w", encoding="utf-8") as arquivo:
+            json.dump(dados, arquivo, ensure_ascii=False, indent=indent)
+            arquivo.flush()
+            os.fsync(arquivo.fileno())
+        os.replace(temporario, caminho)
+        return True
+    except Exception as erro:
+        log.error(f"X Erro ao salvar {caminho}: {erro}")
+        if os.path.exists(temporario):
             try:
-                os.remove(tmp)
+                os.remove(temporario)
             except OSError:
                 pass
-
-def carregar_banco() -> tuple[list[dict], bool]:
-    """Devolve (banco, saudavel). saudavel=False se o arquivo existe mas esta ruim.
-    [FIX 3] Nao finge que um arquivo corrompido e um banco vazio."""
-    if not os.path.exists(FILE_DB) or os.path.getsize(FILE_DB) == 0:
-        return [], True
-    try:
-        with open(FILE_DB, "r", encoding="utf-8") as f:
-            dados = json.load(f)
-    except (OSError, json.JSONDecodeError) as erro:
-        log.error(f"X {FILE_DB} ilegivel: {erro}")
-        backup = FILE_DB + ".bak"
-        try:
-            shutil.copy2(FILE_DB, backup)
-            log.error(f"X Copia preservada em {backup}")
-        except OSError:
-            pass
-        return [], False
-    if not isinstance(dados, list):
-        log.error(f"X {FILE_DB} nao e uma lista")
-        return [], False
-    return [j for j in dados if isinstance(j, dict)], True
-
-# =============================================================================
-# SAVE COM GUARDA ANTI-WIPE
-# =============================================================================
-
-def salvar_arquivos(jogos: list[dict], qtd_anterior: int) -> bool:
-    """[FIX 2] A guarda que faltava: nunca publica um banco menor que o atual."""
-    jogos = deduplicar(jogos)
-
-    if not jogos:
-        log.error("X ABORTADO: banco vazio - os arquivos atuais foram preservados")
-        return False
-    if qtd_anterior and len(jogos) < qtd_anterior:
-        log.error(
-            f"X ABORTADO: banco encolheria de {qtd_anterior} para {len(jogos)} "
-            "concursos - os arquivos atuais foram preservados"
-        )
         return False
 
-    jogos.sort(key=lambda x: int(x["concurso"]))
-
-    # 1. Banco completo
-    _escrever_atomico(FILE_DB, json.dumps(jogos, separators=(",", ":")))
-
-    # 2. Compacto (so numeros)
-    compacto = []
-    for j in jogos:
-        try:
-            compacto.append({"c": int(j["concurso"]), "d": [int(d) for d in j["dezenas"]]})
-        except (TypeError, ValueError, KeyError) as erro:
-            log.warning(f"! Concurso {j.get('concurso')} fora do compacto: {erro}")
-    _escrever_atomico(FILE_COMPACT, json.dumps(compacto, separators=(",", ":")))
-
-    # 3. Detalhada (mais recente no topo)
-    detalhada = jogos[-QTD_DETALHADA:][::-1]
-    _escrever_atomico(FILE_LATEST, json.dumps(detalhada, indent=2, ensure_ascii=False))
-
-    log.info(f"OK Arquivos salvos. {len(jogos)} concursos. Ultimo: #{jogos[-1]['concurso']}")
-    return True
-
-def deduplicar(jogos: list[dict]) -> list[dict]:
-    """[FIX 4] Um registro por concurso; o mais completo ganha."""
-    melhor: dict[int, dict] = {}
-    for j in jogos:
-        try:
-            n = int(j["concurso"])
-        except (TypeError, ValueError, KeyError):
-            continue
-        if n <= 0:
-            continue
-        atual = melhor.get(n)
-        if atual is None or len(j.get("premiacoes") or []) > len(atual.get("premiacoes") or []):
-            melhor[n] = j
-    return [melhor[k] for k in sorted(melhor)]
+def _dz(valores: Any) -> list[str]:
+    """Normaliza lista de dezenas para strings de 2 digitos."""
+    if not isinstance(valores, list):
+        return []
+    saida = []
+    for v in valores:
+        s = str(v).strip()
+        if s:
+            saida.append(s.zfill(2))
+    return saida
 
 # =============================================================================
 # HTTP
 # =============================================================================
 
-# [FIX 11] Disjuntor por host. Quando a Caixa bloqueia o IP, ela bloqueia
-# TUDO: insistir 3x em cada um de milhares de concursos queima minutos de job
-# e enche o log. Depois de N falhas seguidas num host, paramos de chamar esse
-# host neste processo. Os outros seguem normais, e um 200 zera o contador.
+# Disjuntor por host. Quando a Caixa bloqueia o IP, ela bloqueia TUDO:
+# insistir 3x em cada concurso de 9 modalidades queima o timeout do job.
+# Depois de N falhas seguidas num host, paramos de chamar esse host.
 LIMITE_FALHAS_HOST = 5
 _falhas_host: dict[str, int] = {}
 _hosts_desistidos: set[str] = set()
@@ -267,25 +230,23 @@ def _host(url: str) -> str:
 def host_desistido(url: str) -> bool:
     return _host(url) in _hosts_desistidos
 
-def _get(url: str, verify: bool | str = VERIFY_SSL, raw: bool = False) -> Any | None:
-    """[FIX 5] Retry com backoff. [FIX 9] Erros logados, nunca engolidos.
-    [FIX 11] Para de tentar um host que ja falhou demais."""
+def get_com_retry(url: str, verify: bool | str = True, raw: bool = False) -> Any | None:
     host = _host(url)
     if host in _hosts_desistidos:
         return None
 
     for tentativa in range(1, MAX_RETRIES + 1):
         try:
-            r = SESSAO.get(url, timeout=TIMEOUT, verify=verify)
-            if r.status_code == 200:
+            resposta = requests.get(url, headers=HEADERS, timeout=REQUEST_TIMEOUT, verify=verify)
+            if resposta.status_code == 200:
                 _falhas_host[host] = 0
-                return r.content if raw else r.json()
-            if r.status_code == 404:
+                return resposta.content if raw else resposta.json()
+            if resposta.status_code == 404:
                 _falhas_host[host] = 0   # host saudavel, recurso inexistente
                 return None
-            log.warning(f"! HTTP {r.status_code} em {url} ({tentativa}/{MAX_RETRIES})")
-        except (requests.RequestException, ValueError) as erro:
-            log.warning(f"! {type(erro).__name__} em {url} ({tentativa}/{MAX_RETRIES}): {erro}")
+            log.warning(f"! HTTP {resposta.status_code} em {url} (tent. {tentativa}/{MAX_RETRIES})")
+        except Exception as erro:
+            log.warning(f"! Erro em {url}: {erro} (tent. {tentativa}/{MAX_RETRIES})")
         if tentativa < MAX_RETRIES:
             time.sleep(RETRY_DELAY * tentativa)
 
@@ -296,151 +257,283 @@ def _get(url: str, verify: bool | str = VERIFY_SSL, raw: bool = False) -> Any | 
                     "desistindo deste host pelo resto da execucao")
     return None
 
+def fetch_caixa(loteria: str, concurso: int | str = "") -> dict | None:
+    url = f"{CAIXA_URL}/{loteria}" if concurso == "" else f"{CAIXA_URL}/{loteria}/{concurso}"
+    dados = get_com_retry(url, verify=VERIFY_CAIXA)
+    return dados if isinstance(dados, dict) else None
+
 # =============================================================================
-# PARSE - SCHEMA DE SAIDA IDENTICO AO ANTERIOR
+# FORMATADORES / ADAPTADORES DE SCHEMA
 # =============================================================================
 
-def formatar_dezena(num: Any) -> str:
-    return str(num).zfill(2)
+def _premiacoes_caixa(dados: dict) -> list[dict]:
+    return [{
+        "descricao": p.get("descricaoFaixa", ""), "faixa": p.get("faixa", 0),
+        "ganhadores": p.get("numeroDeGanhadores", 0), "valorPremio": p.get("valorPremio", 0.0),
+    } for p in (dados.get("listaRateioPremio") or []) if isinstance(p, dict)]
 
-def _faixa(premio: dict) -> int:
-    """Faixa 1 = maior acerto. Usa o inteiro da API; senao deriva da descricao."""
-    bruto = premio.get("faixa")
-    if isinstance(bruto, int) and bruto > 0:
-        return bruto
-    descricao = str(premio.get("descricaoFaixa", ""))
-    achado = re.search(r"\d+", descricao)
-    if achado and MAIOR_ACERTO:
-        acertos = int(achado.group())
-        if 0 < acertos <= MAIOR_ACERTO:
-            return MAIOR_ACERTO - acertos + 1
-    return 0
+def _jogos_loteca(dados: dict) -> list[dict]:
+    """[FIX 2] A Loteca nao tem listaDezenas: tem 14 jogos de futebol.
+    A 'coluna' (1 / X / 2) e o que o apostador marca, entao derivamos dela."""
+    jogos = []
+    for j in (dados.get("listaResultadoEquipeEsportiva") or []):
+        if not isinstance(j, dict):
+            continue
+        p1, p2 = j.get("placarUm"), j.get("placarDois")
+        coluna = ""
+        if isinstance(p1, int) and isinstance(p2, int):
+            coluna = "1" if p1 > p2 else ("2" if p1 < p2 else "X")
+        jogos.append({
+            "jogo": j.get("numeroJogo", len(jogos) + 1),
+            "casa": j.get("nomeEquipeUm", ""), "visitante": j.get("nomeEquipeDois", ""),
+            "placar": [p1, p2], "coluna": coluna,
+        })
+    return sorted(jogos, key=lambda x: numero_concurso(x.get("jogo")))
 
-def parse_jogo_legacy(dados: Any) -> dict | None:
-    if not isinstance(dados, dict):
+def formatar_caixa(dados_caixa: dict, loteria: str) -> dict | None:
+    """Payload oficial da Caixa -> schema interno."""
+    if not isinstance(dados_caixa, dict):
         return None
-    try:
-        concurso = int(dados.get("numero") or dados.get("concurso") or 0)
-    except (TypeError, ValueError):
-        return None
+    concurso = numero_concurso(dados_caixa.get("numero"))
     if concurso <= 0:
         return None
 
-    raw_dezenas = dados.get("listaDezenas") or dados.get("dezenas") or []
-    if not isinstance(raw_dezenas, list):
-        return None
+    loc_str = dados_caixa.get("localSorteio", "")
+    mun_str = dados_caixa.get("nomeMunicipioUFSorteio", "")
+    dezenas = _dz(dados_caixa.get("listaDezenas"))
 
-    try:
-        dezenas_ints = sorted(int(d) for d in raw_dezenas)
-    except (TypeError, ValueError) as erro:
-        log.warning(f"! Concurso {concurso}: dezenas invalidas ({erro})")
-        return None
+    trevos = _dz(
+        dados_caixa.get("trevosSorteados")
+        or dados_caixa.get("trevos")
+        or dados_caixa.get("listaDezenasTrevos")
+        or dados_caixa.get("listaDezenas2")   # variante observada
+        or []
+    )
+    # Dupla Sena: 2o sorteio vem em listaDezenas2 (nao e trevo!)
+    segundo = _dz(dados_caixa.get("listaDezenas2")) if loteria == "duplasena" else []
+    if loteria == "duplasena":
+        trevos = []
 
-    # [FIX 8] Sorteio incompleto nao entra no banco.
-    if QTD_DEZENAS and len(dezenas_ints) != QTD_DEZENAS:
-        log.warning(f"! Concurso {concurso}: {len(dezenas_ints)} dezenas (esperado {QTD_DEZENAS}) - descartado")
-        return None
+    item = {
+        "loteria": loteria, "concurso": concurso, "data": dados_caixa.get("dataApuracao", ""),
+        "local": f"{loc_str} em {mun_str}" if loc_str and mun_str else loc_str,
+        "concursoEspecial": dados_caixa.get("indicadorConcursoEspecial") == 1,
+        "dezenasOrdemSorteio": dezenas,
+        # Super Sete e por coluna: a ordem E o resultado, nao ordenar.
+        "dezenas": dezenas if loteria == "supersete" else sorted(dezenas),
+        "trevos": trevos,
+        "timeCoracao": dados_caixa.get("nomeTimeCoracao"),
+        "mesSorte": dados_caixa.get("mesSorte"),
+        "premiacoes": _premiacoes_caixa(dados_caixa),
+        "estadosPremiados": [], "observacao": dados_caixa.get("observacao", ""),
+        "acumulou": dados_caixa.get("acumulado", False),
+        "proximoConcurso": dados_caixa.get("numeroConcursoProximo", 0),
+        "dataProximoConcurso": dados_caixa.get("dataProximoConcurso", ""),
+        "localGanhadores": [{
+            "ganhadores": g.get("ganhadores", 1), "municipio": g.get("municipio", ""),
+            "nomeFatansiaUL": "", "serie": "", "posicao": g.get("posicao", 1), "uf": g.get("uf", ""),
+        } for g in (dados_caixa.get("listaMunicipioUFGanhadores") or []) if isinstance(g, dict)],
+        "valorArrecadado": dados_caixa.get("valorArrecadado", 0.0),
+        "valorAcumuladoConcurso_0_5": dados_caixa.get("valorAcumuladoConcurso_0_5", 0.0),
+        "valorAcumuladoConcursoEspecial": dados_caixa.get("valorAcumuladoConcursoEspecial", 0.0),
+        "valorAcumuladoProximoConcurso": dados_caixa.get("valorAcumuladoProximoConcurso", 0.0),
+        "valorEstimadoProximoConcurso": dados_caixa.get("valorEstimadoProximoConcurso", 0.0),
+        "fonte": "caixa",
+    }
+    if segundo:
+        item["dezenas2"] = sorted(segundo)
+    if loteria == "loteca":
+        item["jogos"] = _jogos_loteca(dados_caixa)
+    return item
 
-    dezenas_fmt = [formatar_dezena(d) for d in dezenas_ints]
-    raw_ordem = dados.get("listaDezenasOrdemSorteio") or dados.get("dezenasOrdemSorteio") or raw_dezenas
-    if not isinstance(raw_ordem, list) or not raw_ordem:
-        raw_ordem = raw_dezenas
-    dezenas_ordem_fmt = [formatar_dezena(d) for d in raw_ordem]
-
-    premiacoes_fmt = []
-    lista_rateio = dados.get("listaRateioPremio") or dados.get("premiacoes") or []
-    for p in lista_rateio:
-        if not isinstance(p, dict):
-            continue
-        try:
-            premiacoes_fmt.append({
-                "descricao": p.get("descricaoFaixa", p.get("descricao", "")),
-                "faixa": _faixa(p),
-                "ganhadores": int(p.get("numeroDeGanhadores", p.get("ganhadores", 0)) or 0),
-                "valorPremio": float(p.get("valorPremio", 0.0) or 0.0),
-            })
-        except (TypeError, ValueError) as erro:
-            log.warning(f"! Concurso {concurso}: premiacao ignorada ({erro})")
-    premiacoes_fmt.sort(key=lambda x: x["faixa"])
-
-    local_sorteio = dados.get("localSorteio", "") or ""
-    municipio = dados.get("nomeMunicipioUFSorteio", "") or ""
-    local = f"{local_sorteio} em {municipio}" if local_sorteio and municipio else local_sorteio
-
-    ganhadores = []
-    if INCLUIR_GANHADORES:
-        for g in (dados.get("listaMunicipioUFGanhadores") or []):
-            if isinstance(g, dict):
-                ganhadores.append({
-                    "ganhadores": g.get("ganhadores", 1), "municipio": g.get("municipio", ""),
-                    "nomeFatansiaUL": "", "serie": "",
-                    "posicao": g.get("posicao", 1), "uf": g.get("uf", ""),
-                })
-
+def _adaptar_guto(item: dict, loteria: str) -> dict:
+    """Espelhos herokuapp/gutotech: schema quase identico ao interno."""
     return {
-        "loteria": LOTERIA,
-        "concurso": concurso,
-        "data": dados.get("dataApuracao", dados.get("data", "")),
-        "local": local.strip(),
-        "concursoEspecial": bool(dados.get("indicadorConcursoEspecial", False) == 1),
-        "dezenasOrdemSorteio": dezenas_ordem_fmt,
-        "dezenas": dezenas_fmt,
-        "trevos": [formatar_dezena(t) for t in (dados.get("trevosSorteados") or [])],
-        "timeCoracao": dados.get("nomeTimeCoracao"),
-        "mesSorte": dados.get("mesSorte"),
-        "premiacoes": premiacoes_fmt,
-        "estadosPremiados": [],
-        "observacao": dados.get("observacao", "") or "",
-        "acumulou": bool(dados.get("acumulado", False)),
-        "proximoConcurso": int(dados.get("numeroConcursoProximo", 0) or 0),
-        "dataProximoConcurso": dados.get("dataProximoConcurso", "") or "",
-        "localGanhadores": ganhadores,
-        "valorArrecadado": float(dados.get("valorArrecadado", 0.0) or 0.0),
-        "valorAcumuladoConcurso_0_5": float(dados.get("valorAcumuladoConcurso_0_5", 0.0) or 0.0),
-        "valorAcumuladoConcursoEspecial": float(dados.get("valorAcumuladoConcursoEspecial", 0.0) or 0.0),
-        "valorAcumuladoProximoConcurso": float(dados.get("valorAcumuladoProximoConcurso", 0.0) or 0.0),
-        "valorEstimadoProximoConcurso": float(dados.get("valorEstimadoProximoConcurso", 0.0) or 0.0),
+        "loteria": loteria,
+        "concurso": numero_concurso(item.get("concurso") or item.get("numero")),
+        "data": item.get("data", ""), "local": item.get("local", ""),
+        "dezenas": _dz(item.get("dezenas") or item.get("listaDezenas")),
+        "dezenasOrdemSorteio": _dz(item.get("dezenasOrdemSorteio")),
+        "trevos": _dz(item.get("trevos") or item.get("trevosSorteados")),
+        "timeCoracao": item.get("timeCoracao"), "mesSorte": item.get("mesSorte"),
+        "premiacoes": item.get("premiacoes") or [],
+        "acumulou": item.get("acumulou", False),
+        "fonte": "espelho-guto",
     }
 
-# =============================================================================
-# FONTES
-# =============================================================================
+def _adaptar_eitchtee(item: dict, loteria: str) -> dict:
+    """Dataset do GitHub. Schema enxuto: concurso, data, resultado (ints).
+    Nao traz premiacoes - o reparo dos recentes completa depois."""
+    base = {
+        "loteria": loteria,
+        "concurso": numero_concurso(item.get("concurso")),
+        "data": item.get("data", ""), "local": "",
+        "dezenas": _dz(item.get("resultado")),
+        "dezenasOrdemSorteio": _dz(item.get("resultado")),
+        "trevos": _dz(item.get("trevos")),
+        "timeCoracao": item.get("time_do_coracao"),
+        "mesSorte": item.get("mes_da_sorte") or item.get("mes_sorte"),
+        "premiacoes": [], "acumulou": item.get("acumulou", False),
+        "fonte": "dataset-eitchtee",
+    }
+    segundo = _dz(item.get("resultado_2"))
+    if segundo and loteria == "duplasena":
+        base["dezenas2"] = sorted(segundo)
+    return base
 
-def _slug(fonte: dict) -> str:
-    return fonte["slugs"].get(LOTERIA, LOTERIA)
+ADAPTADORES: dict[str, Callable[[dict, str], dict]] = {
+    "guto": _adaptar_guto, "eitchtee": _adaptar_eitchtee,
+}
 
-def _de_eitchtee(reg: Any) -> dict | None:
-    """Schema: {"concurso", "data", "resultado": [ints]} (+resultado_2, trevos,
-    time_do_coracao). Nao traz premiacoes."""
-    if not isinstance(reg, dict):
+def normalizar_item_generico(item: dict, loteria: str, schema: str = "guto") -> dict | None:
+    if not isinstance(item, dict):
         return None
-    return parse_jogo_legacy({
-        "numero": reg.get("concurso"),
-        "dataApuracao": reg.get("data", ""),
-        "listaDezenas": reg.get("resultado") or [],
-        "listaDezenas2": reg.get("resultado_2") or [],
-        "trevosSorteados": reg.get("trevos") or [],
-        "nomeTimeCoracao": reg.get("time_do_coracao"),
-        "mesSorte": reg.get("mes_da_sorte") or reg.get("mes_sorte"),
-        "listaRateioPremio": [],
-    })
-
-def _de_rjaugusto(reg: Any) -> dict | None:
-    """Schema proximo ao da Caixa e COM premiacoes."""
-    if not isinstance(reg, dict):
+    adaptado = ADAPTADORES.get(schema, _adaptar_guto)(item, loteria)
+    if adaptado["concurso"] <= 0:
         return None
-    return parse_jogo_legacy({
-        "numero": reg.get("numero") or reg.get("concurso"),
-        "dataApuracao": reg.get("dataApuracao") or reg.get("data", ""),
-        "listaDezenas": reg.get("dezenas") or reg.get("listaDezenas") or [],
-        "listaRateioPremio": reg.get("premiacoes") or [],
-        "acumulado": reg.get("acumulou", False),
-    })
+    if loteria != "supersete":
+        adaptado["dezenas"] = sorted(adaptado["dezenas"])
+    if not adaptado.get("dezenasOrdemSorteio"):
+        adaptado["dezenasOrdemSorteio"] = adaptado["dezenas"]
+    return adaptado
 
-CONVERSORES = {"eitchtee": _de_eitchtee, "rjaugusto": _de_rjaugusto}
+# =============================================================================
+# RESUMO E VALIDACAO
+# =============================================================================
 
-def _registros_do_dataset(bruto: Any) -> list:
-    """Aceita lista crua ou objeto com a lista dentro (ex.: {"historico":[...]})."""
+# [FIX 1] Campos que o historico resumido NAO pode perder.
+CAMPOS_RESUMO_EXTRA = ("trevos", "dezenas2", "mesSorte", "timeCoracao", "jogos")
+
+def resumir(jogo: dict) -> dict:
+    resumo = {
+        "concurso": numero_concurso(jogo.get("concurso")),
+        "data": jogo.get("data", ""),
+        "dezenas": jogo.get("dezenas", []),
+    }
+    for campo in CAMPOS_RESUMO_EXTRA:
+        valor = jogo.get(campo)
+        if valor:
+            resumo[campo] = valor
+    return resumo
+
+def validar(item: dict, loteria: str) -> bool:
+    """[FIX 7] Recusa registro incompleto em vez de gravar lixo silenciosamente."""
+    if not item or numero_concurso(item.get("concurso")) <= 0:
+        return False
+    c = item["concurso"]
+
+    if loteria in SEM_DEZENAS:
+        if not item.get("jogos"):
+            log.warning(f"! {loteria} #{c}: sem lista de jogos - descartado")
+            return False
+        return True
+
+    esperado = DEZENAS_ESPERADAS.get(loteria, 0)
+    dezenas = item.get("dezenas") or []
+    if esperado and len(dezenas) != esperado:
+        log.warning(f"! {loteria} #{c}: {len(dezenas)} dezenas (esperado {esperado}) - descartado")
+        return False
+    if loteria == "maismilionaria" and not item.get("trevos"):
+        log.warning(f"! maismilionaria #{c}: trevos vazios - campo da API pode ter mudado")
+    if loteria == "diadesorte" and not item.get("mesSorte"):
+        log.warning(f"! diadesorte #{c}: mesSorte vazio")
+    if loteria == "timemania" and not item.get("timeCoracao"):
+        log.warning(f"! timemania #{c}: timeCoracao vazio")
+    if loteria == "duplasena" and not item.get("dezenas2"):
+        log.warning(f"! duplasena #{c}: 2o sorteio ausente")
+    return True
+
+# =============================================================================
+# FONTE A: DOWNLOAD EM LOTE DA CAIXA  [FIX 4]
+# =============================================================================
+
+def _parse_tabela_caixa(conteudo: bytes, loteria: str) -> list[dict]:
+    """O endpoint /resultados/download serve uma tabela HTML (extensao .xls).
+    Extrai concurso, data e dezenas sem depender de pandas/openpyxl."""
+    try:
+        texto = conteudo.decode("utf-8", errors="replace")
+    except Exception:
+        return []
+
+    if "<" not in texto:  # pode vir como CSV separado por ;
+        return _parse_csv_caixa(texto, loteria)
+
+    linhas = re.findall(r"<tr[^>]*>(.*?)</tr>", texto, re.S | re.I)
+    registros: list[dict] = []
+    for linha in linhas:
+        celulas = [
+            re.sub(r"<[^>]+>", "", c).replace("&nbsp;", " ").strip()
+            for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", linha, re.S | re.I)
+        ]
+        if len(celulas) < 3:
+            continue
+        concurso = numero_concurso(celulas[0])
+        if concurso <= 0:
+            continue
+        data = celulas[1] if re.match(r"\d{2}/\d{2}/\d{4}", celulas[1]) else ""
+        if not data:
+            continue
+        dezenas = [c.zfill(2) for c in celulas[2:] if re.fullmatch(r"\d{1,2}", c.strip())]
+        esperado = DEZENAS_ESPERADAS.get(loteria, 0)
+        if esperado:
+            dezenas = dezenas[:esperado]
+            if len(dezenas) < esperado:
+                continue
+        registros.append({
+            "loteria": loteria, "concurso": concurso, "data": data,
+            "dezenas": dezenas if loteria == "supersete" else sorted(dezenas),
+            "dezenasOrdemSorteio": dezenas, "fonte": "caixa-download",
+        })
+    return registros
+
+def _parse_csv_caixa(texto: str, loteria: str) -> list[dict]:
+    registros: list[dict] = []
+    for campos in csv.reader(io.StringIO(texto), delimiter=";"):
+        if len(campos) < 3:
+            continue
+        concurso = numero_concurso(campos[0])
+        if concurso <= 0 or not re.match(r"\d{2}/\d{2}/\d{4}", campos[1].strip()):
+            continue
+        dezenas = [c.strip().zfill(2) for c in campos[2:] if re.fullmatch(r"\d{1,2}", c.strip())]
+        esperado = DEZENAS_ESPERADAS.get(loteria, 0)
+        if esperado and len(dezenas) < esperado:
+            continue
+        if esperado:
+            dezenas = dezenas[:esperado]
+        registros.append({
+            "loteria": loteria, "concurso": concurso, "data": campos[1].strip(),
+            "dezenas": dezenas if loteria == "supersete" else sorted(dezenas),
+            "dezenasOrdemSorteio": dezenas, "fonte": "caixa-download",
+        })
+    return registros
+
+def fetch_download_lote(loteria: str) -> list[dict]:
+    """1 requisicao -> historico completo. Evita milhares de chamadas."""
+    modalidade = MODALIDADE_DOWNLOAD.get(loteria)
+    if not modalidade or loteria in SEM_DEZENAS:
+        return []
+    url = f"{CAIXA_DOWNLOAD_URL}?modalidade={requests.utils.quote(modalidade)}"
+    log.info(f"  v Tentando download em lote: {modalidade}")
+    conteudo = get_com_retry(url, verify=VERIFY_CAIXA, raw=True)
+    if not conteudo:
+        log.warning("  ! Download em lote indisponivel")
+        return []
+    registros = _parse_tabela_caixa(conteudo, loteria)
+    if registros:
+        log.info(f"  OK Download em lote: {len(registros)} concursos em 1 requisicao")
+    else:
+        log.warning("  ! Download em lote veio sem registros utilizaveis")
+    return registros
+
+# =============================================================================
+# FONTE B: ESPELHOS
+# =============================================================================
+
+def _slug_espelho(espelho: dict, loteria: str) -> str:
+    return espelho["nomes"].get(loteria, loteria)
+
+def _registros(bruto: Any) -> list:
+    """Aceita lista crua ou objeto com a lista dentro."""
     if isinstance(bruto, list):
         return bruto
     if isinstance(bruto, dict):
@@ -449,232 +542,285 @@ def _registros_do_dataset(bruto: Any) -> list:
                 return bruto[chave]
     return []
 
-def baixar_dataset() -> list[dict]:
-    """Historico completo de um dataset do GitHub: 1 requisicao, sem rate limit."""
+def baixar_dataset(loteria: str) -> list[dict]:
+    """Historico completo do GitHub: 1 requisicao, sem bloqueio de IP."""
     for fonte in DATASETS:
-        if fonte["loterias"] and LOTERIA not in fonte["loterias"]:
-            continue
-        url = fonte["url"].format(slug=_slug(fonte))
-        log.info(f"v Dataset '{fonte['nome']}'...")
-        bruto = _get(url, verify=True)
-        registros = _registros_do_dataset(bruto)
-        if not registros:
-            log.warning(f"! Dataset '{fonte['nome']}' vazio ou inacessivel")
-            continue
-        conversor = CONVERSORES[fonte["schema"]]
-        jogos = [j for j in (conversor(r) for r in registros) if j]
-        if jogos:
-            com_premio = sum(1 for j in jogos if j["premiacoes"])
-            log.info(f"OK '{fonte['nome']}': {len(jogos)} concursos "
-                     f"({com_premio} com premiacoes) em 1 requisicao")
-            return jogos
+        slug = fonte["nomes"].get(loteria, loteria)
+        bruto = get_com_retry(fonte["url"].format(slug=slug), verify=True)
+        itens = []
+        for reg in _registros(bruto):
+            nrm = normalizar_item_generico(reg, loteria, "eitchtee")
+            if nrm and validar(nrm, loteria):
+                itens.append(nrm)
+        if itens:
+            log.info(f"  OK Dataset '{fonte['nome']}': {len(itens)} concursos em 1 requisicao")
+            return itens
     return []
 
-def buscar_jogo_caixa(id_concurso: int) -> dict | None:
-    jogo = parse_jogo_legacy(_get(f"{CAIXA_URL}/{id_concurso}"))
-    if jogo:
-        return jogo
-    for base in ESPELHOS_API:
-        jogo = parse_jogo_legacy(_get(f"{base}/{LOTERIA}/{id_concurso}", verify=True))
-        if jogo:
-            return jogo
+def fetch_lote(loteria: str) -> list[dict]:
+    """Historico completo: espelho de API primeiro, depois dataset."""
+    if not USAR_FONTE_LOTE:
+        return []
+    for espelho in ESPELHOS:
+        slug = _slug_espelho(espelho, loteria)
+        dados = get_com_retry(f"{espelho['base']}/{slug}", verify=True)
+        itens = []
+        for bruto in _registros(dados):
+            nrm = normalizar_item_generico(bruto, loteria, espelho["schema"])
+            if nrm and validar(nrm, loteria):
+                itens.append(nrm)
+        if itens:
+            log.info(f"  OK Espelho '{espelho['nome']}': {len(itens)} concursos")
+            return itens
+    return baixar_dataset(loteria)
+
+def fetch_concurso_qualquer_fonte(loteria: str, concurso: int) -> dict | None:
+    """Caixa primeiro; se falhar, tenta cada espelho para esse concurso."""
+    dados = fetch_caixa(loteria, concurso)
+    if dados:
+        item = formatar_caixa(dados, loteria)
+        if item and validar(item, loteria):
+            return item
+    for espelho in ESPELHOS:
+        slug = _slug_espelho(espelho, loteria)
+        bruto = get_com_retry(f"{espelho['base']}/{slug}/{concurso}", verify=True)
+        if isinstance(bruto, dict):
+            item = normalizar_item_generico(bruto, loteria, espelho["schema"])
+            if item and validar(item, loteria):
+                return item
     return None
 
-def buscar_ultimo() -> tuple[dict | None, list[dict]]:
-    """Consulta TODAS as fontes e devolve a de concurso mais alto.
+def obter_concurso_atual(loteria: str) -> tuple[int, dict | None]:
+    """Consulta TODAS as fontes e fica com o concurso mais alto.
 
-    Cada fonte atrasa de um jeito diferente (a Caixa e a mais fresca quando
-    responde; os espelhos ficam 1-2 concursos atras, e nao sempre os mesmos).
-    Parar na primeira que responde entrega dado velho de graca - entao
-    comparamos e ficamos com o topo.
-
-    Devolve (melhor, dataset) para nao baixar o dataset duas vezes.
+    Cada fonte atrasa de um jeito diferente, e nem sempre a mesma. Parar na
+    primeira que responde entrega dado velho de graca.
     """
     candidatos: list[tuple[str, dict]] = []
 
-    jogo = parse_jogo_legacy(_get(CAIXA_URL))
-    if jogo:
-        candidatos.append(("caixa", jogo))
+    dados = fetch_caixa(loteria)
+    if dados:
+        item = formatar_caixa(dados, loteria)
+        if item and validar(item, loteria):
+            candidatos.append(("caixa", item))
     else:
-        log.warning("! Caixa indisponivel (esperado fora do Brasil)")
+        log.warning("  ! Caixa indisponivel (esperado fora do Brasil)")
 
-    for base in ESPELHOS_API:
+    for espelho in ESPELHOS:
+        slug = _slug_espelho(espelho, loteria)
         for sufixo in ("latest", "ultimo"):
-            jogo = parse_jogo_legacy(_get(f"{base}/{LOTERIA}/{sufixo}", verify=True))
-            if jogo:
-                candidatos.append((base.split("/")[2], jogo))
-                break
+            bruto = get_com_retry(f"{espelho['base']}/{slug}/{sufixo}", verify=True)
+            if isinstance(bruto, dict):
+                item = normalizar_item_generico(bruto, loteria, espelho["schema"])
+                if item and validar(item, loteria):
+                    candidatos.append((espelho["nome"], item))
+                    break
 
-    dataset = baixar_dataset()
+    dataset = baixar_dataset(loteria)
     if dataset:
-        candidatos.append(("dataset", max(dataset, key=lambda j: j["concurso"])))
+        candidatos.append(("dataset", ordenar_por_concurso(dataset)[0]))
 
     if not candidatos:
-        return None, []
+        # Ultimo recurso: o endpoint de historico completo pode responder mesmo
+        # quando /latest e /<concurso> falham.
+        log.warning("  ! Tentando o historico completo como ultimo recurso...")
+        lote = fetch_lote(loteria)
+        if lote:
+            topo = ordenar_por_concurso(lote)[0]
+            log.info(f"  OK Concurso atual via historico completo: #{topo['concurso']}")
+            return topo["concurso"], topo
+        return 0, None
 
-    for nome, jogo in sorted(candidatos, key=lambda c: c[1]["concurso"], reverse=True):
-        log.info(f"   fonte {nome:<24} -> #{jogo['concurso']} ({jogo['data']})")
+    for nome, item in sorted(candidatos, key=lambda c: c[1]["concurso"], reverse=True):
+        log.info(f"     {nome:<12} -> #{item['concurso']} ({item.get('data','')})")
 
     nome, melhor = max(candidatos, key=lambda c: c[1]["concurso"])
-    atrasadas = [n for n, j in candidatos if j["concurso"] < melhor["concurso"]]
-    log.info(f"OK Mais fresco: #{melhor['concurso']} via {nome}")
-    if atrasadas:
-        log.info(f"   (atrasadas: {', '.join(atrasadas)})")
-    return melhor, dataset
-
-def _parse_tabela(conteudo: bytes) -> list[dict]:
-    """O endpoint de download da Caixa serve tabela HTML (as vezes CSV)."""
-    texto = conteudo.decode("utf-8", errors="replace")
-    registros: list[dict] = []
-    if "<" in texto:
-        for linha in re.findall(r"<tr[^>]*>(.*?)</tr>", texto, re.S | re.I):
-            celulas = [
-                re.sub(r"<[^>]+>", "", c).replace("&nbsp;", " ").strip()
-                for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", linha, re.S | re.I)
-            ]
-            reg = _linha_para_jogo(celulas)
-            if reg:
-                registros.append(reg)
-    else:
-        for celulas in csv.reader(io.StringIO(texto), delimiter=";"):
-            reg = _linha_para_jogo([c.strip() for c in celulas])
-            if reg:
-                registros.append(reg)
-    return registros
-
-def _linha_para_jogo(celulas: list[str]) -> dict | None:
-    if len(celulas) < 3 or not celulas[0].strip().isdigit():
-        return None
-    data = celulas[1].strip()
-    if not re.fullmatch(r"\d{2}/\d{2}/\d{4}", data):
-        return None
-    numeros = [int(c) for c in celulas[2:] if re.fullmatch(r"\d{1,2}", c.strip())]
-    if QTD_DEZENAS:
-        numeros = numeros[:QTD_DEZENAS]
-        if len(numeros) != QTD_DEZENAS:
-            return None
-    return parse_jogo_legacy({
-        "numero": int(celulas[0].strip()), "dataApuracao": data,
-        "listaDezenas": numeros, "listaDezenasOrdemSorteio": numeros,
-        "listaRateioPremio": [],
-    })
-
-def baixar_historico_em_lote() -> list[dict]:
-    """Download oficial em lote: 1 requisicao para todo o historico."""
-    modalidade = MODALIDADE_DOWNLOAD.get(LOTERIA)
-    if not modalidade:
-        return []
-    url = f"{CAIXA_DOWNLOAD_URL}?modalidade={requests.utils.quote(modalidade)}"
-    log.info(f"v Download em lote da Caixa ({modalidade})...")
-    conteudo = _get(url, raw=True)
-    if not conteudo:
-        log.warning("! Download em lote indisponivel")
-        return []
-    registros = _parse_tabela(conteudo)
-    if registros:
-        log.info(f"OK Download em lote: {len(registros)} concursos")
-    return registros
+    log.info(f"  OK Mais fresco: #{melhor['concurso']} via {nome}")
+    return melhor["concurso"], melhor
 
 # =============================================================================
-# FLUXO PRINCIPAL
+# LOGICA CORE
 # =============================================================================
 
-def atualizar() -> int:
-    banco, saudavel = carregar_banco()
-    if not saudavel:
-        log.error("X Banco corrompido. Nada foi sobrescrito.")
-        log.error("X Restaure do git (git checkout -- api/) ou apague o arquivo para reconstruir.")
-        return 2
+def reconstruir_completo(loteria: str, concurso_mais_recente: int) -> list[dict]:
+    log.info(f"  @ Reconstruindo {loteria.upper()} de 1 a #{concurso_mais_recente}...")
+    completos: list[dict] = []
+    ids: set[int] = set()
 
-    qtd_inicial = len(banco)
-    existentes = {int(j["concurso"]) for j in banco if str(j.get("concurso", "")).isdigit()}
-    ultimo_local = max(existentes, default=0)
-    log.info(f"== {LOTERIA.upper()} | ultimo local: #{ultimo_local} | {qtd_inicial} concursos")
+    def absorver(itens: list[dict]) -> None:
+        for item in itens:
+            n = numero_concurso(item.get("concurso"))
+            if 0 < n <= concurso_mais_recente and n not in ids:
+                completos.append(item)
+                ids.add(n)
 
-    ultimo_jogo, dataset_cache = buscar_ultimo()
-    if not ultimo_jogo:
-        log.error("X Nao foi possivel obter o concurso atual em nenhuma fonte.")
-        return 1
-    ultimo_real = ultimo_jogo["concurso"]
-    log.info(f"== Ultimo oficial: #{ultimo_real}")
+    if USAR_DOWNLOAD_LOTE:
+        absorver(fetch_download_lote(loteria))
+    if USAR_FONTE_LOTE:
+        absorver(fetch_lote(loteria))
 
-    # Injecao direta: o dado fresco entra mesmo se os outros fetches falharem.
-    if ultimo_real not in existentes:
-        banco.append(ultimo_jogo)
-        existentes.add(ultimo_real)
-
-    # Historico de uma vez: download oficial e, se falhar, dataset do GitHub.
-    # Vale tambem quando faltam muitos concursos, nao so na primeira execucao.
-    if len(existentes) < ultimo_real - MAX_LACUNAS:
-        origens = [baixar_historico_em_lote, lambda: dataset_cache or baixar_dataset()]
-        for origem in origens:
-            for reg in origem():
-                if 0 < reg["concurso"] <= ultimo_real and reg["concurso"] not in existentes:
-                    banco.append(reg)
-                    existentes.add(reg["concurso"])
-            if len(existentes) >= ultimo_real - MAX_LACUNAS:
-                break
-
-    # [FIX 4] Lacunas em TODA a faixa, nao so acima do topo.
-    faltando = [n for n in range(1, ultimo_real + 1) if n not in existentes]
+    faltando = [n for n in range(1, concurso_mais_recente + 1) if n not in ids]
     if faltando:
-        if len(faltando) > MAX_LACUNAS:
-            log.warning(f"! {len(faltando)} faltando; baixando {MAX_LACUNAS} neste run "
-                        "(rode de novo para continuar)")
-            faltando = faltando[:MAX_LACUNAS]
-        log.info(f"v Baixando {len(faltando)} concurso(s): "
-                 f"{faltando[:5]}{'...' if len(faltando) > 5 else ''}")
-        for i, n in enumerate(faltando, 1):
-            jogo = buscar_jogo_caixa(n)
-            if jogo:
-                banco.append(jogo)
-                existentes.add(n)
-            if i % 50 == 0:
-                log.info(f"   ... {i}/{len(faltando)}")
-            time.sleep(DELAY_REQ)
+        log.info(f"  @ {len(faltando)} concurso(s) faltando - buscando um a um")
+    for i, numero in enumerate(faltando, 1):
+        item = fetch_concurso_qualquer_fonte(loteria, numero)
+        if item:
+            completos.append(item)
+            ids.add(item["concurso"])
+        if i % 50 == 0:
+            log.info(f"     ... {i}/{len(faltando)}")
+        time.sleep(DELAY_ENTRE_REQ)
+    return deduplicar_por_concurso(completos)
 
-    banco = deduplicar(banco)
+def preencher_lacunas(loteria: str, todos: list[dict], alvo: int) -> list[dict]:
+    """[FIX 3] Buracos NO MEIO do historico, nao so acima do topo."""
+    if not PREENCHER_LACUNAS:
+        return []
+    existentes = {numero_concurso(i.get("concurso")) for i in todos}
+    faltando = [n for n in range(1, alvo + 1) if n not in existentes]
+    if not faltando:
+        return []
 
-    # Reparo 1: concursos recentes com premiacao suspeita (zerada com ganhador).
-    for i in range(len(banco) - 1, max(-1, len(banco) - 1 - JANELA_REPARO), -1):
-        jogo = banco[i]
-        premios = jogo.get("premiacoes") or []
-        if premios and not any(
-            p.get("faixa") == 1 and p.get("valorPremio") == 0.0 and p.get("ganhadores", 0) > 0
-            for p in premios
-        ):
-            continue
-        log.info(f"~ Reparando #{jogo['concurso']}...")
-        nova = buscar_jogo_caixa(int(jogo["concurso"]))
-        if nova and (nova.get("premiacoes") or []):
-            banco[i] = nova
-            log.info("  OK reparado")
-        time.sleep(1)
+    total = len(faltando)
+    if total > MAX_LACUNAS_POR_RUN:
+        log.warning(f"  ! {total} lacunas; buscando {MAX_LACUNAS_POR_RUN} nesta execucao")
+        faltando = faltando[:MAX_LACUNAS_POR_RUN]
 
-    # Reparo 2: registros sem premiacao nenhuma. Os datasets e o download em
-    # lote trazem as dezenas mas nao o rateio; isso vai completando a cada run,
-    # dos mais recentes para os mais antigos, sem estourar o tempo do job.
-    incompletos = [i for i, j in enumerate(banco) if not (j.get("premiacoes") or [])]
-    if incompletos:
-        log.info(f"~ {len(incompletos)} concurso(s) sem premiacao; "
-                 f"completando ate {MAX_REPAROS} neste run")
-        for i in sorted(incompletos, reverse=True)[:MAX_REPAROS]:
-            if host_desistido(CAIXA_URL) and all(host_desistido(b) for b in ESPELHOS_API):
-                log.info("~ Nenhuma fonte de premiacao disponivel - parando o reparo")
+    log.info(f"  ? Preenchendo {len(faltando)} lacuna(s): {faltando[:8]}{'...' if len(faltando) > 8 else ''}")
+    recuperados = []
+    for numero in faltando:
+        item = fetch_concurso_qualquer_fonte(loteria, numero)
+        if item:
+            recuperados.append(item)
+        time.sleep(DELAY_ENTRE_REQ)
+    log.info(f"  OK {len(recuperados)}/{len(faltando)} lacuna(s) recuperada(s)")
+    return recuperados
+
+def process_loteria(loteria: str) -> bool:
+    log.info(f"\n{'='*70}\n>> SINCRONIZANDO {loteria.upper()}\n{'='*70}")
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    cam_todos = os.path.join(OUTPUT_DIR, f"{loteria}_todos.json")
+    cam_ultimos = os.path.join(OUTPUT_DIR, f"{loteria}_ultimos_10.json")
+
+    # Passo 1: dado mais fresco disponivel (injecao direta)
+    concurso_atual, dados_recente = obter_concurso_atual(loteria)
+    if concurso_atual <= 0 or not dados_recente:
+        log.error(f"X Falha fatal: impossivel obter concurso atual de {loteria.upper()}.")
+        return False
+
+    todos = ler_json(cam_todos)
+    ultimos_existentes = ler_json(cam_ultimos)
+
+    # Guarda os registros COMPLETOS obtidos nesta execucao. O _todos.json
+    # guarda so o resumo, mas o _ultimos_10.json precisa do registro inteiro -
+    # e sem isso, com a Caixa bloqueada, ele sairia com 1 registro so.
+    completos_memoria: list[dict] = [dados_recente]
+
+    reconstruido = False
+    if not todos:
+        completos = reconstruir_completo(loteria, concurso_atual)
+        completos_memoria.extend(completos)
+        todos = deduplicar_por_concurso([resumir(i) for i in completos])
+        reconstruido = bool(todos)
+    else:
+        todos = deduplicar_por_concurso([
+            {**i, "concurso": numero_concurso(i.get("concurso"))}
+            for i in todos if isinstance(i, dict)
+        ])
+
+    ultimo_salvo = max((numero_concurso(i.get("concurso")) for i in todos), default=0)
+
+    # Passo 2: novos concursos + lacunas
+    novos: list[dict] = []
+    if concurso_atual > ultimo_salvo:
+        log.info(f"  * Novo concurso: #{ultimo_salvo} -> #{concurso_atual}")
+        novos.append(dados_recente)  # injecao direta garantida
+        for numero in range(ultimo_salvo + 1, concurso_atual):
+            item = fetch_concurso_qualquer_fonte(loteria, numero)
+            if item:
+                novos.append(item)
+            time.sleep(DELAY_ENTRE_REQ)
+    else:
+        log.info("  OK Historico ja possui o concurso atual.")
+
+    novos.extend(preencher_lacunas(loteria, todos, concurso_atual))
+    completos_memoria.extend(novos)
+
+    if novos:
+        todos = deduplicar_por_concurso(todos + [resumir(i) for i in novos])
+    # Salva se houve concurso novo, lacuna preenchida OU reconstrucao do zero.
+    if novos or reconstruido:
+        if salvar_json(cam_todos, todos):
+            log.info(f"  OK Historico atualizado: {len(todos)} concursos")
+    faltam = concurso_atual - len({numero_concurso(i.get('concurso')) for i in todos})
+    if faltam > 0:
+        log.warning(f"  ! Ainda faltam {faltam} concurso(s) no historico")
+
+    # Passo 3: ultimos N (bypass anti-bot)
+    ultimos_novos: list[dict] = []
+    if VALIDAR_10_NA_CAIXA and not host_desistido(CAIXA_URL):
+        inicio = max(1, concurso_atual - ULTIMOS_QTD + 1)
+        for numero in range(concurso_atual - 1, inicio - 1, -1):
+            if host_desistido(CAIXA_URL):
                 break
-            nova = buscar_jogo_caixa(int(banco[i]["concurso"]))
-            if nova and (nova.get("premiacoes") or []):
-                banco[i] = nova
-            time.sleep(DELAY_REQ)
-        restantes = sum(1 for j in banco if not (j.get("premiacoes") or []))
-        if restantes:
-            log.info(f"~ Faltam {restantes} com premiacao - rode de novo para continuar")
+            dados = fetch_caixa(loteria, numero)
+            if dados:
+                item = formatar_caixa(dados, loteria)
+                if item and validar(item, loteria):
+                    ultimos_novos.append(item)
+            time.sleep(DELAY_ENTRE_REQ)
 
-    falta = ultimo_real - len({int(j["concurso"]) for j in banco})
-    if falta > 0:
-        log.warning(f"! Ainda faltam {falta} concurso(s) - rode de novo para completar")
+    # Se a Caixa esta bloqueada, completa com o espelho/dataset ja baixado.
+    faltando_ultimos = ULTIMOS_QTD - len({numero_concurso(i.get("concurso"))
+                                          for i in [dados_recente] + ultimos_novos})
+    if faltando_ultimos > 0:
+        lote = [i for i in completos_memoria if isinstance(i, dict)]
+        if len(lote) < ULTIMOS_QTD:
+            lote.extend(fetch_lote(loteria))
+        # Dedup ANTES de cortar: dados_recente tambem esta no lote, e cortar
+        # primeiro gastaria uma das 10 vagas com a duplicata.
+        ultimos_novos.extend(deduplicar_por_concurso(lote)[:ULTIMOS_QTD])
 
-    return 0 if salvar_arquivos(banco, qtd_inicial) else 1
+    # Fresco tem prioridade: dedup estavel mantem o primeiro de cada concurso.
+    mesclado = [dados_recente] + ultimos_novos + [
+        i for i in ultimos_existentes if isinstance(i, dict)
+    ]
+    ultimos_finais = deduplicar_por_concurso(mesclado)[:ULTIMOS_QTD]
+    if not ultimos_finais:
+        log.error("X Nenhum registro para os ultimos concursos.")
+        return False
+    if len(ultimos_finais) < ULTIMOS_QTD:
+        log.warning(f"  ! So {len(ultimos_finais)} registro(s) para os ultimos "
+                    f"{ULTIMOS_QTD} - fontes incompletas nesta execucao")
+
+    if salvar_json(cam_ultimos, ultimos_finais, indent=2):
+        log.info(f"  OK Ultimos {ULTIMOS_QTD} atualizados. Topo: #{ultimos_finais[0]['concurso']}")
+        return True
+    return False
+
+def main() -> None:
+    log.info(f"\n{'='*70}\n>> LotoLab Brasil - Sincronizacao Multi-Fonte v2\n{'='*70}")
+    resultados = {loteria: False for loteria in LOTERIAS}
+    for loteria in LOTERIAS:
+        try:
+            resultados[loteria] = process_loteria(loteria)
+        except Exception as erro:
+            log.exception(f"XX Erro inesperado em {loteria.upper()}: {erro}")
+        time.sleep(0.5)
+
+    log.info(f"\n{'='*70}\n== RELATORIO FINAL\n{'='*70}")
+    for loteria, sucesso in resultados.items():
+        if not sucesso:
+            log.error(f"X {loteria.upper():<18} -> falha na sincronizacao")
+            continue
+        ultimos = ler_json(os.path.join(OUTPUT_DIR, f"{loteria}_ultimos_10.json"))
+        todos = ler_json(os.path.join(OUTPUT_DIR, f"{loteria}_todos.json"))
+        topo = numero_concurso(ultimos[0].get("concurso")) if ultimos else 0
+        fonte = ultimos[0].get("fonte", "?") if ultimos else "?"
+        log.info(f"OK {loteria.upper():<18} -> topo: #{topo:<6} hist: {len(todos):<6} fonte: {fonte}")
+
+    ok = sum(1 for v in resultados.values() if v)
+    log.info(f"\n{ok}/{len(LOTERIAS)} modalidades sincronizadas")
 
 if __name__ == "__main__":
-    sys.exit(atualizar())
+    main()
