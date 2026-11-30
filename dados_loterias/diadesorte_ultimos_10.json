@@ -146,15 +146,15 @@
     "concurso": 1356,
     "data": "25/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
+    "concursoEspecial": false,
     "dezenasOrdemSorteio": [
-      "02",
-      "07",
-      "14",
-      "19",
       "22",
+      "14",
+      "28",
       "25",
-      "28"
+      "19",
+      "07",
+      "02"
     ],
     "dezenas": [
       "02",
@@ -167,7 +167,7 @@
     ],
     "trevos": [],
     "timeCoracao": null,
-    "mesSorte": null,
+    "mesSorte": "Fevereiro",
     "premiacoes": [
       {
         "descricao": "7 acertos",
@@ -258,15 +258,15 @@
     "concurso": 1355,
     "data": "24/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
+    "concursoEspecial": false,
     "dezenasOrdemSorteio": [
-      "02",
-      "03",
-      "08",
       "13",
-      "22",
       "27",
-      "28"
+      "22",
+      "28",
+      "02",
+      "08",
+      "03"
     ],
     "dezenas": [
       "02",
@@ -279,7 +279,7 @@
     ],
     "trevos": [],
     "timeCoracao": null,
-    "mesSorte": null,
+    "mesSorte": "Janeiro",
     "premiacoes": [
       {
         "descricao": "7 acertos",
@@ -346,15 +346,15 @@
     "concurso": 1354,
     "data": "23/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
+    "concursoEspecial": false,
     "dezenasOrdemSorteio": [
-      "01",
-      "05",
-      "18",
       "22",
+      "30",
+      "01",
+      "18",
+      "05",
       "23",
-      "25",
-      "30"
+      "25"
     ],
     "dezenas": [
       "01",
@@ -367,7 +367,7 @@
     ],
     "trevos": [],
     "timeCoracao": null,
-    "mesSorte": null,
+    "mesSorte": "Fevereiro",
     "premiacoes": [
       {
         "descricao": "7 acertos",
@@ -417,15 +417,15 @@
     "concurso": 1353,
     "data": "22/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
+    "concursoEspecial": false,
     "dezenasOrdemSorteio": [
-      "11",
       "13",
-      "17",
-      "22",
-      "23",
       "25",
-      "28"
+      "28",
+      "17",
+      "23",
+      "11",
+      "22"
     ],
     "dezenas": [
       "11",
@@ -438,7 +438,7 @@
     ],
     "trevos": [],
     "timeCoracao": null,
-    "mesSorte": null,
+    "mesSorte": "Maio",
     "premiacoes": [
       {
         "descricao": "7 acertos",
@@ -488,14 +488,14 @@
     "concurso": 1352,
     "data": "19/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
+    "concursoEspecial": false,
     "dezenasOrdemSorteio": [
-      "04",
       "07",
-      "08",
+      "26",
+      "04",
       "13",
       "16",
-      "26",
+      "08",
       "27"
     ],
     "dezenas": [
@@ -509,7 +509,7 @@
     ],
     "trevos": [],
     "timeCoracao": null,
-    "mesSorte": null,
+    "mesSorte": "Junho",
     "premiacoes": [
       {
         "descricao": "7 acertos",
@@ -559,15 +559,15 @@
     "concurso": 1351,
     "data": "18/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
+    "concursoEspecial": false,
     "dezenasOrdemSorteio": [
-      "10",
-      "11",
-      "13",
-      "19",
       "21",
+      "11",
+      "10",
       "24",
-      "28"
+      "19",
+      "28",
+      "13"
     ],
     "dezenas": [
       "10",
@@ -580,7 +580,7 @@
     ],
     "trevos": [],
     "timeCoracao": null,
-    "mesSorte": null,
+    "mesSorte": "Setembro",
     "premiacoes": [
       {
         "descricao": "7 acertos",
@@ -630,15 +630,15 @@
     "concurso": 1350,
     "data": "17/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
+    "concursoEspecial": false,
     "dezenasOrdemSorteio": [
       "05",
+      "31",
       "06",
-      "07",
       "15",
       "22",
-      "26",
-      "31"
+      "07",
+      "26"
     ],
     "dezenas": [
       "05",
@@ -651,7 +651,7 @@
     ],
     "trevos": [],
     "timeCoracao": null,
-    "mesSorte": null,
+    "mesSorte": "Abril",
     "premiacoes": [
       {
         "descricao": "7 acertos",
@@ -701,15 +701,15 @@
     "concurso": 1349,
     "data": "16/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
+    "concursoEspecial": false,
     "dezenasOrdemSorteio": [
-      "05",
-      "07",
+      "24",
       "08",
-      "13",
       "17",
+      "07",
+      "13",
       "22",
-      "24"
+      "05"
     ],
     "dezenas": [
       "05",
@@ -722,7 +722,7 @@
     ],
     "trevos": [],
     "timeCoracao": null,
-    "mesSorte": null,
+    "mesSorte": "Outubro",
     "premiacoes": [
       {
         "descricao": "7 acertos",

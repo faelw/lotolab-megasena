@@ -81,15 +81,15 @@
     "concurso": 2472,
     "data": "24/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
+    "concursoEspecial": false,
     "dezenasOrdemSorteio": [
-      "19",
-      "44",
-      "46",
-      "55",
-      "65",
       "67",
-      "79"
+      "79",
+      "55",
+      "19",
+      "65",
+      "44",
+      "46"
     ],
     "dezenas": [
       "19",
@@ -101,7 +101,7 @@
       "79"
     ],
     "trevos": [],
-    "timeCoracao": null,
+    "timeCoracao": "CASCAVEL /PR",
     "mesSorte": null,
     "premiacoes": [
       {
@@ -158,15 +158,15 @@
     "concurso": 2471,
     "data": "22/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
+    "concursoEspecial": false,
     "dezenasOrdemSorteio": [
+      "70",
       "18",
-      "19",
-      "32",
-      "34",
-      "43",
       "67",
-      "70"
+      "32",
+      "43",
+      "19",
+      "34"
     ],
     "dezenas": [
       "18",
@@ -178,7 +178,7 @@
       "70"
     ],
     "trevos": [],
-    "timeCoracao": null,
+    "timeCoracao": "SANTOS /SP",
     "mesSorte": null,
     "premiacoes": [
       {
@@ -235,15 +235,15 @@
     "concurso": 2470,
     "data": "19/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
+    "concursoEspecial": false,
     "dezenasOrdemSorteio": [
-      "03",
-      "04",
-      "06",
       "22",
-      "51",
       "71",
-      "79"
+      "79",
+      "06",
+      "51",
+      "04",
+      "03"
     ],
     "dezenas": [
       "03",
@@ -255,7 +255,7 @@
       "79"
     ],
     "trevos": [],
-    "timeCoracao": null,
+    "timeCoracao": "CUIABA /MT",
     "mesSorte": null,
     "premiacoes": [
       {
@@ -311,16 +311,16 @@
     "loteria": "timemania",
     "concurso": 2469,
     "data": "17/11/2026",
-    "local": "ESPAÇO DA SORTE em SÃO PAULO,  SP",
-    "concursoEspecial": true,
+    "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
+    "concursoEspecial": false,
     "dezenasOrdemSorteio": [
-      "04",
-      "14",
+      "38",
       "15",
       "16",
+      "04",
       "33",
-      "38",
-      "57"
+      "57",
+      "14"
     ],
     "dezenas": [
       "04",
@@ -332,7 +332,7 @@
       "57"
     ],
     "trevos": [],
-    "timeCoracao": null,
+    "timeCoracao": "PAYSANDU /PA",
     "mesSorte": null,
     "premiacoes": [
       {
@@ -389,14 +389,14 @@
     "concurso": 2468,
     "data": "15/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
+    "concursoEspecial": false,
     "dezenasOrdemSorteio": [
-      "03",
       "15",
-      "22",
-      "31",
       "38",
       "47",
+      "03",
+      "22",
+      "31",
       "61"
     ],
     "dezenas": [
@@ -409,7 +409,7 @@
       "61"
     ],
     "trevos": [],
-    "timeCoracao": null,
+    "timeCoracao": "REMO /PA",
     "mesSorte": null,
     "premiacoes": [
       {
@@ -466,15 +466,15 @@
     "concurso": 2467,
     "data": "12/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
+    "concursoEspecial": false,
     "dezenasOrdemSorteio": [
       "02",
-      "11",
-      "12",
-      "23",
       "31",
+      "12",
       "65",
-      "67"
+      "67",
+      "23",
+      "11"
     ],
     "dezenas": [
       "02",
@@ -486,7 +486,7 @@
       "67"
     ],
     "trevos": [],
-    "timeCoracao": null,
+    "timeCoracao": "RETRO BRASIL /PE",
     "mesSorte": null,
     "premiacoes": [
       {
@@ -543,15 +543,15 @@
     "concurso": 2466,
     "data": "10/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
+    "concursoEspecial": false,
     "dezenasOrdemSorteio": [
-      "16",
+      "53",
+      "64",
+      "56",
       "17",
       "48",
-      "49",
-      "53",
-      "56",
-      "64"
+      "16",
+      "49"
     ],
     "dezenas": [
       "16",
@@ -563,7 +563,7 @@
       "64"
     ],
     "trevos": [],
-    "timeCoracao": null,
+    "timeCoracao": "GUARANI /SP",
     "mesSorte": null,
     "premiacoes": [
       {
@@ -620,15 +620,15 @@
     "concurso": 2465,
     "data": "08/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
+    "concursoEspecial": false,
     "dezenasOrdemSorteio": [
-      "04",
-      "16",
-      "19",
-      "23",
-      "64",
       "69",
-      "79"
+      "16",
+      "79",
+      "64",
+      "23",
+      "04",
+      "19"
     ],
     "dezenas": [
       "04",
@@ -640,7 +640,7 @@
       "79"
     ],
     "trevos": [],
-    "timeCoracao": null,
+    "timeCoracao": "SAO JOSE /RS",
     "mesSorte": null,
     "premiacoes": [
       {
@@ -697,15 +697,15 @@
     "concurso": 2464,
     "data": "05/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
+    "concursoEspecial": false,
     "dezenasOrdemSorteio": [
-      "05",
-      "06",
+      "80",
       "18",
       "38",
+      "05",
       "57",
-      "77",
-      "80"
+      "06",
+      "77"
     ],
     "dezenas": [
       "05",
@@ -717,7 +717,7 @@
       "80"
     ],
     "trevos": [],
-    "timeCoracao": null,
+    "timeCoracao": "CONFIANCA SAF /SE",
     "mesSorte": null,
     "premiacoes": [
       {

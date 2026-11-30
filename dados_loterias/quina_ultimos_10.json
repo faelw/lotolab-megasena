@@ -65,13 +65,13 @@
     "concurso": 7171,
     "data": "18/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
+    "concursoEspecial": false,
     "dezenasOrdemSorteio": [
-      "13",
-      "16",
-      "25",
+      "57",
       "28",
-      "57"
+      "25",
+      "16",
+      "13"
     ],
     "dezenas": [
       "13",
@@ -126,13 +126,13 @@
     "concurso": 7170,
     "data": "17/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
+    "concursoEspecial": false,
     "dezenasOrdemSorteio": [
-      "03",
-      "07",
-      "11",
+      "53",
       "19",
-      "53"
+      "11",
+      "07",
+      "03"
     ],
     "dezenas": [
       "03",
@@ -196,13 +196,13 @@
     "concurso": 7169,
     "data": "16/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
+    "concursoEspecial": false,
     "dezenasOrdemSorteio": [
       "35",
-      "41",
       "44",
-      "59",
-      "80"
+      "80",
+      "41",
+      "59"
     ],
     "dezenas": [
       "35",
@@ -257,13 +257,13 @@
     "concurso": 7168,
     "data": "15/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
+    "concursoEspecial": false,
     "dezenasOrdemSorteio": [
       "17",
       "20",
-      "26",
+      "61",
       "28",
-      "61"
+      "26"
     ],
     "dezenas": [
       "17",
@@ -318,12 +318,12 @@
     "concurso": 7167,
     "data": "13/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
+    "concursoEspecial": false,
     "dezenasOrdemSorteio": [
       "05",
-      "09",
       "25",
       "39",
+      "09",
       "69"
     ],
     "dezenas": [
@@ -379,12 +379,12 @@
     "concurso": 7166,
     "data": "12/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
+    "concursoEspecial": false,
     "dezenasOrdemSorteio": [
       "19",
-      "31",
       "61",
       "67",
+      "31",
       "69"
     ],
     "dezenas": [
@@ -440,13 +440,13 @@
     "concurso": 7165,
     "data": "11/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
+    "concursoEspecial": false,
     "dezenasOrdemSorteio": [
-      "47",
+      "77",
       "57",
       "58",
       "74",
-      "77"
+      "47"
     ],
     "dezenas": [
       "47",
@@ -500,14 +500,14 @@
     "loteria": "quina",
     "concurso": 7164,
     "data": "10/11/2026",
-    "local": "ESPAÇO DA SORTE em SÃO PAULO,  SP",
-    "concursoEspecial": true,
+    "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
+    "concursoEspecial": false,
     "dezenasOrdemSorteio": [
+      "65",
+      "50",
       "26",
       "30",
-      "50",
-      "62",
-      "65"
+      "62"
     ],
     "dezenas": [
       "26",
@@ -562,13 +562,13 @@
     "concurso": 7163,
     "data": "09/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
+    "concursoEspecial": false,
     "dezenasOrdemSorteio": [
-      "30",
-      "47",
+      "61",
       "50",
+      "30",
       "55",
-      "61"
+      "47"
     ],
     "dezenas": [
       "30",

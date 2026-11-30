@@ -210,14 +210,16 @@
     "concurso": 409,
     "data": "23/11/2026",
     "local": "Espaço da Sorte em SAO PAULO, SP",
-    "concursoEspecial": true,
+    "concursoEspecial": false,
     "dezenasOrdemSorteio": [
       "09",
-      "20",
       "29",
+      "49",
       "37",
       "41",
-      "49"
+      "20",
+      "04",
+      "05"
     ],
     "dezenas": [
       "09",
@@ -312,14 +314,16 @@
     "concurso": 408,
     "data": "18/11/2026",
     "local": "Espaço da Sorte em SAO PAULO, SP",
-    "concursoEspecial": true,
+    "concursoEspecial": false,
     "dezenasOrdemSorteio": [
-      "05",
-      "20",
-      "33",
-      "35",
       "38",
-      "46"
+      "05",
+      "35",
+      "20",
+      "46",
+      "33",
+      "01",
+      "03"
     ],
     "dezenas": [
       "05",
@@ -414,14 +418,16 @@
     "concurso": 407,
     "data": "13/11/2026",
     "local": "Espaço da Sorte em SAO PAULO, SP",
-    "concursoEspecial": true,
+    "concursoEspecial": false,
     "dezenasOrdemSorteio": [
-      "09",
+      "50",
       "22",
       "25",
       "26",
+      "09",
       "28",
-      "50"
+      "02",
+      "03"
     ],
     "dezenas": [
       "09",
@@ -516,14 +522,16 @@
     "concurso": 406,
     "data": "11/11/2026",
     "local": "Espaço da Sorte em SAO PAULO, SP",
-    "concursoEspecial": true,
+    "concursoEspecial": false,
     "dezenasOrdemSorteio": [
-      "03",
-      "06",
-      "14",
       "26",
+      "14",
+      "06",
       "36",
-      "42"
+      "42",
+      "03",
+      "05",
+      "03"
     ],
     "dezenas": [
       "03",
@@ -618,14 +626,16 @@
     "concurso": 405,
     "data": "06/11/2026",
     "local": "Espaço da Sorte em SAO PAULO, SP",
-    "concursoEspecial": true,
+    "concursoEspecial": false,
     "dezenasOrdemSorteio": [
-      "01",
-      "15",
-      "21",
       "32",
+      "15",
+      "41",
+      "01",
+      "21",
       "34",
-      "41"
+      "03",
+      "04"
     ],
     "dezenas": [
       "01",
@@ -720,14 +730,16 @@
     "concurso": 404,
     "data": "04/11/2026",
     "local": "Espaço da Sorte em SAO PAULO, SP",
-    "concursoEspecial": true,
+    "concursoEspecial": false,
     "dezenasOrdemSorteio": [
-      "07",
       "15",
-      "29",
-      "30",
       "33",
-      "39"
+      "07",
+      "39",
+      "30",
+      "29",
+      "01",
+      "03"
     ],
     "dezenas": [
       "07",
@@ -822,14 +834,16 @@
     "concurso": 403,
     "data": "30/10/2026",
     "local": "Espaço da Sorte em SAO PAULO, SP",
-    "concursoEspecial": true,
+    "concursoEspecial": false,
     "dezenasOrdemSorteio": [
-      "16",
-      "20",
-      "21",
-      "29",
       "41",
-      "50"
+      "50",
+      "21",
+      "20",
+      "29",
+      "16",
+      "06",
+      "01"
     ],
     "dezenas": [
       "16",
@@ -924,14 +938,16 @@
     "concurso": 402,
     "data": "29/10/2026",
     "local": "Espaço da Sorte em SAO PAULO, SP",
-    "concursoEspecial": true,
+    "concursoEspecial": false,
     "dezenasOrdemSorteio": [
-      "06",
-      "07",
-      "13",
-      "35",
       "36",
-      "43"
+      "07",
+      "35",
+      "43",
+      "13",
+      "06",
+      "03",
+      "05"
     ],
     "dezenas": [
       "06",
