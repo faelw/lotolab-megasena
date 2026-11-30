@@ -1438,3 +1438,1906 @@ def buscar_guidi(modalidade):
             )
 
     return []
+
+
+# ============================================================
+# LOTOLAB BRASIL - SYNC ENGINE V3
+# PARTE 3/4
+#
+# MOTOR DE SINCRONIZAÇÃO INTELIGENTE
+# ============================================================
+
+
+# ============================================================
+# CONFIGURAÇÕES DE SINCRONIZAÇÃO
+# ============================================================
+
+QUANTIDADE_ULTIMOS = 10
+
+MAX_CONCURSOS_RECUPERACAO = 30
+
+MIN_FONTES_CONFIAVEIS = 1
+
+PRESERVAR_HISTORICO = True
+
+ATUALIZAR_ULTIMOS10_SEMPRE = True
+
+VALIDAR_CONFLITOS = True
+
+
+# ============================================================
+# CAMINHOS DOS ARQUIVOS
+# ============================================================
+
+def caminho_historico(modalidade):
+
+    config = LOTERIAS[modalidade]
+
+    return BASE_DIR / config["arquivo"]
+
+
+def caminho_ultimos10(modalidade):
+
+    config = LOTERIAS[modalidade]
+
+    return BASE_DIR / config["ultimos10"]
+
+
+def caminho_raw(modalidade):
+
+    return (
+        BASE_DIR
+        / "raw"
+        / f"{modalidade}_raw.json"
+    )
+
+
+def caminho_conflitos(modalidade):
+
+    return (
+        BASE_DIR
+        / "conflitos"
+        / f"{modalidade}_conflitos.json"
+    )
+
+
+# ============================================================
+# CARREGAMENTO DOS HISTÓRICOS
+# ============================================================
+
+def carregar_historico(modalidade):
+
+    caminho = caminho_historico(modalidade)
+
+    dados = ler_json(caminho, [])
+
+    if isinstance(dados, dict):
+
+        dados = extrair_lista(dados)
+
+    if not isinstance(dados, list):
+        dados = []
+
+    validos = []
+
+    for item in dados:
+
+        if not isinstance(item, dict):
+            continue
+
+        numero = obter_numero_concurso(item)
+
+        if numero <= 0:
+            continue
+
+        validos.append(item)
+
+    return deduplicar_concursos(validos)
+
+
+def carregar_raw(modalidade):
+
+    caminho = caminho_raw(modalidade)
+
+    dados = ler_json(caminho, [])
+
+    if not isinstance(dados, list):
+        return []
+
+    return dados
+
+
+# ============================================================
+# COMPARAÇÃO ENTRE RESULTADOS
+# ============================================================
+
+def assinatura_resultado(resultado, modalidade):
+    """
+    Cria uma assinatura comparável do resultado.
+    """
+
+    if modalidade == "duplasena":
+
+        primeiro = sorted(
+            resultado.get("dezenas", [])
+        )
+
+        segundo = sorted(
+            resultado.get("segundo_sorteio", [])
+        )
+
+        return {
+            "primeiro": primeiro,
+            "segundo": segundo
+        }
+
+    assinatura = {
+        "dezenas": sorted(
+            resultado.get("dezenas", [])
+        )
+    }
+
+    if modalidade == "maismilionaria":
+
+        assinatura["trevos"] = sorted(
+            resultado.get("trevos", [])
+        )
+
+    return assinatura
+
+
+def resultados_equivalentes(
+    resultado_a,
+    resultado_b,
+    modalidade
+):
+
+    if not resultado_a or not resultado_b:
+        return False
+
+    assinatura_a = assinatura_resultado(
+        resultado_a,
+        modalidade
+    )
+
+    assinatura_b = assinatura_resultado(
+        resultado_b,
+        modalidade
+    )
+
+    return assinatura_a == assinatura_b
+
+
+# ============================================================
+# PRIORIDADE DAS FONTES
+# ============================================================
+
+def prioridade_fonte(nome):
+
+    return PRIORIDADE_FONTES.get(
+        nome,
+        999
+    )
+
+
+def ordenar_por_prioridade(lista):
+
+    return sorted(
+        lista,
+        key=lambda item: prioridade_fonte(
+            item.get("fonte", "")
+        )
+    )
+
+
+# ============================================================
+# CONSULTA DE TODAS AS FONTES
+# ============================================================
+
+def consultar_todas_fontes(modalidade):
+    """
+    Consulta todas as fontes disponíveis.
+
+    Retorna os resultados separados por fonte.
+    """
+
+    fontes = {
+
+        "caixa": buscar_caixa_ultimo,
+
+        "lotogestao": buscar_lotogestao,
+
+        "guidi": buscar_guidi,
+
+        "free_api": buscar_free_api,
+
+        "guilhermeasn": buscar_guilhermeasn,
+
+    }
+
+    respostas = {}
+
+    for nome, funcao in fontes.items():
+
+        try:
+
+            dados = funcao(modalidade)
+
+            if isinstance(dados, dict):
+
+                dados = [dados]
+
+            if not isinstance(dados, list):
+                dados = []
+
+            respostas[nome] = deduplicar_concursos(
+                dados
+            )
+
+            logger.info(
+                "%s | %s | %s registros",
+                modalidade,
+                nome,
+                len(respostas[nome])
+            )
+
+        except Exception as erro:
+
+            logger.exception(
+                "Falha consultando %s: %s",
+                nome,
+                erro
+            )
+
+            respostas[nome] = []
+
+    return respostas
+
+
+# ============================================================
+# SELEÇÃO DO RESULTADO MAIS CONFIÁVEL
+# ============================================================
+
+def selecionar_resultado_confiavel(
+    resultados,
+    modalidade
+):
+    """
+    Seleciona o resultado pela prioridade da fonte.
+
+    A Caixa tem prioridade absoluta quando retorna
+    um resultado estruturalmente válido.
+    """
+
+    candidatos = []
+
+    for fonte, lista in resultados.items():
+
+        for item in lista:
+
+            if not validar_concurso(
+                item,
+                modalidade
+            ):
+                continue
+
+            candidatos.append(item)
+
+    if not candidatos:
+        return None
+
+    candidatos = ordenar_por_prioridade(
+        candidatos
+    )
+
+    # O maior número de concurso disponível
+    # também é considerado para detectar atualização.
+    maior_numero = max(
+        item["concurso"]
+        for item in candidatos
+    )
+
+    candidatos_mais_recentes = [
+
+        item for item in candidatos
+
+        if item["concurso"] == maior_numero
+
+    ]
+
+    candidatos_mais_recentes = ordenar_por_prioridade(
+        candidatos_mais_recentes
+    )
+
+    return candidatos_mais_recentes[0]
+
+
+# ============================================================
+# DETECÇÃO DE DIVERGÊNCIAS
+# ============================================================
+
+def detectar_conflitos(resultados, modalidade):
+    """
+    Compara os resultados de mesmo concurso
+    entre as diferentes fontes.
+    """
+
+    por_concurso = defaultdict(list)
+
+    for fonte, lista in resultados.items():
+
+        for item in lista:
+
+            numero = item.get("concurso")
+
+            if numero:
+                por_concurso[numero].append(item)
+
+    conflitos = []
+
+    for numero, candidatos in por_concurso.items():
+
+        if len(candidatos) < 2:
+            continue
+
+        referencia = candidatos[0]
+
+        for candidato in candidatos[1:]:
+
+            if not resultados_equivalentes(
+                referencia,
+                candidato,
+                modalidade
+            ):
+
+                conflitos.append({
+
+                    "concurso": numero,
+
+                    "fonte_a": referencia.get("fonte"),
+
+                    "fonte_b": candidato.get("fonte"),
+
+                    "resultado_a": assinatura_resultado(
+                        referencia,
+                        modalidade
+                    ),
+
+                    "resultado_b": assinatura_resultado(
+                        candidato,
+                        modalidade
+                    ),
+
+                    "detectado_em": datetime.now().isoformat(),
+
+                })
+
+    return conflitos
+
+
+def salvar_conflitos(modalidade, conflitos):
+
+    if not conflitos:
+        return
+
+    caminho = caminho_conflitos(modalidade)
+
+    anteriores = ler_json(caminho, [])
+
+    if not isinstance(anteriores, list):
+        anteriores = []
+
+    mapa = {}
+
+    for item in anteriores + conflitos:
+
+        chave = (
+            item.get("concurso"),
+            item.get("fonte_a"),
+            item.get("fonte_b"),
+            json.dumps(
+                item.get("resultado_a"),
+                sort_keys=True
+            ),
+            json.dumps(
+                item.get("resultado_b"),
+                sort_keys=True
+            )
+        )
+
+        mapa[chave] = item
+
+    salvar_json(
+        caminho,
+        list(mapa.values())
+    )
+
+
+# ============================================================
+# PRESERVAÇÃO DOS DADOS RAW
+# ============================================================
+
+def atualizar_raw(modalidade, respostas):
+    """
+    Preserva as respostas das fontes separadamente.
+
+    Não substitui o histórico consolidado.
+    """
+
+    caminho = caminho_raw(modalidade)
+
+    raw_anterior = carregar_raw(modalidade)
+
+    novos = []
+
+    for fonte, lista in respostas.items():
+
+        for item in lista:
+
+            registro = {
+
+                "fonte": fonte,
+
+                "modalidade": modalidade,
+
+                "concurso": item.get("concurso"),
+
+                "coletado_em": datetime.now().isoformat(),
+
+                "dados": item,
+
+            }
+
+            registro["hash"] = calcular_hash(
+                registro["dados"]
+            )
+
+            novos.append(registro)
+
+    mapa = {}
+
+    for item in raw_anterior + novos:
+
+        chave = (
+
+            item.get("fonte"),
+
+            item.get("concurso"),
+
+            item.get("hash")
+
+        )
+
+        mapa[chave] = item
+
+    salvar_json(
+        caminho,
+        list(mapa.values())
+    )
+
+    return len(novos)
+
+
+# ============================================================
+# RECUPERAÇÃO DE CONCURSOS AUSENTES
+# ============================================================
+
+def recuperar_lacunas(
+    modalidade,
+    historico,
+    ultimo_concurso
+):
+    """
+    Procura concursos ausentes consultando a Caixa.
+
+    Mantém os registros antigos.
+    """
+
+    mapa = {
+
+        obter_numero_concurso(item): item
+
+        for item in historico
+
+    }
+
+    if not ultimo_concurso:
+        return []
+
+    numero_atual = ultimo_concurso
+
+    numero_mais_antigo = max(
+        1,
+        numero_atual - MAX_CONCURSOS_RECUPERACAO
+    )
+
+    recuperados = []
+
+    for numero in range(
+        numero_mais_antigo,
+        numero_atual + 1
+    ):
+
+        if numero in mapa:
+            continue
+
+        logger.info(
+            "%s | Recuperando concurso %s",
+            modalidade,
+            numero
+        )
+
+        resultado = buscar_caixa_concurso(
+            modalidade,
+            numero
+        )
+
+        if resultado:
+
+            recuperados.append(resultado)
+
+            mapa[numero] = resultado
+
+    return recuperados
+
+
+# ============================================================
+# MESCLAGEM SEGURA DOS HISTÓRICOS
+# ============================================================
+
+def mesclar_historicos(
+    historico_antigo,
+    novos_resultados,
+    modalidade
+):
+    """
+    Mescla sem apagar registros existentes.
+
+    A Caixa prevalece em caso de conflito de fonte.
+    """
+
+    mapa = {}
+
+    for item in historico_antigo:
+
+        numero = obter_numero_concurso(item)
+
+        if numero > 0:
+            mapa[numero] = item
+
+    novos_resultados = ordenar_por_prioridade(
+        novos_resultados
+    )
+
+    for item in novos_resultados:
+
+        numero = obter_numero_concurso(item)
+
+        if numero <= 0:
+            continue
+
+        if not validar_concurso(
+            item,
+            modalidade
+        ):
+            continue
+
+        anterior = mapa.get(numero)
+
+        if anterior is None:
+
+            mapa[numero] = item
+
+            continue
+
+        fonte_anterior = anterior.get(
+            "fonte",
+            "desconhecida"
+        )
+
+        fonte_nova = item.get(
+            "fonte",
+            "desconhecida"
+        )
+
+        if prioridade_fonte(fonte_nova) < prioridade_fonte(
+            fonte_anterior
+        ):
+
+            mapa[numero] = item
+
+        elif resultados_equivalentes(
+            anterior,
+            item,
+            modalidade
+        ):
+
+            # Preserva dados anteriores e atualiza
+            # metadados da fonte mais confiável.
+            combinado = dict(anterior)
+
+            combinado.update(item)
+
+            mapa[numero] = combinado
+
+    return ordenar_concursos(
+        list(mapa.values())
+    )
+
+
+# ============================================================
+# ATUALIZAÇÃO DOS ÚLTIMOS 10 CONCURSOS
+# ============================================================
+
+def atualizar_ultimos10(modalidade, historico):
+    """
+    Gera um arquivo independente contendo
+    exatamente os dez concursos mais recentes
+    disponíveis no histórico.
+
+    Nunca utiliza apenas os últimos registros
+    recebidos de uma API.
+    """
+
+    ordenados = deduplicar_concursos(
+        historico
+    )
+
+    ordenados = sorted(
+        ordenados,
+        key=obter_numero_concurso,
+        reverse=True
+    )
+
+    ultimos = ordenados[:QUANTIDADE_ULTIMOS]
+
+    # Arquivo em ordem cronológica crescente.
+    ultimos = sorted(
+        ultimos,
+        key=obter_numero_concurso
+    )
+
+    salvar_json(
+        caminho_ultimos10(modalidade),
+        ultimos
+    )
+
+    return ultimos
+
+
+# ============================================================
+# SINCRONIZAÇÃO INDIVIDUAL
+# ============================================================
+
+def sincronizar_modalidade(modalidade):
+    """
+    Executa sincronização completa de uma modalidade.
+    """
+
+    logger.info(
+        "================================================"
+    )
+
+    logger.info(
+        "INICIANDO: %s",
+        modalidade
+    )
+
+    historico_antigo = carregar_historico(
+        modalidade
+    )
+
+    respostas = consultar_todas_fontes(
+        modalidade
+    )
+
+    # Preserva os dados brutos coletados.
+    quantidade_raw = atualizar_raw(
+        modalidade,
+        respostas
+    )
+
+    # Identifica divergências.
+    conflitos = detectar_conflitos(
+        respostas,
+        modalidade
+    )
+
+    salvar_conflitos(
+        modalidade,
+        conflitos
+    )
+
+    # Seleciona o concurso mais recente confiável.
+    ultimo = selecionar_resultado_confiavel(
+        respostas,
+        modalidade
+    )
+
+    if not ultimo:
+
+        logger.warning(
+            "%s | Nenhuma fonte retornou resultado válido",
+            modalidade
+        )
+
+        # Mesmo sem conexão, não apaga os dados.
+        atualizar_ultimos10(
+            modalidade,
+            historico_antigo
+        )
+
+        return {
+
+            "modalidade": modalidade,
+
+            "status": "sem_atualizacao",
+
+            "historico": len(historico_antigo),
+
+            "conflitos": len(conflitos),
+
+            "raw": quantidade_raw,
+
+        }
+
+    numero_ultimo = ultimo["concurso"]
+
+    # Junta resultados de todas as fontes.
+    novos = []
+
+    for lista in respostas.values():
+        novos.extend(lista)
+
+    # Recupera lacunas recentes.
+    recuperados = recuperar_lacunas(
+        modalidade,
+        historico_antigo,
+        numero_ultimo
+    )
+
+    novos.extend(recuperados)
+
+    # Inclui o resultado selecionado.
+    novos.append(ultimo)
+
+    historico_final = mesclar_historicos(
+        historico_antigo,
+        novos,
+        modalidade
+    )
+
+    # Preserva histórico existente.
+    if PRESERVAR_HISTORICO:
+
+        numeros_antigos = {
+
+            obter_numero_concurso(item)
+
+            for item in historico_antigo
+
+        }
+
+        numeros_finais = {
+
+            obter_numero_concurso(item)
+
+            for item in historico_final
+
+        }
+
+        faltantes = numeros_antigos - numeros_finais
+
+        if faltantes:
+
+            logger.error(
+                "%s | Proteção de histórico acionada",
+                modalidade
+            )
+
+            return {
+
+                "modalidade": modalidade,
+
+                "status": "historico_inconsistente",
+
+                "historico": len(historico_antigo),
+
+                "conflitos": len(conflitos),
+
+            }
+
+    # Salva somente se houver histórico válido.
+    if historico_final:
+
+        salvar_json(
+            caminho_historico(modalidade),
+            historico_final
+        )
+
+    # Atualiza arquivo dos dez concursos.
+    ultimos10 = atualizar_ultimos10(
+        modalidade,
+        historico_final
+    )
+
+    sequencia = verificar_sequencia(
+        historico_final
+    )
+
+    resultado_sync = {
+
+        "modalidade": modalidade,
+
+        "status": "sucesso",
+
+        "concurso_mais_recente": numero_ultimo,
+
+        "historico_anterior": len(historico_antigo),
+
+        "historico_atual": len(historico_final),
+
+        "novos_registros": max(
+            0,
+            len(historico_final) - len(historico_antigo)
+        ),
+
+        "recuperados": len(recuperados),
+
+        "ultimos10": len(ultimos10),
+
+        "lacunas": sequencia["lacunas"],
+
+        "conflitos": len(conflitos),
+
+        "raw": quantidade_raw,
+
+        "sincronizado_em": datetime.now().isoformat(),
+
+    }
+
+    logger.info(
+        "%s | Último concurso: %s",
+        modalidade,
+        numero_ultimo
+    )
+
+    logger.info(
+        "%s | Histórico: %s registros",
+        modalidade,
+        len(historico_final)
+    )
+
+    logger.info(
+        "%s | Últimos 10: %s registros",
+        modalidade,
+        len(ultimos10)
+    )
+
+    return resultado_sync
+
+
+# ============================================================
+# SINCRONIZAÇÃO DE TODAS AS MODALIDADES
+# ============================================================
+
+def sincronizar_todas_modalidades():
+    """
+    Executa a sincronização de todas as modalidades.
+    """
+
+    relatorio = {
+
+        "versao": VERSAO,
+
+        "inicio": datetime.now().isoformat(),
+
+        "modalidades": {},
+
+    }
+
+    for modalidade in LOTERIAS:
+
+        try:
+
+            resultado = sincronizar_modalidade(
+                modalidade
+            )
+
+            relatorio["modalidades"][modalidade] = (
+                resultado
+            )
+
+        except Exception as erro:
+
+            logger.exception(
+                "Erro sincronizando %s",
+                modalidade
+            )
+
+            relatorio["modalidades"][modalidade] = {
+
+                "status": "erro",
+
+                "mensagem": str(erro),
+
+            }
+
+    relatorio["fim"] = datetime.now().isoformat()
+
+    salvar_json(
+        RELATORIO_PATH,
+        relatorio
+    )
+
+    return relatorio
+
+
+# ============================================================
+# FIM DA PARTE 3
+# ============================================================
+
+# A PARTE 4 CONTINUA AQUI.
+
+
+
+# ============================================================
+# LOTOLAB BRASIL - SYNC ENGINE V3
+# PARTE 4/4
+#
+# EXECUTOR PRINCIPAL
+# DIAGNOSTICO
+# AUDITORIA
+# TESTES
+# RELATORIO FINAL
+# ============================================================
+
+import argparse
+import sys
+
+
+# ============================================================
+# CORREÇÃO DE VALIDAÇÃO - SUPER SETE E DUPLA SENA
+# ============================================================
+
+def validar_concurso(resultado, modalidade):
+    """
+    Validação definitiva das modalidades.
+
+    Super Sete permite repetição de algarismos,
+    pois cada coluna possui sorteio independente.
+
+    Dupla Sena possui dois sorteios de seis dezenas.
+    """
+
+    if not isinstance(resultado, dict):
+        return False
+
+    config = LOTERIAS.get(modalidade)
+
+    if not config:
+        return False
+
+    numero = resultado.get("concurso")
+
+    if not isinstance(numero, int) or numero <= 0:
+        return False
+
+    minimo = config["minimo"]
+    maximo = config["maximo"]
+
+    if modalidade == "duplasena":
+
+        primeiro = resultado.get("dezenas", [])
+
+        segundo = resultado.get(
+            "segundo_sorteio", []
+        )
+
+        valido_1 = validar_lista_dezenas(
+            primeiro, 6, minimo, maximo
+        )
+
+        valido_2 = validar_lista_dezenas(
+            segundo, 6, minimo, maximo
+        )
+
+        resultado["validado"] = (
+            valido_1 and valido_2
+        )
+
+        return resultado["validado"]
+
+    dezenas = resultado.get("dezenas", [])
+
+    # Super Sete permite algarismos repetidos.
+    if modalidade == "supersete":
+
+        if not isinstance(dezenas, list):
+            return False
+
+        if len(dezenas) != 7:
+            return False
+
+        for dezena in dezenas:
+
+            if not isinstance(dezena, int):
+                return False
+
+            if dezena < 0 or dezena > 9:
+                return False
+
+        resultado["validado"] = True
+
+        return True
+
+    valido = validar_lista_dezenas(
+        dezenas,
+        config["quantidade"],
+        minimo,
+        maximo
+    )
+
+    if not valido:
+        return False
+
+    if modalidade == "maismilionaria":
+
+        trevos = resultado.get("trevos", [])
+
+        if not validar_lista_dezenas(
+            trevos, 2, 1, 6
+        ):
+            return False
+
+    resultado["validado"] = True
+
+    return True
+
+
+# ============================================================
+# AUDITORIA DO HISTÓRICO
+# ============================================================
+
+def auditar_historico(modalidade):
+    """
+    Verifica a integridade do arquivo principal.
+    """
+
+    historico = carregar_historico(
+        modalidade
+    )
+
+    problemas = []
+
+    numeros = [
+        obter_numero_concurso(item)
+        for item in historico
+    ]
+
+    if not historico:
+
+        problemas.append(
+            "Histórico vazio"
+        )
+
+    if len(numeros) != len(set(numeros)):
+
+        problemas.append(
+            "Existem concursos duplicados"
+        )
+
+    if numeros != sorted(numeros):
+
+        problemas.append(
+            "Histórico fora de ordem cronológica"
+        )
+
+    invalidos = []
+
+    for item in historico:
+
+        if not validar_concurso(
+            item,
+            modalidade
+        ):
+
+            invalidos.append(
+                obter_numero_concurso(item)
+            )
+
+    if invalidos:
+
+        problemas.append(
+            f"Concursos inválidos: {invalidos}"
+        )
+
+    sequencia = verificar_sequencia(
+        historico
+    )
+
+    if sequencia["lacunas"]:
+
+        problemas.append(
+            "Existem lacunas no histórico"
+        )
+
+    return {
+
+        "modalidade": modalidade,
+
+        "total": len(historico),
+
+        "primeiro_concurso": (
+            numeros[0] if numeros else None
+        ),
+
+        "ultimo_concurso": (
+            numeros[-1] if numeros else None
+        ),
+
+        "lacunas": sequencia["lacunas"],
+
+        "invalidos": invalidos,
+
+        "problemas": problemas,
+
+        "integro": len(problemas) == 0,
+
+    }
+
+
+# ============================================================
+# AUDITORIA DOS ÚLTIMOS 10
+# ============================================================
+
+def auditar_ultimos10(modalidade):
+    """
+    Compara o arquivo dos últimos dez concursos
+    com os dez registros mais recentes do histórico.
+    """
+
+    historico = carregar_historico(
+        modalidade
+    )
+
+    caminho = caminho_ultimos10(
+        modalidade
+    )
+
+    ultimos_arquivo = ler_json(
+        caminho,
+        []
+    )
+
+    if not isinstance(ultimos_arquivo, list):
+        ultimos_arquivo = []
+
+    esperados = sorted(
+        historico,
+        key=obter_numero_concurso,
+        reverse=True
+    )[:QUANTIDADE_ULTIMOS]
+
+    esperados = sorted(
+        esperados,
+        key=obter_numero_concurso
+    )
+
+    numeros_esperados = [
+        obter_numero_concurso(item)
+        for item in esperados
+    ]
+
+    numeros_arquivo = [
+        obter_numero_concurso(item)
+        for item in ultimos_arquivo
+    ]
+
+    correto = (
+        numeros_esperados == numeros_arquivo
+    )
+
+    return {
+
+        "modalidade": modalidade,
+
+        "quantidade_esperada": len(
+            numeros_esperados
+        ),
+
+        "quantidade_arquivo": len(
+            numeros_arquivo
+        ),
+
+        "concursos_esperados": numeros_esperados,
+
+        "concursos_arquivo": numeros_arquivo,
+
+        "correto": correto,
+
+    }
+
+
+# ============================================================
+# RECONSTRUÇÃO DOS ARQUIVOS
+# ============================================================
+
+def reconstruir_arquivos(modalidade):
+    """
+    Reconstrói o arquivo dos últimos dez
+    a partir do histórico principal.
+
+    Não consulta a internet.
+    """
+
+    historico = carregar_historico(
+        modalidade
+    )
+
+    if not historico:
+
+        return {
+
+            "status": "sem_historico",
+
+            "modalidade": modalidade,
+
+        }
+
+    ultimos = atualizar_ultimos10(
+        modalidade,
+        historico
+    )
+
+    auditoria = auditar_ultimos10(
+        modalidade
+    )
+
+    return {
+
+        "status": (
+            "sucesso"
+            if auditoria["correto"]
+            else "erro"
+        ),
+
+        "modalidade": modalidade,
+
+        "historico": len(historico),
+
+        "ultimos10": len(ultimos),
+
+        "auditoria": auditoria,
+
+    }
+
+
+# ============================================================
+# DIAGNÓSTICO DAS FONTES
+# ============================================================
+
+def diagnosticar_fontes(modalidade):
+    """
+    Consulta as fontes e verifica quais retornam
+    dados estruturalmente válidos.
+    """
+
+    respostas = consultar_todas_fontes(
+        modalidade
+    )
+
+    diagnostico = {}
+
+    for fonte, lista in respostas.items():
+
+        validos = []
+
+        for item in lista:
+
+            if validar_concurso(
+                item,
+                modalidade
+            ):
+
+                validos.append(item)
+
+        numeros = [
+            item["concurso"]
+            for item in validos
+        ]
+
+        diagnostico[fonte] = {
+
+            "disponivel": len(validos) > 0,
+
+            "registros": len(validos),
+
+            "ultimo_concurso": (
+                max(numeros)
+                if numeros
+                else None
+            ),
+
+            "concursos": numeros[-10:],
+
+        }
+
+    selecionado = selecionar_resultado_confiavel(
+        respostas,
+        modalidade
+    )
+
+    return {
+
+        "modalidade": modalidade,
+
+        "fontes": diagnostico,
+
+        "concurso_selecionado": (
+            selecionado["concurso"]
+            if selecionado
+            else None
+        ),
+
+        "diagnosticado_em": datetime.now().isoformat(),
+
+    }
+
+
+# ============================================================
+# TESTES AUTOMÁTICOS
+# ============================================================
+
+def executar_testes_locais():
+    """
+    Testes sem conexão com a internet.
+    """
+
+    resultados = []
+
+    def registrar(nome, condicao):
+
+        resultados.append({
+
+            "teste": nome,
+
+            "resultado": (
+                "APROVADO"
+                if condicao
+                else "FALHOU"
+            ),
+
+        })
+
+    # Teste de quantidade Mega-Sena.
+    registrar(
+        "Mega-Sena com seis dezenas",
+
+        validar_lista_dezenas(
+            [1, 10, 20, 30, 40, 60],
+            6, 1, 60
+        )
+    )
+
+    # Teste de duplicidade.
+    registrar(
+        "Mega-Sena sem duplicidade",
+
+        not validar_lista_dezenas(
+            [1, 10, 10, 30, 40, 60],
+            6, 1, 60
+        )
+    )
+
+    # Teste de Lotomania.
+    registrar(
+        "Lotomania aceita zero",
+
+        validar_lista_dezenas(
+            list(range(20)),
+            20, 0, 99
+        )
+    )
+
+    # Teste de Super Sete.
+    super_sete = {
+
+        "concurso": 100,
+
+        "dezenas": [1, 1, 3, 4, 4, 8, 9],
+
+    }
+
+    registrar(
+        "Super Sete aceita algarismos repetidos",
+
+        validar_concurso(
+            super_sete,
+            "supersete"
+        )
+    )
+
+    # Teste de Dupla Sena.
+    dupla_sena = {
+
+        "concurso": 100,
+
+        "dezenas": [1, 2, 3, 4, 5, 6],
+
+        "segundo_sorteio": [
+            10, 11, 12, 13, 14, 15
+        ],
+
+    }
+
+    registrar(
+        "Dupla Sena com dois sorteios",
+
+        validar_concurso(
+            dupla_sena,
+            "duplasena"
+        )
+    )
+
+    registrar(
+        "Dupla Sena marca registro validado",
+
+        dupla_sena.get("validado") is True
+    )
+
+    # Teste de +Milionária.
+    mais_milionaria = {
+
+        "concurso": 100,
+
+        "dezenas": [1, 5, 10, 20, 30, 50],
+
+        "trevos": [2, 5],
+
+    }
+
+    registrar(
+        "+Milionária com dois trevos",
+
+        validar_concurso(
+            mais_milionaria,
+            "maismilionaria"
+        )
+    )
+
+    # Teste de deduplicação.
+    lista = [
+
+        {"numero": 10},
+
+        {"numero": 11},
+
+        {"numero": 10},
+
+    ]
+
+    deduplicada = deduplicar_concursos(
+        lista
+    )
+
+    registrar(
+        "Deduplicação de concursos",
+
+        len(deduplicada) == 2
+    )
+
+    # Teste de lacunas.
+    lacunas = identificar_lacunas([
+
+        {"numero": 10},
+
+        {"numero": 11},
+
+        {"numero": 13},
+
+    ])
+
+    registrar(
+        "Detecção de concurso ausente",
+
+        lacunas == [12]
+    )
+
+    # Teste de comparação.
+    a = {
+
+        "concurso": 100,
+
+        "dezenas": [1, 2, 3, 4, 5, 6],
+
+    }
+
+    b = {
+
+        "concurso": 100,
+
+        "dezenas": [6, 5, 4, 3, 2, 1],
+
+    }
+
+    registrar(
+        "Comparação independente da ordem",
+
+        resultados_equivalentes(
+            a,
+            b,
+            "megasena"
+        )
+    )
+
+    aprovados = sum(
+        1
+        for item in resultados
+        if item["resultado"] == "APROVADO"
+    )
+
+    total = len(resultados)
+
+    relatorio = {
+
+        "total_testes": total,
+
+        "aprovados": aprovados,
+
+        "falhas": total - aprovados,
+
+        "status": (
+            "APROVADO"
+            if aprovados == total
+            else "FALHOU"
+        ),
+
+        "testes": resultados,
+
+        "executado_em": datetime.now().isoformat(),
+
+    }
+
+    salvar_json(
+        BASE_DIR / "testes_sync.json",
+        relatorio
+    )
+
+    for item in resultados:
+
+        logger.info(
+            "TESTE | %s | %s",
+            item["teste"],
+            item["resultado"]
+        )
+
+    logger.info(
+        "TESTES: %s/%s aprovados",
+        aprovados,
+        total
+    )
+
+    return relatorio
+
+
+# ============================================================
+# AUDITORIA GERAL
+# ============================================================
+
+def auditar_todas_modalidades():
+
+    resultado = {}
+
+    for modalidade in LOTERIAS:
+
+        resultado[modalidade] = {
+
+            "historico": auditar_historico(
+                modalidade
+            ),
+
+            "ultimos10": auditar_ultimos10(
+                modalidade
+            ),
+
+        }
+
+    return resultado
+
+
+# ============================================================
+# RELATÓRIO FINAL
+# ============================================================
+
+def gerar_relatorio_final(
+    sincronizacao=None,
+    auditoria=None,
+    testes=None
+):
+
+    relatorio = {
+
+        "sistema": "LotoLab Brasil",
+
+        "versao": VERSAO,
+
+        "executado_em": datetime.now().isoformat(),
+
+        "sincronizacao": sincronizacao or {},
+
+        "auditoria": auditoria or {},
+
+        "testes": testes or {},
+
+    }
+
+    salvar_json(
+        BASE_DIR / "sync_report_final.json",
+        relatorio
+    )
+
+    return relatorio
+
+
+# ============================================================
+# EXECUTOR COMPLETO
+# ============================================================
+
+def executar_sistema():
+    """
+    Executa sincronização, auditoria e testes.
+    """
+
+    logger.info(
+        "============================================"
+    )
+
+    logger.info(
+        "LOTOLAB BRASIL - SYNC ENGINE V3"
+    )
+
+    logger.info(
+        "INICIANDO SISTEMA COMPLETO"
+    )
+
+    # 1. Sincronização.
+    sincronizacao = sincronizar_todas_modalidades()
+
+    # 2. Auditoria.
+    auditoria = auditar_todas_modalidades()
+
+    # 3. Testes locais.
+    testes = executar_testes_locais()
+
+    # 4. Relatório consolidado.
+    relatorio = gerar_relatorio_final(
+        sincronizacao,
+        auditoria,
+        testes
+    )
+
+    logger.info(
+        "============================================"
+    )
+
+    logger.info(
+        "PROCESSAMENTO FINALIZADO"
+    )
+
+    logger.info(
+        "Relatório: %s",
+        BASE_DIR / "sync_report_final.json"
+    )
+
+    return relatorio
+
+
+# ============================================================
+# EXECUÇÃO INDIVIDUAL
+# ============================================================
+
+def executar_modalidade(modalidade):
+    """
+    Sincroniza uma modalidade e executa auditoria.
+    """
+
+    sincronizacao = sincronizar_modalidade(
+        modalidade
+    )
+
+    auditoria = {
+
+        "historico": auditar_historico(
+            modalidade
+        ),
+
+        "ultimos10": auditar_ultimos10(
+            modalidade
+        ),
+
+    }
+
+    return gerar_relatorio_final(
+        {modalidade: sincronizacao},
+        {modalidade: auditoria}
+    )
+
+
+# ============================================================
+# INTERFACE DE LINHA DE COMANDO
+# ============================================================
+
+def main():
+
+    parser = argparse.ArgumentParser(
+
+        description=(
+            "LotoLab Brasil - Sync Engine V3"
+        )
+
+    )
+
+    parser.add_argument(
+
+        "--modalidade",
+
+        choices=list(LOTERIAS.keys()),
+
+        help="Sincronizar somente uma modalidade"
+
+    )
+
+    parser.add_argument(
+
+        "--diagnostico",
+
+        action="store_true",
+
+        help="Diagnosticar as fontes disponíveis"
+
+    )
+
+    parser.add_argument(
+
+        "--reconstruir",
+
+        action="store_true",
+
+        help="Reconstruir os arquivos dos últimos dez"
+
+    )
+
+    parser.add_argument(
+
+        "--testes",
+
+        action="store_true",
+
+        help="Executar testes locais"
+
+    )
+
+    parser.add_argument(
+
+        "--sem-sync",
+
+        action="store_true",
+
+        help="Não executar sincronização"
+
+    )
+
+    args = parser.parse_args()
+
+    if args.testes:
+
+        executar_testes_locais()
+
+        return
+
+    if args.reconstruir:
+
+        modalidades = (
+
+            [args.modalidade]
+            if args.modalidade
+            else list(LOTERIAS.keys())
+
+        )
+
+        for modalidade in modalidades:
+
+            resultado = reconstruir_arquivos(
+                modalidade
+            )
+
+            logger.info(
+                "RECONSTRUÇÃO | %s",
+                resultado
+            )
+
+        return
+
+    if args.diagnostico:
+
+        modalidades = (
+
+            [args.modalidade]
+            if args.modalidade
+            else list(LOTERIAS.keys())
+
+        )
+
+        for modalidade in modalidades:
+
+            resultado = diagnosticar_fontes(
+                modalidade
+            )
+
+            logger.info(
+                "DIAGNÓSTICO | %s",
+                json.dumps(
+                    resultado,
+                    ensure_ascii=False
+                )
+            )
+
+        return
+
+    if args.sem_sync:
+
+        auditoria = auditar_todas_modalidades()
+
+        gerar_relatorio_final(
+            auditoria=auditoria
+        )
+
+        logger.info(
+            "Auditoria concluída sem sincronização."
+        )
+
+        return
+
+    if args.modalidade:
+
+        executar_modalidade(
+            args.modalidade
+        )
+
+    else:
+
+        executar_sistema()
+
+
+# ============================================================
+# INICIALIZAÇÃO
+# ============================================================
+
+if __name__ == "__main__":
+
+    try:
+
+        main()
+
+    except KeyboardInterrupt:
+
+        logger.warning(
+            "Execução interrompida pelo usuário."
+        )
+
+        sys.exit(130)
+
+    except Exception as erro:
+
+        logger.exception(
+            "ERRO FATAL NO SYNC ENGINE: %s",
+            erro
+        )
+
+        sys.exit(1)
+
+
+# ============================================================
+# FIM DO LOTOLAB BRASIL - SYNC ENGINE V3
+# ============================================================
