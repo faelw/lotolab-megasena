@@ -4,20 +4,19 @@
     "concurso": 7172,
     "data": "19/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": false,
-    "dezenasOrdemSorteio": [
-      "48",
-      "40",
-      "04",
-      "45",
-      "11"
-    ],
     "dezenas": [
       "04",
       "11",
       "40",
       "45",
       "48"
+    ],
+    "dezenasOrdemSorteio": [
+      "48",
+      "40",
+      "04",
+      "45",
+      "11"
     ],
     "trevos": [],
     "timeCoracao": null,
@@ -48,17 +47,8 @@
         "valorPremio": 4.33
       }
     ],
-    "estadosPremiados": [],
-    "observacao": "",
     "acumulou": true,
-    "proximoConcurso": 7173,
-    "dataProximoConcurso": "29/11/2026",
-    "localGanhadores": [],
-    "valorArrecadado": 5735685.0,
-    "valorAcumuladoConcurso_0_5": 0.0,
-    "valorAcumuladoConcursoEspecial": 62193912.34,
-    "valorAcumuladoProximoConcurso": 62193912.34,
-    "valorEstimadoProximoConcurso": 50000000.0
+    "fonte": "espelho-guto"
   },
   {
     "loteria": "quina",

@@ -106,7 +106,14 @@
     "concurso": 410,
     "data": "25/11/2026",
     "local": "Espaço da Sorte em SAO PAULO, SP",
-    "concursoEspecial": false,
+    "dezenas": [
+      "07",
+      "10",
+      "17",
+      "19",
+      "24",
+      "39"
+    ],
     "dezenasOrdemSorteio": [
       "19",
       "24",
@@ -116,14 +123,6 @@
       "17",
       "02",
       "06"
-    ],
-    "dezenas": [
-      "07",
-      "10",
-      "17",
-      "19",
-      "24",
-      "39"
     ],
     "trevos": [
       "02",
@@ -193,17 +192,8 @@
         "valorPremio": 6.0
       }
     ],
-    "estadosPremiados": [],
-    "observacao": "",
     "acumulou": true,
-    "proximoConcurso": 411,
-    "dataProximoConcurso": "27/11/2026",
-    "localGanhadores": [],
-    "valorArrecadado": 8379210.0,
-    "valorAcumuladoConcurso_0_5": 0.0,
-    "valorAcumuladoConcursoEspecial": 0.0,
-    "valorAcumuladoProximoConcurso": 118017233.84,
-    "valorEstimadoProximoConcurso": 119000000.0
+    "fonte": "espelho-guto"
   },
   {
     "loteria": "maismilionaria",

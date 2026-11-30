@@ -4,16 +4,6 @@
     "concurso": 2473,
     "data": "26/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": false,
-    "dezenasOrdemSorteio": [
-      "23",
-      "41",
-      "07",
-      "16",
-      "11",
-      "20",
-      "42"
-    ],
     "dezenas": [
       "07",
       "11",
@@ -21,6 +11,15 @@
       "20",
       "23",
       "41",
+      "42"
+    ],
+    "dezenasOrdemSorteio": [
+      "23",
+      "41",
+      "07",
+      "16",
+      "11",
+      "20",
       "42"
     ],
     "trevos": [],
@@ -64,17 +63,8 @@
         "valorPremio": 8.5
       }
     ],
-    "estadosPremiados": [],
-    "observacao": "",
     "acumulou": true,
-    "proximoConcurso": 2474,
-    "dataProximoConcurso": "29/11/2026",
-    "localGanhadores": [],
-    "valorArrecadado": 3528122.5,
-    "valorAcumuladoConcurso_0_5": 405796.23,
-    "valorAcumuladoConcursoEspecial": 0.0,
-    "valorAcumuladoProximoConcurso": 30367603.05,
-    "valorEstimadoProximoConcurso": 31000000.0
+    "fonte": "espelho-guto"
   },
   {
     "loteria": "timemania",

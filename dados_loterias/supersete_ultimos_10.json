@@ -4,8 +4,7 @@
     "concurso": 926,
     "data": "25/11/2026",
     "local": "Espaço da Sorte em SAO PAULO, SP",
-    "concursoEspecial": false,
-    "dezenasOrdemSorteio": [
+    "dezenas": [
       "02",
       "00",
       "06",
@@ -14,7 +13,7 @@
       "09",
       "08"
     ],
-    "dezenas": [
+    "dezenasOrdemSorteio": [
       "02",
       "00",
       "06",
@@ -58,17 +57,8 @@
         "valorPremio": 6.0
       }
     ],
-    "estadosPremiados": [],
-    "observacao": "",
     "acumulou": true,
-    "proximoConcurso": 927,
-    "dataProximoConcurso": "27/11/2026",
-    "localGanhadores": [],
-    "valorArrecadado": 453984.0,
-    "valorAcumuladoConcurso_0_5": 0.0,
-    "valorAcumuladoConcursoEspecial": 0.0,
-    "valorAcumuladoProximoConcurso": 683174.21,
-    "valorEstimadoProximoConcurso": 750000.0
+    "fonte": "espelho-guto"
   },
   {
     "loteria": "supersete",

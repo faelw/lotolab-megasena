@@ -4,15 +4,6 @@
     "concurso": 3091,
     "data": "26/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": false,
-    "dezenasOrdemSorteio": [
-      "04",
-      "28",
-      "22",
-      "37",
-      "23",
-      "19"
-    ],
     "dezenas": [
       "04",
       "19",
@@ -20,6 +11,14 @@
       "23",
       "28",
       "37"
+    ],
+    "dezenasOrdemSorteio": [
+      "04",
+      "28",
+      "22",
+      "37",
+      "23",
+      "19"
     ],
     "trevos": [],
     "timeCoracao": null,
@@ -44,17 +43,8 @@
         "valorPremio": 438.52
       }
     ],
-    "estadosPremiados": [],
-    "observacao": "",
     "acumulou": true,
-    "proximoConcurso": 3092,
-    "dataProximoConcurso": "29/11/2026",
-    "localGanhadores": [],
-    "valorArrecadado": 53285976.0,
-    "valorAcumuladoConcurso_0_5": 7994869.48,
-    "valorAcumuladoConcursoEspecial": 164536680.47,
-    "valorAcumuladoProximoConcurso": 72433569.75,
-    "valorEstimadoProximoConcurso": 82000000.0
+    "fonte": "espelho-guto"
   },
   {
     "loteria": "megasena",
