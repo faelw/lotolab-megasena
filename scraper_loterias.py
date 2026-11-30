@@ -1,7 +1,8 @@
 """
 ===============================================================================
-SYNC LOTERIAS — LotoLab Brasil (Cascata 4 Fontes + Circuit Breaker)
-Fontes: Caixa Oficial -> Guidi API -> Vercel API -> Heroku API
+SYNC LOTERIAS — LotoLab Brasil (Versão Definitiva para GitHub Actions)
+Fontes: Caixa Oficial + Guidi API + Vercel API + Heroku API
+Recursos: Circuit Breaker, Seleção por Maior Concurso, Dupla Sena, Super Sete e +Milionária
 ===============================================================================
 """
 
@@ -52,7 +53,7 @@ DELAY_ENTRE_REQ = 0.25
 
 ULTIMOS_QTD = 10
 
-# Circuit Breakers individuais por provedor
+# Circuit Breakers individuais por provedor (evita travar o runner se um IP for bloqueado)
 BLOQUEADO = {
     "caixa": False,
     "guidi": False,
@@ -154,10 +155,10 @@ def get_com_retry(url: str, provedor: str, verify: bool = True) -> Any | None:
             if resposta.status_code == 200:
                 return resposta.json()
 
-            log.warning(f"⚠️ [{provedor.upper()}] HTTP {resposta.status_code} em {url} (tentativa {tentativa}/{MAX_RETRIES})")
+            log.warning(f"⚠️ [{provedor.upper()}] HTTP {resposta.status_code} em {url} ({tentativa}/{MAX_RETRIES})")
             if resposta.status_code in (403, 429, 503):
                 BLOQUEADO[provedor] = True
-                log.warning(f"🚫 Provedor {provedor.upper()} bloqueado/indisponível. Pulando nas próximas chamadas.")
+                log.warning(f"🚫 Provedor {provedor.upper()} bloqueado/indisponível. Ignorando nas próximas chamadas.")
                 return None
 
         except Exception as erro:
@@ -177,7 +178,7 @@ def get_com_retry(url: str, provedor: str, verify: bool = True) -> Any | None:
 # =============================================================================
 
 def formatar_padrao_caixa(dados_brutos: dict, loteria: str) -> dict | None:
-    """Normaliza respostas no schema oficial da Caixa (usado pela Caixa e pela Guidi API)."""
+    """Normaliza respostas no schema oficial da Caixa (Caixa Oficial e Guidi API)."""
     if not isinstance(dados_brutos, dict):
         return None
     concurso = numero_concurso(dados_brutos.get("numero") or dados_brutos.get("concurso"))
@@ -303,31 +304,18 @@ def resumir(jogo: dict) -> dict:
     return resumo
 
 # =============================================================================
-# BUSCA EM CASCATA (CAIXA -> GUIDI -> VERCEL -> HEROKU)
+# BUSCA EM CASCATA COM ELEIÇÃO DO CONCURSO MAIS RECENTE
 # =============================================================================
 
-def buscar_concurso_individual(loteria: str, concurso: int | str = "") -> tuple[dict | None, str]:
-    """Tenta buscar um concurso específico na Caixa e depois na Guidi API."""
-    sufixo = f"/{concurso}" if concurso != "" else ""
-
-    # 1. Caixa Oficial
-    dados = get_com_retry(f"{CAIXA_URL}/{loteria}{sufixo}", provedor="caixa", verify=False)
-    if isinstance(dados, dict):
-        fmt = formatar_padrao_caixa(dados, loteria)
+def buscar_concurso_especifico(loteria: str, concurso: int) -> tuple[dict | None, str]:
+    """Busca um número de concurso específico para preenchimento de lacunas."""
+    dados_caixa = get_com_retry(f"{CAIXA_URL}/{loteria}/{concurso}", provedor="caixa", verify=False)
+    if isinstance(dados_caixa, dict):
+        fmt = formatar_padrao_caixa(dados_caixa, loteria)
         if fmt:
             return fmt, "CAIXA"
-        # Concurso em apuração: tenta anterior
-        num = numero_concurso(dados.get("numero"))
-        if concurso == "" and num > 1:
-            dados_ant = get_com_retry(f"{CAIXA_URL}/{loteria}/{num - 1}", provedor="caixa", verify=False)
-            if isinstance(dados_ant, dict):
-                fmt_ant = formatar_padrao_caixa(dados_ant, loteria)
-                if fmt_ant:
-                    return fmt_ant, "CAIXA"
 
-    # 2. Guidi API (usa endpoint /ultimo ou /{numero})
-    guidi_sufixo = f"/{concurso}" if concurso != "" else "/ultimo"
-    dados_guidi = get_com_retry(f"{GUIDI_URL}/{loteria}{guidi_sufixo}", provedor="guidi", verify=True)
+    dados_guidi = get_com_retry(f"{GUIDI_URL}/{loteria}/{concurso}", provedor="guidi", verify=True)
     if isinstance(dados_guidi, dict):
         fmt = formatar_padrao_caixa(dados_guidi, loteria)
         if fmt:
@@ -350,6 +338,48 @@ def buscar_lote_fallback(loteria: str) -> tuple[list[dict], str]:
                 return normalizados, provedor.upper()
     return [], ""
 
+def buscar_melhor_concurso(loteria: str) -> tuple[dict | None, str, list[dict]]:
+    """
+    Consulta todas as fontes disponíveis e retorna aquela com o MAIOR número
+    de concurso (impede ficar preso em um espelho atrasado no fim de semana).
+    """
+    candidatos: list[tuple[int, dict, str]] = []
+    lote_normalizado: list[dict] = []
+
+    # 1. Caixa Oficial
+    dados_caixa = get_com_retry(f"{CAIXA_URL}/{loteria}", provedor="caixa", verify=False)
+    if isinstance(dados_caixa, dict):
+        fmt = formatar_padrao_caixa(dados_caixa, loteria)
+        if not fmt:
+            num = numero_concurso(dados_caixa.get("numero"))
+            if num > 1:
+                dados_ant = get_com_retry(f"{CAIXA_URL}/{loteria}/{num - 1}", provedor="caixa", verify=False)
+                if isinstance(dados_ant, dict):
+                    fmt = formatar_padrao_caixa(dados_ant, loteria)
+        if fmt:
+            candidatos.append((fmt["concurso"], fmt, "CAIXA"))
+
+    # 2. Guidi API
+    dados_guidi = get_com_retry(f"{GUIDI_URL}/{loteria}/ultimo", provedor="guidi", verify=True)
+    if isinstance(dados_guidi, dict):
+        fmt_g = formatar_padrao_caixa(dados_guidi, loteria)
+        if fmt_g:
+            candidatos.append((fmt_g["concurso"], fmt_g, "GUIDI"))
+
+    # 3. Se nenhuma individual respondeu (ou para checar Vercel/Heroku se estiverem atrasadas)
+    if not candidatos:
+        lote_normalizado, fonte_lote = buscar_lote_fallback(loteria)
+        if lote_normalizado:
+            candidatos.append((lote_normalizado[0]["concurso"], lote_normalizado[0], fonte_lote))
+
+    if not candidatos:
+        return None, "", []
+
+    # Ordena pelo maior número de concurso
+    candidatos.sort(key=lambda x: x[0], reverse=True)
+    _, melhor_dado, melhor_fonte = candidatos[0]
+    return melhor_dado, melhor_fonte, lote_normalizado
+
 # =============================================================================
 # LÓGICA CORE
 # =============================================================================
@@ -360,21 +390,14 @@ def process_loteria(loteria: str) -> bool:
     cam_todos = os.path.join(OUTPUT_DIR, f"{loteria}_todos.json")
     cam_ultimos = os.path.join(OUTPUT_DIR, f"{loteria}_ultimos_10.json")
 
-    dados_recente, fonte_usada = buscar_concurso_individual(loteria)
-    lote_normalizado: list[dict] = []
-
-    # Se Caixa e Guidi falharem, tenta lote no Vercel/Heroku
-    if not dados_recente:
-        lote_normalizado, fonte_usada = buscar_lote_fallback(loteria)
-        if lote_normalizado:
-            dados_recente = lote_normalizado[0]
+    dados_recente, fonte_usada, lote_normalizado = buscar_melhor_concurso(loteria)
 
     if not dados_recente:
-        log.error(f"❌ Falha fatal: Nenhuma das 4 fontes respondeu para {loteria.upper()}.")
+        log.error(f"❌ Falha fatal: Nenhuma fonte respondeu para {loteria.upper()}.")
         return False
 
     concurso_atual = dados_recente["concurso"]
-    log.info(f"📡 Fonte ativa: [{fonte_usada}] | Concurso mais recente: #{concurso_atual} ({dados_recente.get('data')})")
+    log.info(f"📡 Fonte vencedora: [{fonte_usada}] | Concurso mais recente: #{concurso_atual} ({dados_recente.get('data')})")
 
     todos = ler_json(cam_todos)
     ultimos_existentes = ler_json(cam_ultimos)
@@ -403,7 +426,7 @@ def process_loteria(loteria: str) -> bool:
         if concurso_atual - ultimo_salvo > 1:
             log.info(f"🔍 Preenchendo lacuna de #{ultimo_salvo + 1} até #{concurso_atual - 1}...")
             for numero in range(ultimo_salvo + 1, concurso_atual):
-                item_lacuna, _ = buscar_concurso_individual(loteria, numero)
+                item_lacuna, _ = buscar_concurso_especifico(loteria, numero)
                 if item_lacuna:
                     novos.append(item_lacuna)
                 time.sleep(DELAY_ENTRE_REQ)
@@ -424,9 +447,8 @@ def process_loteria(loteria: str) -> bool:
     else:
         inicio = max(1, concurso_atual - ULTIMOS_QTD + 1)
         for numero in range(concurso_atual - 1, inicio - 1, -1):
-            # Só busca na rede se ainda não estiver no cache local
             if numero not in ids_existentes:
-                item_ant, _ = buscar_concurso_individual(loteria, numero)
+                item_ant, _ = buscar_concurso_especifico(loteria, numero)
                 if item_ant:
                     ultimos_novos.append(item_ant)
                 time.sleep(DELAY_ENTRE_REQ)
@@ -440,7 +462,8 @@ def process_loteria(loteria: str) -> bool:
     return False
 
 def main() -> None:
-    log.info("🚀 Iniciando sincronização multi-fonte...")
+    modo_http = "curl_cffi (Chrome TLS)" if USAR_CURL_CFFI else "requests padrão"
+    log.info(f"🚀 Iniciando sincronização multi-fonte ({modo_http})...")
     sucessos = 0
     for loteria in LOTERIAS:
         try:
