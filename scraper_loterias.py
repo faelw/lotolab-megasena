@@ -513,4 +513,756 @@ def normalizar_item_generico(
         adaptado["dezenasOrdemSorteio"] = adaptado["dezenas"]
 
     return adaptado
+# =============================================================================
+# RESUMO E VALIDACAO
+# =============================================================================
 
+CAMPOS_RESUMO_EXTRA = (
+    "trevos", "dezenas2", "mesSorte", "timeCoracao", "jogos"
+)
+
+
+def resumir(jogo: dict) -> dict:
+
+    resumo = {
+        "concurso": numero_concurso(jogo.get("concurso")),
+        "data": jogo.get("data", ""),
+        "dezenas": jogo.get("dezenas", []),
+    }
+
+    for campo in CAMPOS_RESUMO_EXTRA:
+        valor = jogo.get(campo)
+        if valor:
+            resumo[campo] = valor
+
+    return resumo
+
+
+def validar(item: dict, loteria: str) -> bool:
+
+    if not item or numero_concurso(item.get("concurso")) <= 0:
+        return False
+
+    c = item["concurso"]
+
+    if loteria in SEM_DEZENAS:
+        if not item.get("jogos"):
+            log.warning(
+                f"! {loteria} #{c}: sem lista de jogos - descartado"
+            )
+            return False
+
+        return True
+
+    esperado = DEZENAS_ESPERADAS.get(loteria, 0)
+    dezenas = item.get("dezenas") or []
+
+    if esperado and len(dezenas) != esperado:
+        log.warning(
+            f"! {loteria} #{c}: {len(dezenas)} dezenas "
+            f"(esperado {esperado}) - descartado"
+        )
+        return False
+
+    if loteria == "maismilionaria" and not item.get("trevos"):
+        log.warning(f"! maismilionaria #{c}: trevos vazios")
+
+    if loteria == "diadesorte" and not item.get("mesSorte"):
+        log.warning(f"! diadesorte #{c}: mesSorte vazio")
+
+    if loteria == "timemania" and not item.get("timeCoracao"):
+        log.warning(f"! timemania #{c}: timeCoracao vazio")
+
+    if loteria == "duplasena" and not item.get("dezenas2"):
+        log.warning(f"! duplasena #{c}: 2o sorteio ausente")
+
+    return True
+
+
+# =============================================================================
+# FONTE A: DOWNLOAD EM LOTE DA CAIXA
+# =============================================================================
+
+def _parse_tabela_caixa(
+    conteudo: bytes,
+    loteria: str,
+) -> list[dict]:
+
+    try:
+        texto = conteudo.decode("utf-8", errors="replace")
+    except Exception:
+        return []
+
+    if "<" not in texto:
+        return _parse_csv_caixa(texto, loteria)
+
+    linhas = re.findall(r"<tr[^>]*>(.*?)</tr>", texto, re.S | re.I)
+
+    registros: list[dict] = []
+
+    for linha in linhas:
+
+        celulas = [
+            re.sub(r"<[^>]+>", "", c).replace("&nbsp;", " ").strip()
+            for c in re.findall(
+                r"<t[dh][^>]*>(.*?)</t[dh]>",
+                linha,
+                re.S | re.I,
+            )
+        ]
+
+        if len(celulas) < 3:
+            continue
+
+        concurso = numero_concurso(celulas[0])
+
+        if concurso <= 0:
+            continue
+
+        data = (
+            celulas[1]
+            if re.match(r"\d{2}/\d{2}/\d{4}", celulas[1])
+            else ""
+        )
+
+        if not data:
+            continue
+
+        dezenas = [
+            c.zfill(2)
+            for c in celulas[2:]
+            if re.fullmatch(r"\d{1,2}", c.strip())
+        ]
+
+        esperado = DEZENAS_ESPERADAS.get(loteria, 0)
+
+        if esperado:
+            dezenas = dezenas[:esperado]
+
+            if len(dezenas) < esperado:
+                continue
+
+        registros.append({
+            "loteria": loteria,
+            "concurso": concurso,
+            "data": data,
+            "dezenas": (
+                dezenas if loteria == "supersete"
+                else sorted(dezenas)
+            ),
+            "dezenasOrdemSorteio": dezenas,
+            "fonte": "caixa-download",
+        })
+
+    return registros
+
+
+def _parse_csv_caixa(
+    texto: str,
+    loteria: str,
+) -> list[dict]:
+
+    registros: list[dict] = []
+
+    for campos in csv.reader(
+        io.StringIO(texto),
+        delimiter=";",
+    ):
+
+        if len(campos) < 3:
+            continue
+
+        concurso = numero_concurso(campos[0])
+
+        if concurso <= 0 or not re.match(
+            r"\d{2}/\d{2}/\d{4}",
+            campos[1].strip(),
+        ):
+            continue
+
+        dezenas = [
+            c.strip().zfill(2)
+            for c in campos[2:]
+            if re.fullmatch(r"\d{1,2}", c.strip())
+        ]
+
+        esperado = DEZENAS_ESPERADAS.get(loteria, 0)
+
+        if esperado and len(dezenas) < esperado:
+            continue
+
+        if esperado:
+            dezenas = dezenas[:esperado]
+
+        registros.append({
+            "loteria": loteria,
+            "concurso": concurso,
+            "data": campos[1].strip(),
+            "dezenas": (
+                dezenas if loteria == "supersete"
+                else sorted(dezenas)
+            ),
+            "dezenasOrdemSorteio": dezenas,
+            "fonte": "caixa-download",
+        })
+
+    return registros
+
+
+def fetch_download_lote(loteria: str) -> list[dict]:
+
+    modalidade = MODALIDADE_DOWNLOAD.get(loteria)
+
+    if not modalidade or loteria in SEM_DEZENAS:
+        return []
+
+    url = (
+        f"{CAIXA_DOWNLOAD_URL}"
+        f"?modalidade={requests.utils.quote(modalidade)}"
+    )
+
+    log.info(f"  v Tentando download em lote: {modalidade}")
+
+    conteudo = get_com_retry(
+        url,
+        verify=VERIFY_CAIXA,
+        raw=True,
+    )
+
+    if not conteudo:
+        log.warning("  ! Download em lote indisponivel")
+        return []
+
+    registros = _parse_tabela_caixa(conteudo, loteria)
+
+    if registros:
+        log.info(
+            f"  OK Download em lote: {len(registros)} concursos"
+        )
+    else:
+        log.warning("  ! Download em lote sem registros utilizaveis")
+
+    return registros
+
+
+# =============================================================================
+# FONTE B: ESPELHOS
+# =============================================================================
+
+def _slug_espelho(espelho: dict, loteria: str) -> str:
+    return espelho["nomes"].get(loteria, loteria)
+
+
+def fetch_lote(loteria: str) -> list[dict]:
+
+    if not USAR_FONTE_LOTE:
+        return []
+
+    for espelho in ESPELHOS:
+
+        slug = _slug_espelho(espelho, loteria)
+
+        dados = get_com_retry(
+            f"{espelho['base']}/{slug}",
+            verify=True,
+        )
+
+        if not isinstance(dados, list) or not dados:
+            continue
+
+        itens = []
+
+        for bruto in dados:
+
+            nrm = normalizar_item_generico(
+                bruto,
+                loteria,
+                espelho["schema"],
+            )
+
+            if nrm and validar(nrm, loteria):
+                itens.append(nrm)
+
+        if itens:
+            log.info(
+                f"  OK Espelho '{espelho['nome']}': "
+                f"{len(itens)} concursos"
+            )
+            return itens
+
+    return []
+
+
+def fetch_concurso_qualquer_fonte(
+    loteria: str,
+    concurso: int,
+) -> dict | None:
+
+    dados = fetch_caixa(loteria, concurso)
+
+    if dados:
+        item = formatar_caixa(dados, loteria)
+
+        if item and validar(item, loteria):
+            return item
+
+    for espelho in ESPELHOS:
+
+        slug = _slug_espelho(espelho, loteria)
+
+        bruto = get_com_retry(
+            f"{espelho['base']}/{slug}/{concurso}",
+            verify=True,
+        )
+
+        if isinstance(bruto, dict):
+
+            item = normalizar_item_generico(
+                bruto,
+                loteria,
+                espelho["schema"],
+            )
+
+            if item and validar(item, loteria):
+                return item
+
+    return None
+
+
+def obter_concurso_atual(
+    loteria: str,
+) -> tuple[int, dict | None]:
+
+    log.info("  > Buscando concurso oficial na Caixa...")
+
+    dados = fetch_caixa(loteria)
+
+    if dados:
+        item = formatar_caixa(dados, loteria)
+
+        if item and validar(item, loteria):
+            return item["concurso"], item
+
+    log.warning("  ! Caixa falhou. Tentando espelhos (/latest)...")
+
+    for espelho in ESPELHOS:
+
+        slug = _slug_espelho(espelho, loteria)
+
+        for sufixo in ("latest", "ultimo"):
+
+            bruto = get_com_retry(
+                f"{espelho['base']}/{slug}/{sufixo}",
+                verify=True,
+            )
+
+            if isinstance(bruto, dict):
+
+                item = normalizar_item_generico(
+                    bruto,
+                    loteria,
+                    espelho["schema"],
+                )
+
+                if item and validar(item, loteria):
+                    log.info(
+                        f"  OK Concurso atual via '{espelho['nome']}'"
+                    )
+                    return item["concurso"], item
+
+    log.warning("  ! Tentando historico completo dos espelhos...")
+
+    lote = fetch_lote(loteria)
+
+    if lote:
+        topo = ordenar_por_concurso(lote)[0]
+        return topo["concurso"], topo
+
+    return 0, None
+
+
+# =============================================================================
+# LOGICA CORE
+# =============================================================================
+
+def reconstruir_completo(
+    loteria: str,
+    concurso_mais_recente: int,
+) -> list[dict]:
+
+    log.info(
+        f"  @ Reconstruindo {loteria.upper()} "
+        f"de 1 a #{concurso_mais_recente}..."
+    )
+
+    completos: list[dict] = []
+    ids: set[int] = set()
+
+    def absorver(itens: list[dict]) -> None:
+
+        for item in itens:
+
+            n = numero_concurso(item.get("concurso"))
+
+            if 0 < n <= concurso_mais_recente and n not in ids:
+                completos.append(item)
+                ids.add(n)
+
+    if USAR_DOWNLOAD_LOTE:
+        absorver(fetch_download_lote(loteria))
+
+    if USAR_FONTE_LOTE:
+        absorver(fetch_lote(loteria))
+
+    faltando = [
+        n for n in range(1, concurso_mais_recente + 1)
+        if n not in ids
+    ]
+
+    if faltando:
+        log.info(
+            f"  @ {len(faltando)} concurso(s) faltando - "
+            "buscando um a um"
+        )
+
+    for i, numero in enumerate(faltando, 1):
+
+        item = fetch_concurso_qualquer_fonte(loteria, numero)
+
+        if item:
+            completos.append(item)
+            ids.add(item["concurso"])
+
+        if i % 50 == 0:
+            log.info(f"     ... {i}/{len(faltando)}")
+
+        time.sleep(DELAY_ENTRE_REQ)
+
+    return deduplicar_por_concurso(completos)
+
+
+def preencher_lacunas(
+    loteria: str,
+    todos: list[dict],
+    alvo: int,
+) -> list[dict]:
+
+    if not PREENCHER_LACUNAS:
+        return []
+
+    existentes = {
+        numero_concurso(i.get("concurso"))
+        for i in todos
+    }
+
+    faltando = [
+        n for n in range(1, alvo + 1)
+        if n not in existentes
+    ]
+
+    if not faltando:
+        return []
+
+    total = len(faltando)
+
+    if total > MAX_LACUNAS_POR_RUN:
+        log.warning(
+            f"  ! {total} lacunas; buscando "
+            f"{MAX_LACUNAS_POR_RUN} nesta execucao"
+        )
+        faltando = faltando[:MAX_LACUNAS_POR_RUN]
+
+    log.info(
+        f"  ? Preenchendo {len(faltando)} lacuna(s): "
+        f"{faltando[:8]}"
+        f"{'...' if len(faltando) > 8 else ''}"
+    )
+
+    recuperados = []
+
+    for numero in faltando:
+
+        item = fetch_concurso_qualquer_fonte(loteria, numero)
+
+        if item:
+            recuperados.append(item)
+
+        time.sleep(DELAY_ENTRE_REQ)
+
+    log.info(
+        f"  OK {len(recuperados)}/{len(faltando)} lacuna(s) recuperada(s)"
+    )
+
+    return recuperados
+
+
+def process_loteria(loteria: str) -> bool:
+
+    log.info(
+        f"\n{'='*70}\n"
+        f">> SINCRONIZANDO {loteria.upper()}\n"
+        f"{'='*70}"
+    )
+
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+
+    cam_todos = os.path.join(
+        OUTPUT_DIR,
+        f"{loteria}_todos.json",
+    )
+
+    cam_ultimos = os.path.join(
+        OUTPUT_DIR,
+        f"{loteria}_ultimos_10.json",
+    )
+
+    # Passo 1: dado mais fresco disponivel.
+    concurso_atual, dados_recente = obter_concurso_atual(loteria)
+
+    if concurso_atual <= 0 or not dados_recente:
+        log.error(
+            f"X Falha fatal: impossivel obter concurso atual "
+            f"de {loteria.upper()}."
+        )
+        return False
+
+    todos = ler_json(cam_todos)
+    ultimos_existentes = ler_json(cam_ultimos)
+
+    reconstruido = False
+
+    if not todos:
+
+        completos = reconstruir_completo(
+            loteria,
+            concurso_atual,
+        )
+
+        todos = deduplicar_por_concurso([
+            resumir(i) for i in completos
+        ])
+
+        reconstruido = bool(todos)
+
+    else:
+
+        todos = deduplicar_por_concurso([
+            {
+                **i,
+                "concurso": numero_concurso(i.get("concurso")),
+            }
+            for i in todos
+            if isinstance(i, dict)
+        ])
+
+    ultimo_salvo = max(
+        (
+            numero_concurso(i.get("concurso"))
+            for i in todos
+        ),
+        default=0,
+    )
+
+    # Passo 2: novos concursos + lacunas.
+    novos: list[dict] = []
+
+    if concurso_atual > ultimo_salvo:
+
+        log.info(
+            f"  * Novo concurso: "
+            f"#{ultimo_salvo} -> #{concurso_atual}"
+        )
+
+        novos.append(dados_recente)
+
+        for numero in range(
+            ultimo_salvo + 1,
+            concurso_atual,
+        ):
+
+            item = fetch_concurso_qualquer_fonte(
+                loteria,
+                numero,
+            )
+
+            if item:
+                novos.append(item)
+
+            time.sleep(DELAY_ENTRE_REQ)
+
+    else:
+        log.info("  OK Historico ja possui o concurso atual.")
+
+    novos.extend(
+        preencher_lacunas(
+            loteria,
+            todos,
+            concurso_atual,
+        )
+    )
+
+    if novos:
+        todos = deduplicar_por_concurso(
+            todos + [resumir(i) for i in novos]
+        )
+
+    if novos or reconstruido:
+
+        if salvar_json(cam_todos, todos):
+            log.info(
+                f"  OK Historico atualizado: {len(todos)} concursos"
+            )
+
+    faltam = concurso_atual - len({
+        numero_concurso(i.get("concurso"))
+        for i in todos
+    })
+
+    if faltam > 0:
+        log.warning(
+            f"  ! Ainda faltam {faltam} concurso(s) no historico"
+        )
+
+    # Passo 3: ultimos N concursos.
+    ultimos_novos: list[dict] = []
+
+    if VALIDAR_10_NA_CAIXA:
+
+        inicio = max(
+            1,
+            concurso_atual - ULTIMOS_QTD + 1,
+        )
+
+        for numero in range(
+            concurso_atual - 1,
+            inicio - 1,
+            -1,
+        ):
+
+            dados = fetch_caixa(loteria, numero)
+
+            if dados:
+
+                item = formatar_caixa(dados, loteria)
+
+                if item and validar(item, loteria):
+                    ultimos_novos.append(item)
+
+            time.sleep(DELAY_ENTRE_REQ)
+
+    # Fresco tem prioridade.
+    mesclado = (
+        [dados_recente]
+        + ultimos_novos
+        + [
+            i for i in ultimos_existentes
+            if isinstance(i, dict)
+        ]
+    )
+
+    ultimos_finais = deduplicar_por_concurso(
+        mesclado
+    )[:ULTIMOS_QTD]
+
+    if not ultimos_finais:
+        log.error("X Nenhum registro para os ultimos concursos.")
+        return False
+
+    if salvar_json(
+        cam_ultimos,
+        ultimos_finais,
+        indent=2,
+    ):
+
+        log.info(
+            f"  OK Ultimos {ULTIMOS_QTD} atualizados. "
+            f"Topo: #{ultimos_finais[0]['concurso']}"
+        )
+
+        return True
+
+    return False
+
+
+def main() -> None:
+
+    log.info(
+        f"\n{'='*70}\n"
+        ">> LotoLab Brasil - Sincronizacao Multi-Fonte v2\n"
+        f"{'='*70}"
+    )
+
+    resultados = {
+        loteria: False
+        for loteria in LOTERIAS
+    }
+
+    for loteria in LOTERIAS:
+
+        try:
+            resultados[loteria] = process_loteria(loteria)
+
+        except Exception as erro:
+            log.exception(
+                f"XX Erro inesperado em {loteria.upper()}: {erro}"
+            )
+
+        time.sleep(0.5)
+
+    log.info(
+        f"\n{'='*70}\n"
+        "== RELATORIO FINAL\n"
+        f"{'='*70}"
+    )
+
+    for loteria, sucesso in resultados.items():
+
+        if not sucesso:
+            log.error(
+                f"X {loteria.upper():<18} -> falha na sincronizacao"
+            )
+            continue
+
+        ultimos = ler_json(
+            os.path.join(
+                OUTPUT_DIR,
+                f"{loteria}_ultimos_10.json",
+            )
+        )
+
+        todos = ler_json(
+            os.path.join(
+                OUTPUT_DIR,
+                f"{loteria}_todos.json",
+            )
+        )
+
+        topo = (
+            numero_concurso(ultimos[0].get("concurso"))
+            if ultimos else 0
+        )
+
+        fonte = (
+            ultimos[0].get("fonte", "?")
+            if ultimos else "?"
+        )
+
+        log.info(
+            f"OK {loteria.upper():<18} -> "
+            f"topo: #{topo:<6} "
+            f"hist: {len(todos):<6} "
+            f"fonte: {fonte}"
+        )
+
+    ok = sum(
+        1 for v in resultados.values()
+        if v
+    )
+
+    log.info(
+        f"\n{ok}/{len(LOTERIAS)} modalidades sincronizadas"
+    )
+
+
+if __name__ == "__main__":
+    main()
