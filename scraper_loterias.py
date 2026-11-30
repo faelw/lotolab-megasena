@@ -1,7 +1,17 @@
 
 """
-LO TOLAB BRASIL - SYNC ENGINE V2
-PARTE 1/2
+============================================================
+LOTOLAB BRASIL - SYNC ENGINE V3
+PARTE 1/4
+
+Sistema de sincronização de resultados de loterias.
+
+Fontes:
+1. Caixa Oficial
+2. LotoGestão
+3. free-apiloterias
+4. guilhermeasn/loteria.json
+5. Guidi API
 
 Modalidades:
 - Mega-Sena
@@ -13,11 +23,8 @@ Modalidades:
 - Super Sete
 - +Milionária
 
-Fontes:
-- Caixa Oficial
-- Guidi API
-- Vercel API
-- Heroku API
+Lotofácil NÃO faz parte deste projeto.
+============================================================
 """
 
 import os
@@ -25,116 +32,39 @@ import json
 import time
 import logging
 import requests
-from datetime import datetime
+import hashlib
+
 from pathlib import Path
+from datetime import datetime
 from collections import defaultdict
-
-try:
-    from curl_cffi import requests as curl_requests
-except ImportError:
-    curl_requests = None
+from typing import Optional, Dict, List, Any
 
 
 # ============================================================
-# CONFIGURAÇÕES
+# CONFIGURAÇÕES GERAIS
 # ============================================================
+
+VERSAO = "3.0.0"
 
 BASE_DIR = Path("data")
-
 BASE_DIR.mkdir(parents=True, exist_ok=True)
 
-ARQUIVO_RELATORIO = BASE_DIR / "sync_report.json"
+RELATORIO_PATH = BASE_DIR / "sync_report.json"
 
-MAX_TENTATIVAS = 3
 TIMEOUT = 25
+MAX_TENTATIVAS = 3
 INTERVALO_RETRY = 2
 
 MAX_LACUNAS_HISTORICO = 30
 
-FONTES = {
-    "caixa": {
-        "prioridade": 1,
-    },
-    "guidi": {
-        "prioridade": 2,
-    },
-    "vercel": {
-        "prioridade": 3,
-    },
-    "heroku": {
-        "prioridade": 4,
-    },
-}
+INTERVALO_ENTRE_FONTES = 0.5
 
+# Não desabilitar validação SSL.
+VERIFICAR_SSL = True
 
-# ============================================================
-# MODALIDADES
-# ============================================================
-
-LOTERIAS = {
-    "megasena": {
-        "nome": "Mega-Sena",
-        "arquivo": "megasena.json",
-        "ultimos10": "megasena_ultimos_10.json",
-    },
-    "quina": {
-        "nome": "Quina",
-        "arquivo": "quina.json",
-        "ultimos10": "quina_ultimos_10.json",
-    },
-    "lotomania": {
-        "nome": "Lotomania",
-        "arquivo": "lotomania.json",
-        "ultimos10": "lotomania_ultimos_10.json",
-    },
-    "timemania": {
-        "nome": "Timemania",
-        "arquivo": "timemania.json",
-        "ultimos10": "timemania_ultimos_10.json",
-    },
-    "duplasena": {
-        "nome": "Dupla Sena",
-        "arquivo": "duplasena.json",
-        "ultimos10": "duplasena_ultimos_10.json",
-    },
-    "diadesorte": {
-        "nome": "Dia de Sorte",
-        "arquivo": "diadesorte.json",
-        "ultimos10": "diadesorte_ultimos_10.json",
-    },
-    "supersete": {
-        "nome": "Super Sete",
-        "arquivo": "supersete.json",
-        "ultimos10": "supersete_ultimos_10.json",
-    },
-    "maismilionaria": {
-        "nome": "+Milionária",
-        "arquivo": "maismilionaria.json",
-        "ultimos10": "maismilionaria_ultimos_10.json",
-    },
-}
-
-
-# ============================================================
-# ENDPOINTS
-# ============================================================
-
-URL_CAIXA = (
-    "https://servicebus2.caixa.gov.br"
-    "/portaldeloterias/api"
-)
-
-URL_GUIDI = (
-    "https://loteriascaixa-api.herokuapp.com/api"
-)
-
-URL_VERCEL = (
-    "https://loteriascaixa-api.vercel.app/api"
-)
-
-URL_HEROKU = (
-    "https://loteriascaixa-api.herokuapp.com/api"
-)
+# A consulta de histórico completo pode ser pesada.
+# Ative apenas se desejar importar o histórico inicial.
+IMPORTAR_HISTORICO_COMPLETO = False
 
 
 # ============================================================
@@ -146,7 +76,147 @@ logging.basicConfig(
     format="%(asctime)s | %(levelname)s | %(message)s"
 )
 
-logger = logging.getLogger("LotoLabSync")
+logger = logging.getLogger("LotoLabV3")
+
+
+# ============================================================
+# MODALIDADES
+# ============================================================
+
+LOTERIAS = {
+
+    "megasena": {
+        "nome": "Mega-Sena",
+        "caixa": "megasena",
+        "lotogestao": "mega-sena",
+        "quantidade": 6,
+        "minimo": 1,
+        "maximo": 60,
+        "arquivo": "megasena.json",
+        "ultimos10": "megasena_ultimos_10.json",
+    },
+
+    "quina": {
+        "nome": "Quina",
+        "caixa": "quina",
+        "lotogestao": "quina",
+        "quantidade": 5,
+        "minimo": 1,
+        "maximo": 80,
+        "arquivo": "quina.json",
+        "ultimos10": "quina_ultimos_10.json",
+    },
+
+    "lotomania": {
+        "nome": "Lotomania",
+        "caixa": "lotomania",
+        "lotogestao": "lotomania",
+        "quantidade": 20,
+        "minimo": 0,
+        "maximo": 99,
+        "arquivo": "lotomania.json",
+        "ultimos10": "lotomania_ultimos_10.json",
+    },
+
+    "timemania": {
+        "nome": "Timemania",
+        "caixa": "timemania",
+        "lotogestao": "timemania",
+        "quantidade": 7,
+        "minimo": 1,
+        "maximo": 80,
+        "arquivo": "timemania.json",
+        "ultimos10": "timemania_ultimos_10.json",
+    },
+
+    "duplasena": {
+        "nome": "Dupla Sena",
+        "caixa": "duplasena",
+        "lotogestao": "dupla-sena",
+        "quantidade": 12,
+        "minimo": 1,
+        "maximo": 50,
+        "arquivo": "duplasena.json",
+        "ultimos10": "duplasena_ultimos_10.json",
+    },
+
+    "diadesorte": {
+        "nome": "Dia de Sorte",
+        "caixa": "diadesorte",
+        "lotogestao": "dia-de-sorte",
+        "quantidade": 7,
+        "minimo": 1,
+        "maximo": 31,
+        "arquivo": "diadesorte.json",
+        "ultimos10": "diadesorte_ultimos_10.json",
+    },
+
+    "supersete": {
+        "nome": "Super Sete",
+        "caixa": "supersete",
+        "lotogestao": "super-sete",
+        "quantidade": 7,
+        "minimo": 0,
+        "maximo": 9,
+        "arquivo": "supersete.json",
+        "ultimos10": "supersete_ultimos_10.json",
+    },
+
+    "maismilionaria": {
+        "nome": "+Milionária",
+        "caixa": "maismilionaria",
+        "lotogestao": "mais-milionaria",
+        "quantidade": 6,
+        "minimo": 1,
+        "maximo": 50,
+        "arquivo": "maismilionaria.json",
+        "ultimos10": "maismilionaria_ultimos_10.json",
+    },
+}
+
+
+# ============================================================
+# ENDEREÇOS DAS FONTES
+# ============================================================
+
+URL_CAIXA = (
+    "https://servicebus2.caixa.gov.br"
+    "/portaldeloterias/api"
+)
+
+URL_LOTOGESTAO = (
+    "https://lotogestao.com.br"
+)
+
+URL_FREE_API = (
+    "https://raw.githubusercontent.com/"
+    "maickon/free-apiloterias/refs/heads/master/"
+    "database"
+)
+
+URL_GUILHERME = (
+    "https://raw.githubusercontent.com/"
+    "guilhermeasn/loteria.json/master/data"
+)
+
+# Endpoint legado da Guidi.
+# A disponibilidade deverá ser confirmada no teste.
+URL_GUIDI = (
+    "https://loteriascaixa-api.herokuapp.com/api"
+)
+
+
+# ============================================================
+# PRIORIDADE DAS FONTES
+# ============================================================
+
+PRIORIDADE_FONTES = {
+    "caixa": 1,
+    "lotogestao": 2,
+    "guidi": 3,
+    "free_api": 4,
+    "guilhermeasn": 5,
+}
 
 
 # ============================================================
@@ -154,102 +224,234 @@ logger = logging.getLogger("LotoLabSync")
 # ============================================================
 
 FALHAS = defaultdict(int)
-CIRCUIT_BREAKER = defaultdict(float)
+BLOQUEIOS = defaultdict(float)
 
 LIMITE_FALHAS = 3
 TEMPO_BLOQUEIO = 120
 
 
-def provedor_disponivel(chave):
+def fonte_disponivel(chave):
     """
-    Verifica se o provedor está liberado
-    para receber novas requisições.
+    Verifica se a fonte está liberada.
     """
 
-    bloqueio = CIRCUIT_BREAKER[chave]
-
-    if time.time() < bloqueio:
-        return False
-
-    return True
+    return time.time() >= BLOQUEIOS[chave]
 
 
 def registrar_sucesso(chave):
     FALHAS[chave] = 0
-    CIRCUIT_BREAKER[chave] = 0
+    BLOQUEIOS[chave] = 0
 
 
 def registrar_falha(chave):
     FALHAS[chave] += 1
 
     if FALHAS[chave] >= LIMITE_FALHAS:
-        CIRCUIT_BREAKER[chave] = (
+
+        BLOQUEIOS[chave] = (
             time.time() + TEMPO_BLOQUEIO
         )
 
         logger.warning(
-            "Circuit breaker ativado: %s",
+            "Fonte temporariamente bloqueada: %s",
             chave
         )
 
 
 # ============================================================
-# UTILITÁRIOS
+# SESSÃO HTTP
 # ============================================================
 
-def numero_concurso(item):
+SESSION = requests.Session()
+
+SESSION.headers.update({
+
+    "User-Agent": (
+        "Mozilla/5.0 "
+        "(compatible; LotoLabSync/3.0)"
+    ),
+
+    "Accept": "application/json",
+
+    "Accept-Language": "pt-BR,pt;q=0.9",
+
+})
+
+
+# ============================================================
+# REQUISIÇÃO HTTP PADRONIZADA
+# ============================================================
+
+def requisicao_json(
+    url,
+    chave,
+    params=None,
+    headers=None
+):
     """
-    Extrai o número do concurso de diferentes formatos.
+    Realiza requisição HTTP com:
+
+    - Timeout
+    - Retry
+    - Verificação SSL
+    - Circuit breaker
+    - Tratamento de erros
     """
 
-    if not isinstance(item, dict):
+    if not fonte_disponivel(chave):
+
+        logger.warning(
+            "Fonte bloqueada: %s",
+            chave
+        )
+
+        return None
+
+    cabecalhos = {}
+
+    if headers:
+        cabecalhos.update(headers)
+
+    for tentativa in range(
+        1,
+        MAX_TENTATIVAS + 1
+    ):
+
+        try:
+
+            resposta = SESSION.get(
+
+                url,
+
+                params=params,
+
+                headers=cabecalhos,
+
+                timeout=TIMEOUT,
+
+                verify=VERIFICAR_SSL
+
+            )
+
+            resposta.raise_for_status()
+
+            dados = resposta.json()
+
+            registrar_sucesso(chave)
+
+            time.sleep(
+                INTERVALO_ENTRE_FONTES
+            )
+
+            return dados
+
+        except requests.exceptions.RequestException as erro:
+
+            logger.warning(
+                "%s | tentativa %s | %s",
+                chave,
+                tentativa,
+                erro
+            )
+
+            registrar_falha(chave)
+
+        except ValueError as erro:
+
+            logger.warning(
+                "%s | JSON inválido: %s",
+                chave,
+                erro
+            )
+
+            registrar_falha(chave)
+
+        if tentativa < MAX_TENTATIVAS:
+
+            time.sleep(
+                INTERVALO_RETRY * tentativa
+            )
+
+    return None
+
+
+# ============================================================
+# UTILITÁRIOS DE CONCURSO
+# ============================================================
+
+def obter_numero_concurso(dados):
+    """
+    Extrai o número do concurso de diferentes
+    estruturas de resposta.
+    """
+
+    if not isinstance(dados, dict):
         return 0
 
     campos = [
-        "concurso",
+
         "numero",
+
+        "concurso",
+
         "numeroConcurso",
+
         "concurso_numero",
+
+        "numero_concurso",
+
     ]
 
     for campo in campos:
-        valor = item.get(campo)
+
+        valor = dados.get(campo)
 
         if valor is not None:
+
             try:
                 return int(valor)
+
             except (ValueError, TypeError):
-                pass
+                continue
 
     return 0
 
 
-def ordenar_por_concurso(lista):
+def ordenar_concursos(lista):
+
     return sorted(
         lista,
-        key=numero_concurso
+        key=obter_numero_concurso
     )
 
 
-def deduplicar_por_concurso(lista):
+def deduplicar_concursos(lista):
     """
-    Remove concursos duplicados.
+    Mantém um registro por número de concurso.
     """
 
     mapa = {}
 
     for item in lista:
-        numero = numero_concurso(item)
+
+        numero = obter_numero_concurso(
+            item
+        )
 
         if numero > 0:
             mapa[numero] = item
 
-    return ordenar_por_concurso(
+    return ordenar_concursos(
         list(mapa.values())
     )
 
 
+# ============================================================
+# ARQUIVOS JSON
+# ============================================================
+
 def ler_json(caminho, padrao=None):
+
     caminho = Path(caminho)
 
     if padrao is None:
@@ -259,16 +461,19 @@ def ler_json(caminho, padrao=None):
         return padrao
 
     try:
+
         with open(
             caminho,
             "r",
             encoding="utf-8"
         ) as arquivo:
+
             return json.load(arquivo)
 
     except Exception as erro:
+
         logger.error(
-            "Erro lendo %s: %s",
+            "Erro lendo arquivo %s: %s",
             caminho,
             erro
         )
@@ -278,9 +483,8 @@ def ler_json(caminho, padrao=None):
 
 def salvar_json(caminho, dados):
     """
-    Salva JSON de forma atômica.
-    Evita deixar o arquivo incompleto
-    se a execução for interrompida.
+    Escrita atômica para reduzir risco
+    de corrupção dos arquivos.
     """
 
     caminho = Path(caminho)
@@ -299,6 +503,7 @@ def salvar_json(caminho, dados):
         "w",
         encoding="utf-8"
     ) as arquivo:
+
         json.dump(
             dados,
             arquivo,
@@ -309,224 +514,385 @@ def salvar_json(caminho, dados):
     temporario.replace(caminho)
 
 
+# ============================================================
+# HASH DE DADOS
+# ============================================================
+
+def calcular_hash(dados):
+    """
+    Cria hash SHA256 do conteúdo normalizado.
+    """
+
+    conteudo = json.dumps(
+        dados,
+        ensure_ascii=False,
+        sort_keys=True
+    )
+
+    return hashlib.sha256(
+        conteudo.encode("utf-8")
+    ).hexdigest()
+
+
+# ============================================================
+# EXTRAÇÃO FLEXÍVEL DE LISTAS
+# ============================================================
+
 def extrair_lista(dados):
     """
-    Converte diferentes respostas de APIs
-    em uma lista de concursos.
+    Reconhece listas em diferentes formatos
+    de APIs.
     """
 
     if isinstance(dados, list):
         return dados
 
-    if isinstance(dados, dict):
+    if not isinstance(dados, dict):
+        return []
 
-        for chave in [
-            "resultados",
-            "concursos",
-            "data",
-            "dados",
-        ]:
-            valor = dados.get(chave)
+    for chave in [
 
-            if isinstance(valor, list):
-                return valor
+        "resultados",
 
-        if numero_concurso(dados) > 0:
-            return [dados]
+        "concursos",
+
+        "data",
+
+        "dados",
+
+        "items",
+
+        "results",
+
+    ]:
+
+        valor = dados.get(chave)
+
+        if isinstance(valor, list):
+            return valor
+
+    if obter_numero_concurso(dados) > 0:
+        return [dados]
 
     return []
 
 
 # ============================================================
-# REQUISIÇÕES HTTP
+# EXTRAÇÃO DE DEZENAS
 # ============================================================
 
-def requisicao_json(
-    url,
-    chave,
-    params=None,
-    headers=None
-):
+def extrair_dezenas(dados):
     """
-    Requisição com tentativas automáticas,
-    timeout e controle de falhas.
+    Identifica os campos mais comuns
+    usados pelas APIs de loterias.
     """
 
-    if not provedor_disponivel(chave):
-        logger.warning(
-            "Provedor temporariamente bloqueado: %s",
-            chave
-        )
+    if not isinstance(dados, dict):
+        return []
 
+    campos = [
+
+        "listaDezenas",
+
+        "dezenas",
+
+        "numeros",
+
+        "lista_dezenas",
+
+        "resultado",
+
+        "numbers",
+
+    ]
+
+    for campo in campos:
+
+        valor = dados.get(campo)
+
+        if isinstance(valor, list):
+            return valor
+
+    return []
+
+
+# ============================================================
+# EXTRAÇÃO DA DATA
+# ============================================================
+
+def extrair_data(dados):
+
+    if not isinstance(dados, dict):
         return None
 
-    headers = headers or {}
+    for campo in [
 
-    headers.setdefault(
-        "User-Agent",
-        "Mozilla/5.0 LotoLabSync/2.0"
-    )
+        "dataApuracao",
 
-    for tentativa in range(
-        1,
-        MAX_TENTATIVAS + 1
-    ):
+        "data",
 
-        try:
+        "data_sorteio",
 
-            if curl_requests:
-                resposta = curl_requests.get(
-                    url,
-                    params=params,
-                    headers=headers,
-                    timeout=TIMEOUT,
-                    impersonate="chrome"
-                )
+        "dataConcurso",
 
-            else:
-                resposta = requests.get(
-                    url,
-                    params=params,
-                    headers=headers,
-                    timeout=TIMEOUT
-                )
+        "date",
 
-            resposta.raise_for_status()
+    ]:
 
-            dados = resposta.json()
+        valor = dados.get(campo)
 
-            registrar_sucesso(chave)
-
-            return dados
-
-        except Exception as erro:
-
-            logger.warning(
-                "%s | tentativa %s/%s | %s",
-                chave,
-                tentativa,
-                MAX_TENTATIVAS,
-                erro
-            )
-
-            registrar_falha(chave)
-
-            if tentativa < MAX_TENTATIVAS:
-                time.sleep(
-                    INTERVALO_RETRY * tentativa
-                )
+        if valor:
+            return str(valor)
 
     return None
 
 
 # ============================================================
-# NORMALIZAÇÃO CAIXA
+# FIM DA PARTE 1
 # ============================================================
 
-def formatar_padrao_caixa(dados):
+# A PARTE 2 CONTINUA AQUI.
+
+
+
+
+# ============================================================
+# LOTOLAB BRASIL - SYNC ENGINE V3
+# PARTE 2/4
+#
+# Continuação direta da PARTE 1.
+# Não repetir as funções já declaradas.
+# ============================================================
+
+
+# ============================================================
+# NORMALIZAÇÃO DE DEZENAS
+# ============================================================
+
+def normalizar_dezena(valor):
     """
-    Padroniza campos comuns da Caixa.
+    Converte dezenas para representação numérica.
+    """
+
+    if valor is None:
+        return None
+
+    try:
+        texto = str(valor).strip()
+
+        if not texto:
+            return None
+
+        return int(texto)
+
+    except (ValueError, TypeError):
+        return None
+
+
+def normalizar_lista_dezenas(lista):
+    """
+    Normaliza uma lista de dezenas preservando
+    a ordem original.
+    """
+
+    if not isinstance(lista, list):
+        return []
+
+    resultado = []
+
+    for valor in lista:
+
+        dezena = normalizar_dezena(valor)
+
+        if dezena is not None:
+            resultado.append(dezena)
+
+    return resultado
+
+
+# ============================================================
+# EXTRAÇÃO DE INFORMAÇÕES COMPLEMENTARES
+# ============================================================
+
+def extrair_trevos(dados):
+
+    if not isinstance(dados, dict):
+        return []
+
+    for campo in [
+        "trevos",
+        "listaTrevos",
+        "listaTrevosSorteados",
+        "trevosSorteados",
+    ]:
+
+        valor = dados.get(campo)
+
+        if isinstance(valor, list):
+            return normalizar_lista_dezenas(valor)
+
+    return []
+
+
+def extrair_segundo_sorteio(dados):
+
+    if not isinstance(dados, dict):
+        return []
+
+    for campo in [
+        "listaDezenasSegundoSorteio",
+        "segundoSorteio",
+        "segundo_sorteio",
+        "dezenasSegundoSorteio",
+        "lista_dezenas_segundo_sorteio",
+    ]:
+
+        valor = dados.get(campo)
+
+        if isinstance(valor, list):
+            return normalizar_lista_dezenas(valor)
+
+    return []
+
+
+def extrair_time_coracao(dados):
+
+    if not isinstance(dados, dict):
+        return None
+
+    for campo in [
+        "nomeTimeCoracao",
+        "timeCoracao",
+        "time_do_coracao",
+        "time",
+    ]:
+
+        valor = dados.get(campo)
+
+        if valor:
+            return str(valor).strip()
+
+    return None
+
+
+# ============================================================
+# NORMALIZAÇÃO DE UM CONCURSO
+# ============================================================
+
+def normalizar_concurso(dados, modalidade, fonte="desconhecida"):
+    """
+    Transforma diferentes formatos de APIs
+    em uma estrutura única do LotoLab.
+
+    Não altera os dados originais recebidos.
     """
 
     if not isinstance(dados, dict):
         return None
 
-    numero = numero_concurso(dados)
+    config = LOTERIAS.get(modalidade)
+
+    if not config:
+        return None
+
+    numero = obter_numero_concurso(dados)
 
     if numero <= 0:
         return None
 
-    dezenas = (
-        dados.get("listaDezenas")
-        or dados.get("dezenas")
-        or []
+    dezenas = normalizar_lista_dezenas(
+        extrair_dezenas(dados)
     )
 
-    dezenas = [
-        str(d).zfill(2)
-        for d in dezenas
-    ]
+    segundo_sorteio = extrair_segundo_sorteio(
+        dados
+    )
+
+    # Dupla Sena:
+    # Algumas fontes apresentam os dois sorteios
+    # em campos separados.
+    if modalidade == "duplasena":
+
+        if not segundo_sorteio:
+
+            if len(dezenas) == 12:
+                segundo_sorteio = dezenas[6:]
+                dezenas = dezenas[:6]
+
+        dezenas_completas = (
+            dezenas + segundo_sorteio
+        )
+
+    else:
+
+        dezenas_completas = dezenas
+
+    # Trevos da +Milionária são separados
+    # das seis dezenas principais.
+    trevos = extrair_trevos(dados)
+
+    data = extrair_data(dados)
 
     resultado = {
+
+        "modalidade": modalidade,
+
+        "nome": config["nome"],
+
         "concurso": numero,
-        "data": (
-            dados.get("dataApuracao")
-            or dados.get("data")
-        ),
+
+        "data": data,
+
         "dezenas": dezenas,
-        "origem": "caixa",
+
+        "fonte": fonte,
+
         "atualizado_em": datetime.now().isoformat(),
+
+        "validado": False,
+
     }
 
+    if modalidade == "duplasena":
+
+        resultado["segundo_sorteio"] = (
+            segundo_sorteio
+        )
+
+        resultado["dezenas_completas"] = (
+            dezenas_completas
+        )
+
+    if modalidade == "maismilionaria":
+
+        resultado["trevos"] = trevos
+
+    if modalidade == "timemania":
+
+        resultado["time_coracao"] = (
+            extrair_time_coracao(dados)
+        )
+
+    # Preservar rateio e informações complementares.
     campos_extras = [
-        "localSorteio",
-        "nomeMunicipioUFSorteio",
-        "valorArrecadado",
+
+        "listaRateioPremio",
+        "premiacoes",
+        "rateio",
         "valorEstimadoProximoConcurso",
         "valorAcumuladoProximoConcurso",
         "numeroConcursoAnterior",
         "numeroConcursoProximo",
-        "listaRateioPremio",
-        "indicadorConcursoEspecial",
+        "localSorteio",
+        "nomeMunicipioUFSorteio",
+        "acumulado",
+        "valorArrecadado",
+        "quantidadeGanhadores",
+        "observacao",
+
     ]
 
     for campo in campos_extras:
-        if campo in dados:
-            resultado[campo] = dados[campo]
-
-    return resultado
-
-
-# ============================================================
-# NORMALIZAÇÃO GUIDI
-# ============================================================
-
-def formatar_padrao_guidi(dados):
-    """
-    Padroniza respostas da Guidi API.
-    """
-
-    if not isinstance(dados, dict):
-        return None
-
-    numero = numero_concurso(dados)
-
-    if numero <= 0:
-        return None
-
-    dezenas = (
-        dados.get("dezenas")
-        or dados.get("listaDezenas")
-        or dados.get("numeros")
-        or []
-    )
-
-    dezenas = [
-        str(d).zfill(2)
-        for d in dezenas
-    ]
-
-    resultado = {
-        "concurso": numero,
-        "data": (
-            dados.get("data")
-            or dados.get("dataApuracao")
-        ),
-        "dezenas": dezenas,
-        "origem": "guidi",
-        "atualizado_em": datetime.now().isoformat(),
-    }
-
-    for campo in [
-        "premiacoes",
-        "rateio",
-        "acumulado",
-        "valorAcumulado",
-        "valorEstimadoProximoConcurso",
-        "local",
-        "timeCoracao",
-        "mesSorte",
-    ]:
 
         if campo in dados:
             resultado[campo] = dados[campo]
@@ -535,852 +901,540 @@ def formatar_padrao_guidi(dados):
 
 
 # ============================================================
-# NORMALIZAÇÃO GENÉRICA
+# VALIDAÇÃO ESTRUTURAL
 # ============================================================
 
-def normalizar_item_generico(dados, origem):
+def validar_lista_dezenas(
+    dezenas,
+    quantidade,
+    minimo,
+    maximo
+):
     """
-    Normaliza dados provenientes dos espelhos.
+    Valida quantidade, intervalo e duplicidade.
     """
-
-    if not isinstance(dados, dict):
-        return None
-
-    numero = numero_concurso(dados)
-
-    if numero <= 0:
-        return None
-
-    if origem == "caixa":
-        return formatar_padrao_caixa(dados)
-
-    if origem == "guidi":
-        return formatar_padrao_guidi(dados)
-
-    dezenas = (
-        dados.get("dezenas")
-        or dados.get("listaDezenas")
-        or dados.get("numeros")
-        or []
-    )
 
     if not isinstance(dezenas, list):
-        dezenas = []
+        return False
 
-    dezenas = [
-        str(d).zfill(2)
-        for d in dezenas
+    if len(dezenas) != quantidade:
+        return False
+
+    if len(set(dezenas)) != len(dezenas):
+        return False
+
+    for dezena in dezenas:
+
+        if not isinstance(dezena, int):
+            return False
+
+        if dezena < minimo or dezena > maximo:
+            return False
+
+    return True
+
+
+def validar_concurso(resultado, modalidade):
+    """
+    Validação específica de cada modalidade.
+    """
+
+    if not isinstance(resultado, dict):
+        return False
+
+    config = LOTERIAS.get(modalidade)
+
+    if not config:
+        return False
+
+    numero = resultado.get("concurso")
+
+    if not isinstance(numero, int) or numero <= 0:
+        return False
+
+    minimo = config["minimo"]
+    maximo = config["maximo"]
+
+    # Dupla Sena possui dois sorteios independentes.
+    if modalidade == "duplasena":
+
+        primeiro = resultado.get("dezenas", [])
+
+        segundo = resultado.get(
+            "segundo_sorteio", []
+        )
+
+        if not validar_lista_dezenas(
+            primeiro, 6, minimo, maximo
+        ):
+            return False
+
+        if not validar_lista_dezenas(
+            segundo, 6, minimo, maximo
+        ):
+            return False
+
+        return True
+
+    dezenas = resultado.get("dezenas", [])
+
+    if not validar_lista_dezenas(
+        dezenas,
+        config["quantidade"],
+        minimo,
+        maximo
+    ):
+        return False
+
+    # Validação adicional da +Milionária.
+    if modalidade == "maismilionaria":
+
+        trevos = resultado.get("trevos", [])
+
+        if not validar_lista_dezenas(
+            trevos, 2, 1, 6
+        ):
+            return False
+
+    resultado["validado"] = True
+
+    return True
+
+
+# ============================================================
+# VALIDAÇÃO DE SEQUÊNCIA DE CONCURSOS
+# ============================================================
+
+def identificar_lacunas(lista):
+    """
+    Identifica números de concursos ausentes.
+    """
+
+    numeros = sorted({
+
+        obter_numero_concurso(item)
+
+        for item in lista
+
+        if obter_numero_concurso(item) > 0
+
+    })
+
+    if len(numeros) < 2:
+        return []
+
+    lacunas = []
+
+    for anterior, atual in zip(
+        numeros,
+        numeros[1:]
+    ):
+
+        if atual - anterior > 1:
+
+            for numero in range(
+                anterior + 1,
+                atual
+            ):
+
+                lacunas.append(numero)
+
+    return lacunas
+
+
+def verificar_sequencia(lista):
+    """
+    Retorna informações sobre a continuidade
+    dos concursos.
+    """
+
+    ordenados = deduplicar_concursos(lista)
+
+    numeros = [
+        obter_numero_concurso(item)
+        for item in ordenados
     ]
 
-    resultado = {
-        "concurso": numero,
-        "data": (
-            dados.get("data")
-            or dados.get("dataApuracao")
-        ),
-        "dezenas": dezenas,
-        "origem": origem,
-        "atualizado_em": datetime.now().isoformat(),
-    }
-
-    for campo, valor in dados.items():
-
-        if campo not in resultado:
-            resultado[campo] = valor
-
-    return resultado
-
-
-# ============================================================
-# RESUMO DO CONCURSO
-# ============================================================
-
-def resumir(item):
-    """
-    Gera uma estrutura compacta
-    para os arquivos de histórico.
-    """
-
-    if not isinstance(item, dict):
-        return None
-
-    numero = numero_concurso(item)
-
-    if numero <= 0:
-        return None
-
-    resultado = dict(item)
-
-    resultado["concurso"] = numero
-
-    return resultado
-
-
-# ============================================================
-# CONSULTA DE CONCURSO ESPECÍFICO
-# ============================================================
-
-def buscar_concurso_especifico(
-    modalidade,
-    concurso,
-    fonte
-):
-    """
-    Consulta um concurso específico
-    em uma das quatro fontes.
-    """
-
-    chave = f"{fonte}_{modalidade}"
-
-    if fonte == "caixa":
-
-        url = (
-            f"{URL_CAIXA}/{modalidade}/{concurso}"
-        )
-
-        dados = requisicao_json(
-            url,
-            chave,
-            headers={
-                "Accept": "application/json",
-                "Referer": "https://loterias.caixa.gov.br/",
-            }
-        )
-
-    elif fonte == "guidi":
-
-        url = (
-            f"{URL_GUIDI}/{modalidade}/{concurso}"
-        )
-
-        dados = requisicao_json(
-            url,
-            chave
-        )
-
-    elif fonte == "vercel":
-
-        url = (
-            f"{URL_VERCEL}/{modalidade}/{concurso}"
-        )
-
-        dados = requisicao_json(
-            url,
-            chave
-        )
-
-    elif fonte == "heroku":
-
-        url = (
-            f"{URL_HEROKU}/{modalidade}/{concurso}"
-        )
-
-        dados = requisicao_json(
-            url,
-            chave
-        )
-
-    else:
-        return None
-
-    if not dados:
-        return None
-
-    if fonte == "caixa":
-        return formatar_padrao_caixa(dados)
-
-    if fonte == "guidi":
-        return formatar_padrao_guidi(dados)
-
-    return normalizar_item_generico(
-        dados,
-        fonte
+    lacunas = identificar_lacunas(
+        ordenados
     )
 
+    return {
+
+        "total": len(ordenados),
+
+        "primeiro": numeros[0] if numeros else None,
+
+        "ultimo": numeros[-1] if numeros else None,
+
+        "lacunas": lacunas,
+
+        "sequencia_completa": len(lacunas) == 0,
+
+    }
+
 
 # ============================================================
-# CONSULTA DE LOTE
+# ADAPTADOR 1 - CAIXA OFICIAL
 # ============================================================
 
-def buscar_lote_fonte(
-    modalidade,
-    fonte
-):
+def buscar_caixa_concurso(modalidade, numero=None):
     """
-    Busca o histórico disponibilizado
-    por determinada fonte.
+    Consulta um concurso na API oficial da Caixa.
+
+    numero=None consulta o concurso mais recente.
     """
 
-    chave = f"{fonte}_{modalidade}"
+    config = LOTERIAS.get(modalidade)
 
-    if fonte == "caixa":
-        return []
+    if not config:
+        return None
 
-    if fonte == "guidi":
+    slug = config["caixa"]
 
-        url = f"{URL_GUIDI}/{modalidade}"
+    url = f"{URL_CAIXA}/{slug}"
 
-    elif fonte == "vercel":
-
-        url = f"{URL_VERCEL}/{modalidade}"
-
-    elif fonte == "heroku":
-
-        url = f"{URL_HEROKU}/{modalidade}"
-
-    else:
-        return []
+    if numero is not None:
+        url += f"/{int(numero)}"
 
     dados = requisicao_json(
         url,
-        chave
+        chave="caixa"
     )
 
-    lista = extrair_lista(dados)
+    if not isinstance(dados, dict):
+        return None
 
-    normalizados = []
-
-    for item in lista:
-
-        resultado = normalizar_item_generico(
-            item,
-            fonte
-        )
-
-        if resultado:
-            normalizados.append(resultado)
-
-    return deduplicar_por_concurso(
-        normalizados
+    resultado = normalizar_concurso(
+        dados,
+        modalidade,
+        fonte="caixa"
     )
 
+    if not resultado:
+        return None
 
-# ============================================================
-# PARTE 2 CONTINUA AQUI
-# ============================================================
-
-# ============================================================
-# BUSCAR MELHOR CONCURSO
-# ============================================================
-
-def buscar_melhor_concurso(modalidade):
-    """
-    Consulta todas as fontes disponíveis e seleciona
-    o maior número de concurso encontrado.
-
-    Em caso de empate, respeita a prioridade:
-    Caixa > Guidi > Vercel > Heroku.
-    """
-
-    candidatos = []
-
-    for fonte in [
-        "caixa",
-        "guidi",
-        "vercel",
-        "heroku",
-    ]:
-
-        try:
-
-            if fonte == "caixa":
-
-                url = f"{URL_CAIXA}/{modalidade}"
-
-                dados = requisicao_json(
-                    url,
-                    f"{fonte}_{modalidade}",
-                    headers={
-                        "Accept": "application/json",
-                        "Referer": "https://loterias.caixa.gov.br/",
-                    }
-                )
-
-                if dados:
-
-                    item = normalizar_item_generico(
-                        dados,
-                        fonte
-                    )
-
-                    if item:
-                        candidatos.append(item)
-
-            else:
-
-                lote = buscar_lote_fonte(
-                    modalidade,
-                    fonte
-                )
-
-                if lote:
-
-                    maior = max(
-                        lote,
-                        key=numero_concurso
-                    )
-
-                    candidatos.append(maior)
-
-        except Exception as erro:
-
-            logger.exception(
-                "Erro consultando %s para %s: %s",
-                fonte,
-                modalidade,
-                erro
-            )
-
-    if not candidatos:
+    if not validar_concurso(
+        resultado,
+        modalidade
+    ):
         logger.warning(
-            "%s: nenhuma fonte retornou concurso válido",
-            modalidade
+            "Caixa retornou concurso inválido: %s %s",
+            modalidade,
+            numero
         )
 
         return None
 
-    candidatos.sort(
-        key=lambda item: (
-            numero_concurso(item),
-            -FONTES.get(
-                item.get("origem"),
-                {"prioridade": 99}
-            )["prioridade"]
-        ),
-        reverse=True
-    )
+    return resultado
 
-    melhor = candidatos[0]
 
-    logger.info(
-        "%s: concurso selecionado %s | fonte: %s",
+def buscar_caixa_ultimo(modalidade):
+    """
+    Obtém o concurso mais recente publicado
+    pela Caixa.
+    """
+
+    return buscar_caixa_concurso(
         modalidade,
-        numero_concurso(melhor),
-        melhor.get("origem")
+        numero=None
     )
 
-    return melhor
 
-
-# ============================================================
-# OBTER CONCURSO EM TODAS AS FONTES
-# ============================================================
-
-def buscar_concurso_em_todas_fontes(
+def buscar_caixa_historico(
     modalidade,
-    concurso
+    limite=MAX_LACUNAS_HISTORICO
 ):
     """
-    Tenta encontrar um concurso específico
-    nas quatro fontes.
+    Busca concursos anteriores ao mais recente.
+
+    Esta função não importa o histórico inteiro.
     """
 
-    for fonte in [
-        "caixa",
-        "guidi",
-        "vercel",
-        "heroku",
-    ]:
+    ultimo = buscar_caixa_ultimo(modalidade)
 
-        try:
-
-            item = buscar_concurso_especifico(
-                modalidade,
-                concurso,
-                fonte
-            )
-
-            if item and numero_concurso(item) == concurso:
-                return item
-
-        except Exception as erro:
-
-            logger.warning(
-                "Falha buscando %s em %s: %s",
-                concurso,
-                fonte,
-                erro
-            )
-
-    return None
-
-
-# ============================================================
-# MONTAR ÚLTIMOS 10 CONCURSOS
-# ============================================================
-
-def montar_ultimos_10(
-    modalidade,
-    concurso_atual
-):
-    """
-    Gera uma lista com os dez concursos consecutivos
-    anteriores ou iguais ao concurso atual.
-
-    Não grava uma lista incompleta.
-    """
-
-    if not concurso_atual:
+    if not ultimo:
         return []
 
-    numero_atual = numero_concurso(
-        concurso_atual
-    )
+    numero_atual = ultimo["concurso"]
 
-    if numero_atual <= 0:
-        return []
+    resultados = [ultimo]
 
-    caminho = (
-        BASE_DIR /
-        LOTERIAS[modalidade]["ultimos10"]
-    )
+    for deslocamento in range(
+        1,
+        limite + 1
+    ):
 
-    historico = ler_json(caminho, [])
+        numero = numero_atual - deslocamento
 
-    mapa = {}
+        if numero <= 0:
+            break
 
-    for item in historico:
-
-        numero = numero_concurso(item)
-
-        if numero > 0:
-            mapa[numero] = item
-
-    # Inclui o concurso mais recente selecionado.
-    mapa[numero_atual] = resumir(
-        concurso_atual
-    )
-
-    # Calcula os dez concursos esperados.
-    esperados = list(
-        range(
-            max(1, numero_atual - 9),
-            numero_atual + 1
-        )
-    )
-
-    # Busca somente os concursos que estão faltando.
-    faltantes = [
-        numero
-        for numero in esperados
-        if numero not in mapa
-    ]
-
-    for numero in faltantes:
-
-        logger.info(
-            "%s: recuperando concurso faltante %s",
+        resultado = buscar_caixa_concurso(
             modalidade,
             numero
         )
 
-        item = buscar_concurso_em_todas_fontes(
-            modalidade,
-            numero
-        )
+        if resultado:
+            resultados.append(resultado)
 
-        if item:
-            mapa[numero] = resumir(item)
+    return deduplicar_concursos(
+        resultados
+    )
 
-    # Confere se todos os dez concursos existem.
-    resultado = [
-        mapa[numero]
-        for numero in esperados
-        if numero in mapa
-    ]
 
-    if len(resultado) != 10:
+# ============================================================
+# ADAPTADOR 2 - LOTOGESTÃO
+# ============================================================
 
-        logger.warning(
-            "%s: últimos dez incompletos (%s/10). "
-            "Arquivo anterior preservado.",
-            modalidade,
-            len(resultado)
-        )
+def buscar_lotogestao(modalidade):
+    """
+    Consulta a Lotogestão.
 
+    Como os caminhos internos do site podem mudar,
+    os endpoints candidatos ficam centralizados aqui.
+
+    Uma resposta inválida nunca substitui a Caixa.
+    """
+
+    config = LOTERIAS.get(modalidade)
+
+    if not config:
         return []
 
-    resultado = ordenar_por_concurso(
-        resultado
-    )
+    slug = config["lotogestao"]
 
-    # Validação da sequência.
-    numeros = [
-        numero_concurso(item)
-        for item in resultado
+    endpoints = [
+
+        f"{URL_LOTOGESTAO}/api/{slug}",
+
+        f"{URL_LOTOGESTAO}/api/concursos/{slug}",
+
+        f"{URL_LOTOGESTAO}/resultados/{slug}",
+
     ]
 
-    if numeros != esperados:
+    for url in endpoints:
 
-        logger.error(
-            "%s: sequência inválida nos últimos dez",
-            modalidade
+        dados = requisicao_json(
+            url,
+            chave="lotogestao"
         )
 
+        lista = extrair_lista(dados)
+
+        if not lista and isinstance(dados, dict):
+            lista = [dados]
+
+        resultados = []
+
+        for item in lista:
+
+            resultado = normalizar_concurso(
+                item,
+                modalidade,
+                fonte="lotogestao"
+            )
+
+            if resultado and validar_concurso(
+                resultado,
+                modalidade
+            ):
+                resultados.append(resultado)
+
+        if resultados:
+            return deduplicar_concursos(
+                resultados
+            )
+
+    return []
+
+
+# ============================================================
+# ADAPTADOR 3 - FREE API LOTERIAS
+# ============================================================
+
+def buscar_free_api(modalidade):
+    """
+    Consulta o repositório free-apiloterias.
+
+    Testa diferentes nomes de arquivo para
+    tolerar mudanças na estrutura do repositório.
+    """
+
+    config = LOTERIAS.get(modalidade)
+
+    if not config:
         return []
 
-    salvar_json(
-        caminho,
-        resultado
-    )
+    slug = config["caixa"]
 
-    logger.info(
-        "%s: últimos dez atualizados: %s até %s",
-        modalidade,
-        numeros[0],
-        numeros[-1]
-    )
+    candidatos = [
 
-    return resultado
+        f"{slug}.json",
 
+        f"{modalidade}.json",
 
-# ============================================================
-# ATUALIZAR HISTÓRICO COMPLETO
-# ============================================================
+        f"{config['lotogestao']}.json",
 
-def atualizar_historico(
-    modalidade,
-    concurso_atual
-):
-    """
-    Atualiza o histórico incremental.
+    ]
 
-    Preserva concursos anteriores e adiciona
-    o concurso mais recente.
-    """
+    for arquivo in candidatos:
 
-    caminho = (
-        BASE_DIR /
-        LOTERIAS[modalidade]["arquivo"]
-    )
+        url = f"{URL_FREE_API}/{arquivo}"
 
-    historico = ler_json(caminho, [])
-
-    if not isinstance(historico, list):
-        historico = []
-
-    mapa = {}
-
-    for item in historico:
-
-        numero = numero_concurso(item)
-
-        if numero > 0:
-            mapa[numero] = item
-
-    # Inclui o concurso atual.
-    numero_atual = numero_concurso(
-        concurso_atual
-    )
-
-    if numero_atual > 0:
-
-        mapa[numero_atual] = resumir(
-            concurso_atual
+        dados = requisicao_json(
+            url,
+            chave="free_api"
         )
 
-    # Recupera lacunas recentes do histórico.
-    if mapa:
+        lista = extrair_lista(dados)
 
-        maior = max(mapa.keys())
+        resultados = []
 
-        menor = max(
-            1,
-            maior - MAX_LACUNAS_HISTORICO
-        )
+        for item in lista:
 
-        for numero in range(
-            menor,
-            maior + 1
-        ):
-
-            if numero in mapa:
-                continue
-
-            logger.info(
-                "%s: recuperando lacuna histórica %s",
+            resultado = normalizar_concurso(
+                item,
                 modalidade,
-                numero
+                fonte="free_api"
             )
 
-            item = buscar_concurso_em_todas_fontes(
+            if resultado and validar_concurso(
+                resultado,
+                modalidade
+            ):
+                resultados.append(resultado)
+
+        if resultados:
+
+            return deduplicar_concursos(
+                resultados
+            )
+
+    return []
+
+
+# ============================================================
+# ADAPTADOR 4 - GUILHERME ASN
+# ============================================================
+
+def buscar_guilhermeasn(modalidade):
+    """
+    Consulta a base pública do GitHub.
+
+    Testa nomes alternativos de arquivos.
+    """
+
+    config = LOTERIAS.get(modalidade)
+
+    if not config:
+        return []
+
+    candidatos = [
+
+        f"{config['caixa']}.json",
+
+        f"{modalidade}.json",
+
+        f"{config['lotogestao']}.json",
+
+    ]
+
+    for arquivo in candidatos:
+
+        url = f"{URL_GUILHERME}/{arquivo}"
+
+        dados = requisicao_json(
+            url,
+            chave="guilhermeasn"
+        )
+
+        lista = extrair_lista(dados)
+
+        resultados = []
+
+        for item in lista:
+
+            resultado = normalizar_concurso(
+                item,
                 modalidade,
-                numero
+                fonte="guilhermeasn"
             )
 
-            if item:
-                mapa[numero] = resumir(item)
+            if resultado and validar_concurso(
+                resultado,
+                modalidade
+            ):
+                resultados.append(resultado)
 
-    resultado = ordenar_por_concurso(
-        list(mapa.values())
-    )
+        if resultados:
 
-    salvar_json(
-        caminho,
-        resultado
-    )
+            return deduplicar_concursos(
+                resultados
+            )
 
-    logger.info(
-        "%s: histórico atualizado com %s concursos",
-        modalidade,
-        len(resultado)
-    )
-
-    return resultado
+    return []
 
 
 # ============================================================
-# PROCESSAR UMA MODALIDADE
+# ADAPTADOR 5 - GUIDI API
 # ============================================================
 
-def processar_loteria(modalidade):
+def buscar_guidi(modalidade):
     """
-    Executa o ciclo completo de sincronização
-    de uma modalidade.
+    Consulta a API legada da Guidi.
+
+    A API pode estar indisponível ou descontinuada.
     """
 
-    inicio = time.time()
+    config = LOTERIAS.get(modalidade)
 
-    relatorio = {
-        "modalidade": modalidade,
-        "nome": LOTERIAS[modalidade]["nome"],
-        "status": "iniciado",
-        "concurso_anterior": None,
-        "concurso_atual": None,
-        "fonte": None,
-        "historico": 0,
-        "ultimos_10": 0,
-        "duracao_segundos": 0,
-        "erros": [],
-    }
+    if not config:
+        return []
 
-    logger.info(
-        "========================================"
-    )
+    slug = config["caixa"]
 
-    logger.info(
-        "INICIANDO %s",
-        LOTERIAS[modalidade]["nome"]
-    )
+    endpoints = [
 
-    try:
+        f"{URL_GUIDI}/{slug}",
 
-        caminho_historico = (
-            BASE_DIR /
-            LOTERIAS[modalidade]["arquivo"]
+        f"{URL_GUIDI}/{config['lotogestao']}",
+
+    ]
+
+    for url in endpoints:
+
+        dados = requisicao_json(
+            url,
+            chave="guidi"
         )
 
-        historico_anterior = ler_json(
-            caminho_historico,
-            []
-        )
+        lista = extrair_lista(dados)
 
-        if historico_anterior:
+        if not lista and isinstance(dados, dict):
+            lista = [dados]
 
-            relatorio["concurso_anterior"] = max(
-                numero_concurso(item)
-                for item in historico_anterior
+        resultados = []
+
+        for item in lista:
+
+            resultado = normalizar_concurso(
+                item,
+                modalidade,
+                fonte="guidi"
             )
 
-        # Consulta todas as fontes.
-        concurso_atual = buscar_melhor_concurso(
-            modalidade
-        )
+            if resultado and validar_concurso(
+                resultado,
+                modalidade
+            ):
+                resultados.append(resultado)
 
-        if not concurso_atual:
+        if resultados:
 
-            relatorio["status"] = "sem_dados"
-
-            relatorio["erros"].append(
-                "Nenhuma fonte retornou concurso válido"
+            return deduplicar_concursos(
+                resultados
             )
 
-            return relatorio
-
-        numero_atual = numero_concurso(
-            concurso_atual
-        )
-
-        relatorio["concurso_atual"] = numero_atual
-
-        relatorio["fonte"] = concurso_atual.get(
-            "origem"
-        )
-
-        # Atualiza histórico.
-        historico = atualizar_historico(
-            modalidade,
-            concurso_atual
-        )
-
-        relatorio["historico"] = len(
-            historico
-        )
-
-        # Atualiza os últimos dez.
-        ultimos = montar_ultimos_10(
-            modalidade,
-            concurso_atual
-        )
-
-        relatorio["ultimos_10"] = len(
-            ultimos
-        )
-
-        if len(ultimos) == 10:
-            relatorio["status"] = "sucesso"
-
-        else:
-            relatorio["status"] = (
-                "parcial_ultimos_10"
-            )
-
-            relatorio["erros"].append(
-                "Não foi possível completar os dez concursos consecutivos"
-            )
-
-    except Exception as erro:
-
-        logger.exception(
-            "Erro processando %s",
-            modalidade
-        )
-
-        relatorio["status"] = "erro"
-
-        relatorio["erros"].append(
-            str(erro)
-        )
-
-    finally:
-
-        relatorio["duracao_segundos"] = round(
-            time.time() - inicio,
-            2
-        )
-
-    logger.info(
-        "%s finalizado: %s",
-        modalidade,
-        relatorio["status"]
-    )
-
-    return relatorio
-
-
-# ============================================================
-# RELATÓRIO GERAL
-# ============================================================
-
-def salvar_relatorio(relatorios):
-    """
-    Salva relatório completo da execução.
-    """
-
-    total = len(relatorios)
-
-    sucessos = sum(
-        1
-        for item in relatorios
-        if item["status"] == "sucesso"
-    )
-
-    erros = sum(
-        1
-        for item in relatorios
-        if item["status"] == "erro"
-    )
-
-    parciais = sum(
-        1
-        for item in relatorios
-        if item["status"] == "parcial_ultimos_10"
-    )
-
-    dados = {
-        "executado_em": datetime.now().isoformat(),
-        "total_modalidades": total,
-        "sucessos": sucessos,
-        "parciais": parciais,
-        "erros": erros,
-        "resultados": relatorios,
-    }
-
-    salvar_json(
-        ARQUIVO_RELATORIO,
-        dados
-    )
-
-    logger.info(
-        "Relatório salvo em %s",
-        ARQUIVO_RELATORIO
-    )
-
-
-# ============================================================
-# EXECUÇÃO PRINCIPAL
-# ============================================================
-
-def main():
-
-    logger.info(
-        "========================================"
-    )
-
-    logger.info(
-        "LOTOLAB BRASIL - SYNC ENGINE V2"
-    )
-
-    logger.info(
-        "Iniciando sincronização das modalidades"
-    )
-
-    relatorios = []
-
-    for modalidade in LOTERIAS:
-
-        resultado = processar_loteria(
-            modalidade
-        )
-
-        relatorios.append(resultado)
-
-    salvar_relatorio(
-        relatorios
-    )
-
-    sucessos = sum(
-        1
-        for item in relatorios
-        if item["status"] == "sucesso"
-    )
-
-    logger.info(
-        "========================================"
-    )
-
-    logger.info(
-        "SINCRONIZAÇÃO FINALIZADA"
-    )
-
-    logger.info(
-        "Modalidades: %s",
-        len(LOTERIAS)
-    )
-
-    logger.info(
-        "Sucessos: %s",
-        sucessos
-    )
-
-    logger.info(
-        "========================================"
-    )
-
-
-# ============================================================
-# INICIALIZAÇÃO
-# ============================================================
-
-if __name__ == "__main__":
-    main()
+    return []
