@@ -1,6 +1,7 @@
 """
 ===============================================================================
-SYNC LOTERIAS — LotoLab Brasil (Otimizado para GitHub Actions / Circuit Breaker)
+SYNC LOTERIAS — LotoLab Brasil (Cascata 4 Fontes + Circuit Breaker)
+Fontes: Caixa Oficial -> Guidi API -> Vercel API -> Heroku API
 ===============================================================================
 """
 
@@ -24,7 +25,7 @@ except ImportError:
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 # =============================================================================
-# CONFIGURAÇÃO OTIMIZADA PARA GITHUB ACTIONS
+# CONFIGURAÇÃO
 # =============================================================================
 
 LOTERIAS = [
@@ -33,27 +34,31 @@ LOTERIAS = [
 ]
 
 CAIXA_URL = "https://servicebus2.caixa.gov.br/portaldeloterias/api"
+GUIDI_URL = "https://api.guidi.dev.br/loteria"
+VERCEL_URL = "https://loteriascaixa-api.vercel.app/api"
 HEROKU_URL = "https://loteriascaixa-api.herokuapp.com/api"
+
 OUTPUT_DIR = "dados_loterias"
 
 HEADERS = {
     "Accept": "application/json,text/plain,*/*",
     "Accept-Language": "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7",
-    "Referer": "https://loterias.caixa.gov.br/",
 }
 
-# Timeouts curtos para não travar o runner do GitHub Actions
 MAX_RETRIES = 2
 RETRY_DELAY = 1.0
-REQUEST_TIMEOUT = 6
+REQUEST_TIMEOUT = 8
 DELAY_ENTRE_REQ = 0.25
 
 ULTIMOS_QTD = 10
-VALIDAR_10_NA_CAIXA = True
-USAR_FONTE_LOTE = True
 
-# Circuit Breaker: se a Caixa bloquear o IP do GitHub Actions, evita perder tempo
-CAIXA_BLOQUEADA = False
+# Circuit Breakers individuais por provedor
+BLOQUEADO = {
+    "caixa": False,
+    "guidi": False,
+    "vercel": False,
+    "heroku": False,
+}
 
 # =============================================================================
 # LOG
@@ -113,13 +118,11 @@ def salvar_json(caminho: str, dados: list, indent: int | None = None) -> bool:
         return False
 
 # =============================================================================
-# HTTP E CIRCUIT BREAKER
+# HTTP E CIRCUIT BREAKER POR PROVEDOR
 # =============================================================================
 
-def get_com_retry(url: str, verify: bool = True, is_caixa: bool = False) -> Any | None:
-    global CAIXA_BLOQUEADA
-
-    if is_caixa and CAIXA_BLOQUEADA:
+def get_com_retry(url: str, provedor: str, verify: bool = True) -> Any | None:
+    if BLOQUEADO.get(provedor, False):
         return None
 
     for tentativa in range(1, MAX_RETRIES + 1):
@@ -151,17 +154,17 @@ def get_com_retry(url: str, verify: bool = True, is_caixa: bool = False) -> Any 
             if resposta.status_code == 200:
                 return resposta.json()
 
-            log.warning(f"⚠️ HTTP {resposta.status_code} em {url} (tentativa {tentativa}/{MAX_RETRIES})")
-            if is_caixa and resposta.status_code in (403, 429, 503):
-                CAIXA_BLOQUEADA = True
-                log.warning("🚫 Caixa bloqueou o IP do runner (WAF/Geoblock). Ativando fallback imediato.")
+            log.warning(f"⚠️ [{provedor.upper()}] HTTP {resposta.status_code} em {url} (tentativa {tentativa}/{MAX_RETRIES})")
+            if resposta.status_code in (403, 429, 503):
+                BLOQUEADO[provedor] = True
+                log.warning(f"🚫 Provedor {provedor.upper()} bloqueado/indisponível. Pulando nas próximas chamadas.")
                 return None
 
         except Exception as erro:
-            log.warning(f"⚠️ Timeout/Erro em {url}: {type(erro).__name__} (tentativa {tentativa}/{MAX_RETRIES})")
-            if is_caixa and tentativa == MAX_RETRIES:
-                CAIXA_BLOQUEADA = True
-                log.warning("🚫 Caixa inacessível neste IP. Alternando todas as consultas para API de backup.")
+            log.warning(f"⚠️ [{provedor.upper()}] Erro/Timeout ({type(erro).__name__}) em {url} ({tentativa}/{MAX_RETRIES})")
+            if tentativa == MAX_RETRIES:
+                BLOQUEADO[provedor] = True
+                log.warning(f"🚫 Provedor {provedor.upper()} marcado como offline nesta execução.")
                 return None
 
         if tentativa < MAX_RETRIES:
@@ -169,34 +172,28 @@ def get_com_retry(url: str, verify: bool = True, is_caixa: bool = False) -> Any 
 
     return None
 
-def fetch_caixa(loteria: str, concurso: int | str = "") -> dict | None:
-    url = f"{CAIXA_URL}/{loteria}" if concurso == "" else f"{CAIXA_URL}/{loteria}/{concurso}"
-    dados = get_com_retry(url, verify=False, is_caixa=True)
-    return dados if isinstance(dados, dict) else None
-
-def fetch_lote(loteria: str) -> list[dict] | None:
-    dados = get_com_retry(f"{HEROKU_URL}/{loteria}", verify=True, is_caixa=False)
-    if not isinstance(dados, list):
-        return None
-    return [i for i in dados if isinstance(i, dict) and numero_concurso(i.get("concurso") or i.get("numero")) > 0]
-
 # =============================================================================
-# NORMALIZAÇÃO
+# NORMALIZAÇÃO DE DADOS
 # =============================================================================
 
-def formatar_caixa(dados_caixa: dict, loteria: str) -> dict | None:
-    if not isinstance(dados_caixa, dict):
+def formatar_padrao_caixa(dados_brutos: dict, loteria: str) -> dict | None:
+    """Normaliza respostas no schema oficial da Caixa (usado pela Caixa e pela Guidi API)."""
+    if not isinstance(dados_brutos, dict):
         return None
-    concurso = numero_concurso(dados_caixa.get("numero"))
+    concurso = numero_concurso(dados_brutos.get("numero") or dados_brutos.get("concurso"))
     if concurso <= 0:
         return None
 
-    dezenas_brutas = dados_caixa.get("listaDezenas") or []
+    dezenas_brutas = dados_brutos.get("listaDezenas") or dados_brutos.get("dezenas") or []
     dezenas = [str(d).zfill(2) for d in dezenas_brutas if d is not None and str(d).strip() != ""]
     if not dezenas:
         return None
 
-    dezenas_2_brutas = dados_caixa.get("listaDezenasSegundoSorteio") or []
+    dezenas_2_brutas = (
+        dados_brutos.get("listaDezenasSegundoSorteio")
+        or dados_brutos.get("dezenasSegundoSorteio")
+        or []
+    )
     dezenas_2 = [str(d).zfill(2) for d in dezenas_2_brutas if d is not None and str(d).strip() != ""]
 
     premiacoes = [{
@@ -204,7 +201,7 @@ def formatar_caixa(dados_caixa: dict, loteria: str) -> dict | None:
         "faixa": p.get("faixa", 0),
         "ganhadores": p.get("numeroDeGanhadores", 0),
         "valorPremio": p.get("valorPremio", 0.0),
-    } for p in (dados_caixa.get("listaRateioPremio") or []) if isinstance(p, dict)]
+    } for p in (dados_brutos.get("listaRateioPremio") or []) if isinstance(p, dict)]
 
     locais = [{
         "ganhadores": g.get("ganhadores", 1),
@@ -213,15 +210,15 @@ def formatar_caixa(dados_caixa: dict, loteria: str) -> dict | None:
         "serie": "",
         "posicao": g.get("posicao", 1),
         "uf": g.get("uf", ""),
-    } for g in (dados_caixa.get("listaMunicipioUFGanhadores") or []) if isinstance(g, dict)]
+    } for g in (dados_brutos.get("listaMunicipioUFGanhadores") or []) if isinstance(g, dict)]
 
-    loc_str = dados_caixa.get("localSorteio", "")
-    mun_str = dados_caixa.get("nomeMunicipioUFSorteio", "")
+    loc_str = dados_brutos.get("localSorteio", "")
+    mun_str = dados_brutos.get("nomeMunicipioUFSorteio", "")
 
     trevos_brutos = (
-        dados_caixa.get("trevosSorteados")
-        or dados_caixa.get("trevos")
-        or dados_caixa.get("listaDezenasTrevos")
+        dados_brutos.get("trevosSorteados")
+        or dados_brutos.get("trevos")
+        or dados_brutos.get("listaDezenasTrevos")
         or []
     )
     trevos = [str(t).zfill(2) for t in trevos_brutos if t is not None and str(t).strip() != ""]
@@ -229,26 +226,26 @@ def formatar_caixa(dados_caixa: dict, loteria: str) -> dict | None:
     resultado = {
         "loteria": loteria,
         "concurso": concurso,
-        "data": dados_caixa.get("dataApuracao", ""),
+        "data": dados_brutos.get("dataApuracao") or dados_brutos.get("data") or "",
         "local": f"{loc_str} em {mun_str}" if loc_str and mun_str else loc_str,
-        "concursoEspecial": dados_caixa.get("indicadorConcursoEspecial") == 1,
+        "concursoEspecial": dados_brutos.get("indicadorConcursoEspecial") == 1,
         "dezenasOrdemSorteio": dezenas,
         "dezenas": dezenas if loteria == "supersete" else sorted(dezenas),
         "trevos": trevos,
-        "timeCoracao": dados_caixa.get("nomeTimeCoracao"),
-        "mesSorte": dados_caixa.get("mesSorte"),
+        "timeCoracao": dados_brutos.get("nomeTimeCoracao") or dados_brutos.get("timeCoracao"),
+        "mesSorte": dados_brutos.get("mesSorte"),
         "premiacoes": premiacoes,
         "estadosPremiados": [],
-        "observacao": dados_caixa.get("observacao", ""),
-        "acumulou": dados_caixa.get("acumulado", False),
-        "proximoConcurso": dados_caixa.get("numeroConcursoProximo", 0),
-        "dataProximoConcurso": dados_caixa.get("dataProximoConcurso", ""),
+        "observacao": dados_brutos.get("observacao", ""),
+        "acumulou": dados_brutos.get("acumulado", False),
+        "proximoConcurso": dados_brutos.get("numeroConcursoProximo", 0),
+        "dataProximoConcurso": dados_brutos.get("dataProximoConcurso", ""),
         "localGanhadores": locais,
-        "valorArrecadado": dados_caixa.get("valorArrecadado", 0.0),
-        "valorAcumuladoConcurso_0_5": dados_caixa.get("valorAcumuladoConcurso_0_5", 0.0),
-        "valorAcumuladoConcursoEspecial": dados_caixa.get("valorAcumuladoConcursoEspecial", 0.0),
-        "valorAcumuladoProximoConcurso": dados_caixa.get("valorAcumuladoProximoConcurso", 0.0),
-        "valorEstimadoProximoConcurso": dados_caixa.get("valorEstimadoProximoConcurso", 0.0),
+        "valorArrecadado": dados_brutos.get("valorArrecadado", 0.0),
+        "valorAcumuladoConcurso_0_5": dados_brutos.get("valorAcumuladoConcurso_0_5", 0.0),
+        "valorAcumuladoConcursoEspecial": dados_brutos.get("valorAcumuladoConcursoEspecial", 0.0),
+        "valorAcumuladoProximoConcurso": dados_brutos.get("valorAcumuladoProximoConcurso", 0.0),
+        "valorEstimadoProximoConcurso": dados_brutos.get("valorEstimadoProximoConcurso", 0.0),
     }
 
     if dezenas_2:
@@ -306,6 +303,54 @@ def resumir(jogo: dict) -> dict:
     return resumo
 
 # =============================================================================
+# BUSCA EM CASCATA (CAIXA -> GUIDI -> VERCEL -> HEROKU)
+# =============================================================================
+
+def buscar_concurso_individual(loteria: str, concurso: int | str = "") -> tuple[dict | None, str]:
+    """Tenta buscar um concurso específico na Caixa e depois na Guidi API."""
+    sufixo = f"/{concurso}" if concurso != "" else ""
+
+    # 1. Caixa Oficial
+    dados = get_com_retry(f"{CAIXA_URL}/{loteria}{sufixo}", provedor="caixa", verify=False)
+    if isinstance(dados, dict):
+        fmt = formatar_padrao_caixa(dados, loteria)
+        if fmt:
+            return fmt, "CAIXA"
+        # Concurso em apuração: tenta anterior
+        num = numero_concurso(dados.get("numero"))
+        if concurso == "" and num > 1:
+            dados_ant = get_com_retry(f"{CAIXA_URL}/{loteria}/{num - 1}", provedor="caixa", verify=False)
+            if isinstance(dados_ant, dict):
+                fmt_ant = formatar_padrao_caixa(dados_ant, loteria)
+                if fmt_ant:
+                    return fmt_ant, "CAIXA"
+
+    # 2. Guidi API (usa endpoint /ultimo ou /{numero})
+    guidi_sufixo = f"/{concurso}" if concurso != "" else "/ultimo"
+    dados_guidi = get_com_retry(f"{GUIDI_URL}/{loteria}{guidi_sufixo}", provedor="guidi", verify=True)
+    if isinstance(dados_guidi, dict):
+        fmt = formatar_padrao_caixa(dados_guidi, loteria)
+        if fmt:
+            return fmt, "GUIDI"
+
+    return None, ""
+
+def buscar_lote_fallback(loteria: str) -> tuple[list[dict], str]:
+    """Busca histórico em lote nas APIs espelho (Vercel -> Heroku)."""
+    for provedor, base_url in [("vercel", VERCEL_URL), ("heroku", HEROKU_URL)]:
+        dados = get_com_retry(f"{base_url}/{loteria}", provedor=provedor, verify=True)
+        if isinstance(dados, list) and dados:
+            normalizados = []
+            for item in ordenar_por_concurso(dados):
+                nrm = normalizar_item_generico(item, loteria)
+                if nrm and nrm["concurso"] > 0:
+                    normalizados.append(nrm)
+            normalizados = deduplicar_por_concurso(normalizados)
+            if normalizados:
+                return normalizados, provedor.upper()
+    return [], ""
+
+# =============================================================================
 # LÓGICA CORE
 # =============================================================================
 
@@ -315,42 +360,28 @@ def process_loteria(loteria: str) -> bool:
     cam_todos = os.path.join(OUTPUT_DIR, f"{loteria}_todos.json")
     cam_ultimos = os.path.join(OUTPUT_DIR, f"{loteria}_ultimos_10.json")
 
-    dados_recente = None
+    dados_recente, fonte_usada = buscar_concurso_individual(loteria)
     lote_normalizado: list[dict] = []
 
-    # 1. Tenta Caixa oficial (se não estiver bloqueada pelo Circuit Breaker)
-    if not CAIXA_BLOQUEADA:
-        dados_caixa = fetch_caixa(loteria)
-        if dados_caixa:
-            dados_recente = formatar_caixa(dados_caixa, loteria)
-            if not dados_recente:
-                num_atual = numero_concurso(dados_caixa.get("numero"))
-                if num_atual > 1:
-                    dados_ant = fetch_caixa(loteria, num_atual - 1)
-                    if dados_ant:
-                        dados_recente = formatar_caixa(dados_ant, loteria)
-
-    # 2. Se Caixa falhou ou está bloqueada, puxa tudo direto da API de lote (1 única requisição!)
-    if not dados_recente or CAIXA_BLOQUEADA:
-        dados_lote = fetch_lote(loteria)
-        if dados_lote:
-            for item in ordenar_por_concurso(dados_lote):
-                nrm = normalizar_item_generico(item, loteria)
-                if nrm and nrm["concurso"] > 0:
-                    lote_normalizado.append(nrm)
-            lote_normalizado = deduplicar_por_concurso(lote_normalizado)
-            if lote_normalizado:
-                dados_recente = lote_normalizado[0]
+    # Se Caixa e Guidi falharem, tenta lote no Vercel/Heroku
+    if not dados_recente:
+        lote_normalizado, fonte_usada = buscar_lote_fallback(loteria)
+        if lote_normalizado:
+            dados_recente = lote_normalizado[0]
 
     if not dados_recente:
-        log.error(f"❌ Falha ao obter dados de {loteria.upper()} em todas as fontes.")
+        log.error(f"❌ Falha fatal: Nenhuma das 4 fontes respondeu para {loteria.upper()}.")
         return False
 
     concurso_atual = dados_recente["concurso"]
+    log.info(f"📡 Fonte ativa: [{fonte_usada}] | Concurso mais recente: #{concurso_atual} ({dados_recente.get('data')})")
+
     todos = ler_json(cam_todos)
     ultimos_existentes = ler_json(cam_ultimos)
 
-    # Se não tem histórico local ainda e já baixou o lote completo, usa ele direto!
+    if not todos and not lote_normalizado:
+        lote_normalizado, _ = buscar_lote_fallback(loteria)
+
     if not todos and lote_normalizado:
         todos = deduplicar_por_concurso([resumir(i) for i in lote_normalizado])
         salvar_json(cam_todos, todos)
@@ -364,58 +395,60 @@ def process_loteria(loteria: str) -> bool:
 
     ultimo_salvo = max((numero_concurso(item.get("concurso")) for item in todos), default=0)
 
+    # Atualização do Histórico (_todos.json)
     if concurso_atual > ultimo_salvo:
-        log.info(f"⚡ Novo concurso: #{ultimo_salvo} -> #{concurso_atual}")
+        log.info(f"⚡ Novo concurso detectado: #{ultimo_salvo} -> #{concurso_atual}")
         novos = [dados_recente]
 
         if concurso_atual - ultimo_salvo > 1:
-            if lote_normalizado:
-                novos.extend([i for i in lote_normalizado if ultimo_salvo < i["concurso"] < concurso_atual])
-            elif not CAIXA_BLOQUEADA:
-                for numero in range(ultimo_salvo + 1, concurso_atual):
-                    d = fetch_caixa(loteria, numero)
-                    if d:
-                        fmt = formatar_caixa(d, loteria)
-                        if fmt:
-                            novos.append(fmt)
-                    time.sleep(DELAY_ENTRE_REQ)
+            log.info(f"🔍 Preenchendo lacuna de #{ultimo_salvo + 1} até #{concurso_atual - 1}...")
+            for numero in range(ultimo_salvo + 1, concurso_atual):
+                item_lacuna, _ = buscar_concurso_individual(loteria, numero)
+                if item_lacuna:
+                    novos.append(item_lacuna)
+                time.sleep(DELAY_ENTRE_REQ)
 
         todos.extend([resumir(item) for item in novos])
         todos = deduplicar_por_concurso(todos)
         salvar_json(cam_todos, todos)
-        log.info("✅ Histórico (_todos.json) atualizado.")
+        log.info(f"✅ Histórico (_todos.json) salvo com {len(todos)} concursos.")
     else:
-        log.info(f"✅ Histórico já atualizado (#{concurso_atual}).")
+        log.info(f"✅ Histórico já está atualizado no concurso #{concurso_atual}.")
 
-    # Atualização dos 10 Últimos
+    # Atualização dos 10 Últimos (_ultimos_10.json)
+    ids_existentes = {numero_concurso(u.get("concurso")) for u in ultimos_existentes if u.get("dezenas")}
     ultimos_novos = []
+
     if lote_normalizado:
         ultimos_novos = lote_normalizado[:ULTIMOS_QTD]
-    elif VALIDAR_10_NA_CAIXA and not CAIXA_BLOQUEADA:
+    else:
         inicio = max(1, concurso_atual - ULTIMOS_QTD + 1)
         for numero in range(concurso_atual - 1, inicio - 1, -1):
-            d = fetch_caixa(loteria, numero)
-            if d:
-                fmt = formatar_caixa(d, loteria)
-                if fmt:
-                    ultimos_novos.append(fmt)
-            time.sleep(DELAY_ENTRE_REQ)
+            # Só busca na rede se ainda não estiver no cache local
+            if numero not in ids_existentes:
+                item_ant, _ = buscar_concurso_individual(loteria, numero)
+                if item_ant:
+                    ultimos_novos.append(item_ant)
+                time.sleep(DELAY_ENTRE_REQ)
 
     mesclado = [dados_recente] + ultimos_novos + [u for u in ultimos_existentes if u.get("dezenas")]
     ultimos_finais = deduplicar_por_concurso(mesclado)[:ULTIMOS_QTD]
 
     if salvar_json(cam_ultimos, ultimos_finais, indent=2):
-        log.info(f"✅ Últimos 10 salvos. Topo: #{ultimos_finais[0]['concurso']}")
+        log.info(f"✅ Últimos 10 atualizados. Topo: #{ultimos_finais[0]['concurso']}")
         return True
     return False
 
 def main() -> None:
-    log.info("🚀 Iniciando sincronização...")
+    log.info("🚀 Iniciando sincronização multi-fonte...")
+    sucessos = 0
     for loteria in LOTERIAS:
         try:
-            process_loteria(loteria)
+            if process_loteria(loteria):
+                sucessos += 1
         except Exception as erro:
-            log.exception(f"💥 Erro em {loteria.upper()}: {erro}")
+            log.exception(f"💥 Erro inesperado em {loteria.upper()}: {erro}")
+    log.info(f"\n🏁 Concluído: {sucessos}/{len(LOTERIAS)} loterias sincronizadas.")
 
 if __name__ == "__main__":
     main()
