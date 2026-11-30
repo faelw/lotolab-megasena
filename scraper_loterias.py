@@ -758,3 +758,629 @@ def buscar_lote_fonte(
 # ============================================================
 # PARTE 2 CONTINUA AQUI
 # ============================================================
+
+# ============================================================
+# BUSCAR MELHOR CONCURSO
+# ============================================================
+
+def buscar_melhor_concurso(modalidade):
+    """
+    Consulta todas as fontes disponíveis e seleciona
+    o maior número de concurso encontrado.
+
+    Em caso de empate, respeita a prioridade:
+    Caixa > Guidi > Vercel > Heroku.
+    """
+
+    candidatos = []
+
+    for fonte in [
+        "caixa",
+        "guidi",
+        "vercel",
+        "heroku",
+    ]:
+
+        try:
+
+            if fonte == "caixa":
+
+                url = f"{URL_CAIXA}/{modalidade}"
+
+                dados = requisicao_json(
+                    url,
+                    f"{fonte}_{modalidade}",
+                    headers={
+                        "Accept": "application/json",
+                        "Referer": "https://loterias.caixa.gov.br/",
+                    }
+                )
+
+                if dados:
+
+                    item = normalizar_item_generico(
+                        dados,
+                        fonte
+                    )
+
+                    if item:
+                        candidatos.append(item)
+
+            else:
+
+                lote = buscar_lote_fonte(
+                    modalidade,
+                    fonte
+                )
+
+                if lote:
+
+                    maior = max(
+                        lote,
+                        key=numero_concurso
+                    )
+
+                    candidatos.append(maior)
+
+        except Exception as erro:
+
+            logger.exception(
+                "Erro consultando %s para %s: %s",
+                fonte,
+                modalidade,
+                erro
+            )
+
+    if not candidatos:
+        logger.warning(
+            "%s: nenhuma fonte retornou concurso válido",
+            modalidade
+        )
+
+        return None
+
+    candidatos.sort(
+        key=lambda item: (
+            numero_concurso(item),
+            -FONTES.get(
+                item.get("origem"),
+                {"prioridade": 99}
+            )["prioridade"]
+        ),
+        reverse=True
+    )
+
+    melhor = candidatos[0]
+
+    logger.info(
+        "%s: concurso selecionado %s | fonte: %s",
+        modalidade,
+        numero_concurso(melhor),
+        melhor.get("origem")
+    )
+
+    return melhor
+
+
+# ============================================================
+# OBTER CONCURSO EM TODAS AS FONTES
+# ============================================================
+
+def buscar_concurso_em_todas_fontes(
+    modalidade,
+    concurso
+):
+    """
+    Tenta encontrar um concurso específico
+    nas quatro fontes.
+    """
+
+    for fonte in [
+        "caixa",
+        "guidi",
+        "vercel",
+        "heroku",
+    ]:
+
+        try:
+
+            item = buscar_concurso_especifico(
+                modalidade,
+                concurso,
+                fonte
+            )
+
+            if item and numero_concurso(item) == concurso:
+                return item
+
+        except Exception as erro:
+
+            logger.warning(
+                "Falha buscando %s em %s: %s",
+                concurso,
+                fonte,
+                erro
+            )
+
+    return None
+
+
+# ============================================================
+# MONTAR ÚLTIMOS 10 CONCURSOS
+# ============================================================
+
+def montar_ultimos_10(
+    modalidade,
+    concurso_atual
+):
+    """
+    Gera uma lista com os dez concursos consecutivos
+    anteriores ou iguais ao concurso atual.
+
+    Não grava uma lista incompleta.
+    """
+
+    if not concurso_atual:
+        return []
+
+    numero_atual = numero_concurso(
+        concurso_atual
+    )
+
+    if numero_atual <= 0:
+        return []
+
+    caminho = (
+        BASE_DIR /
+        LOTERIAS[modalidade]["ultimos10"]
+    )
+
+    historico = ler_json(caminho, [])
+
+    mapa = {}
+
+    for item in historico:
+
+        numero = numero_concurso(item)
+
+        if numero > 0:
+            mapa[numero] = item
+
+    # Inclui o concurso mais recente selecionado.
+    mapa[numero_atual] = resumir(
+        concurso_atual
+    )
+
+    # Calcula os dez concursos esperados.
+    esperados = list(
+        range(
+            max(1, numero_atual - 9),
+            numero_atual + 1
+        )
+    )
+
+    # Busca somente os concursos que estão faltando.
+    faltantes = [
+        numero
+        for numero in esperados
+        if numero not in mapa
+    ]
+
+    for numero in faltantes:
+
+        logger.info(
+            "%s: recuperando concurso faltante %s",
+            modalidade,
+            numero
+        )
+
+        item = buscar_concurso_em_todas_fontes(
+            modalidade,
+            numero
+        )
+
+        if item:
+            mapa[numero] = resumir(item)
+
+    # Confere se todos os dez concursos existem.
+    resultado = [
+        mapa[numero]
+        for numero in esperados
+        if numero in mapa
+    ]
+
+    if len(resultado) != 10:
+
+        logger.warning(
+            "%s: últimos dez incompletos (%s/10). "
+            "Arquivo anterior preservado.",
+            modalidade,
+            len(resultado)
+        )
+
+        return []
+
+    resultado = ordenar_por_concurso(
+        resultado
+    )
+
+    # Validação da sequência.
+    numeros = [
+        numero_concurso(item)
+        for item in resultado
+    ]
+
+    if numeros != esperados:
+
+        logger.error(
+            "%s: sequência inválida nos últimos dez",
+            modalidade
+        )
+
+        return []
+
+    salvar_json(
+        caminho,
+        resultado
+    )
+
+    logger.info(
+        "%s: últimos dez atualizados: %s até %s",
+        modalidade,
+        numeros[0],
+        numeros[-1]
+    )
+
+    return resultado
+
+
+# ============================================================
+# ATUALIZAR HISTÓRICO COMPLETO
+# ============================================================
+
+def atualizar_historico(
+    modalidade,
+    concurso_atual
+):
+    """
+    Atualiza o histórico incremental.
+
+    Preserva concursos anteriores e adiciona
+    o concurso mais recente.
+    """
+
+    caminho = (
+        BASE_DIR /
+        LOTERIAS[modalidade]["arquivo"]
+    )
+
+    historico = ler_json(caminho, [])
+
+    if not isinstance(historico, list):
+        historico = []
+
+    mapa = {}
+
+    for item in historico:
+
+        numero = numero_concurso(item)
+
+        if numero > 0:
+            mapa[numero] = item
+
+    # Inclui o concurso atual.
+    numero_atual = numero_concurso(
+        concurso_atual
+    )
+
+    if numero_atual > 0:
+
+        mapa[numero_atual] = resumir(
+            concurso_atual
+        )
+
+    # Recupera lacunas recentes do histórico.
+    if mapa:
+
+        maior = max(mapa.keys())
+
+        menor = max(
+            1,
+            maior - MAX_LACUNAS_HISTORICO
+        )
+
+        for numero in range(
+            menor,
+            maior + 1
+        ):
+
+            if numero in mapa:
+                continue
+
+            logger.info(
+                "%s: recuperando lacuna histórica %s",
+                modalidade,
+                numero
+            )
+
+            item = buscar_concurso_em_todas_fontes(
+                modalidade,
+                numero
+            )
+
+            if item:
+                mapa[numero] = resumir(item)
+
+    resultado = ordenar_por_concurso(
+        list(mapa.values())
+    )
+
+    salvar_json(
+        caminho,
+        resultado
+    )
+
+    logger.info(
+        "%s: histórico atualizado com %s concursos",
+        modalidade,
+        len(resultado)
+    )
+
+    return resultado
+
+
+# ============================================================
+# PROCESSAR UMA MODALIDADE
+# ============================================================
+
+def processar_loteria(modalidade):
+    """
+    Executa o ciclo completo de sincronização
+    de uma modalidade.
+    """
+
+    inicio = time.time()
+
+    relatorio = {
+        "modalidade": modalidade,
+        "nome": LOTERIAS[modalidade]["nome"],
+        "status": "iniciado",
+        "concurso_anterior": None,
+        "concurso_atual": None,
+        "fonte": None,
+        "historico": 0,
+        "ultimos_10": 0,
+        "duracao_segundos": 0,
+        "erros": [],
+    }
+
+    logger.info(
+        "========================================"
+    )
+
+    logger.info(
+        "INICIANDO %s",
+        LOTERIAS[modalidade]["nome"]
+    )
+
+    try:
+
+        caminho_historico = (
+            BASE_DIR /
+            LOTERIAS[modalidade]["arquivo"]
+        )
+
+        historico_anterior = ler_json(
+            caminho_historico,
+            []
+        )
+
+        if historico_anterior:
+
+            relatorio["concurso_anterior"] = max(
+                numero_concurso(item)
+                for item in historico_anterior
+            )
+
+        # Consulta todas as fontes.
+        concurso_atual = buscar_melhor_concurso(
+            modalidade
+        )
+
+        if not concurso_atual:
+
+            relatorio["status"] = "sem_dados"
+
+            relatorio["erros"].append(
+                "Nenhuma fonte retornou concurso válido"
+            )
+
+            return relatorio
+
+        numero_atual = numero_concurso(
+            concurso_atual
+        )
+
+        relatorio["concurso_atual"] = numero_atual
+
+        relatorio["fonte"] = concurso_atual.get(
+            "origem"
+        )
+
+        # Atualiza histórico.
+        historico = atualizar_historico(
+            modalidade,
+            concurso_atual
+        )
+
+        relatorio["historico"] = len(
+            historico
+        )
+
+        # Atualiza os últimos dez.
+        ultimos = montar_ultimos_10(
+            modalidade,
+            concurso_atual
+        )
+
+        relatorio["ultimos_10"] = len(
+            ultimos
+        )
+
+        if len(ultimos) == 10:
+            relatorio["status"] = "sucesso"
+
+        else:
+            relatorio["status"] = (
+                "parcial_ultimos_10"
+            )
+
+            relatorio["erros"].append(
+                "Não foi possível completar os dez concursos consecutivos"
+            )
+
+    except Exception as erro:
+
+        logger.exception(
+            "Erro processando %s",
+            modalidade
+        )
+
+        relatorio["status"] = "erro"
+
+        relatorio["erros"].append(
+            str(erro)
+        )
+
+    finally:
+
+        relatorio["duracao_segundos"] = round(
+            time.time() - inicio,
+            2
+        )
+
+    logger.info(
+        "%s finalizado: %s",
+        modalidade,
+        relatorio["status"]
+    )
+
+    return relatorio
+
+
+# ============================================================
+# RELATÓRIO GERAL
+# ============================================================
+
+def salvar_relatorio(relatorios):
+    """
+    Salva relatório completo da execução.
+    """
+
+    total = len(relatorios)
+
+    sucessos = sum(
+        1
+        for item in relatorios
+        if item["status"] == "sucesso"
+    )
+
+    erros = sum(
+        1
+        for item in relatorios
+        if item["status"] == "erro"
+    )
+
+    parciais = sum(
+        1
+        for item in relatorios
+        if item["status"] == "parcial_ultimos_10"
+    )
+
+    dados = {
+        "executado_em": datetime.now().isoformat(),
+        "total_modalidades": total,
+        "sucessos": sucessos,
+        "parciais": parciais,
+        "erros": erros,
+        "resultados": relatorios,
+    }
+
+    salvar_json(
+        ARQUIVO_RELATORIO,
+        dados
+    )
+
+    logger.info(
+        "Relatório salvo em %s",
+        ARQUIVO_RELATORIO
+    )
+
+
+# ============================================================
+# EXECUÇÃO PRINCIPAL
+# ============================================================
+
+def main():
+
+    logger.info(
+        "========================================"
+    )
+
+    logger.info(
+        "LOTOLAB BRASIL - SYNC ENGINE V2"
+    )
+
+    logger.info(
+        "Iniciando sincronização das modalidades"
+    )
+
+    relatorios = []
+
+    for modalidade in LOTERIAS:
+
+        resultado = processar_loteria(
+            modalidade
+        )
+
+        relatorios.append(resultado)
+
+    salvar_relatorio(
+        relatorios
+    )
+
+    sucessos = sum(
+        1
+        for item in relatorios
+        if item["status"] == "sucesso"
+    )
+
+    logger.info(
+        "========================================"
+    )
+
+    logger.info(
+        "SINCRONIZAÇÃO FINALIZADA"
+    )
+
+    logger.info(
+        "Modalidades: %s",
+        len(LOTERIAS)
+    )
+
+    logger.info(
+        "Sucessos: %s",
+        sucessos
+    )
+
+    logger.info(
+        "========================================"
+    )
+
+
+# ============================================================
+# INICIALIZAÇÃO
+# ============================================================
+
+if __name__ == "__main__":
+    main()
