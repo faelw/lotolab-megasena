@@ -1,6 +1,128 @@
 [
   {
     "loteria": "supersete",
+    "concurso": 928,
+    "data": "30/11/2026",
+    "local": "Espaço da Sorte em SAO PAULO, SP",
+    "dezenas": [
+      "07",
+      "01",
+      "04",
+      "03",
+      "06",
+      "07",
+      "02"
+    ],
+    "dezenasOrdemSorteio": [
+      "07",
+      "01",
+      "04",
+      "03",
+      "06",
+      "07",
+      "02"
+    ],
+    "trevos": [],
+    "timeCoracao": null,
+    "mesSorte": null,
+    "premiacoes": [
+      {
+        "descricao": "7 acertos",
+        "faixa": 1,
+        "ganhadores": 0,
+        "valorPremio": 0.0
+      },
+      {
+        "descricao": "6 acertos",
+        "faixa": 2,
+        "ganhadores": 1,
+        "valorPremio": 20485.06
+      },
+      {
+        "descricao": "5 acertos",
+        "faixa": 3,
+        "ganhadores": 24,
+        "valorPremio": 1219.34
+      },
+      {
+        "descricao": "4 acertos",
+        "faixa": 4,
+        "ganhadores": 417,
+        "valorPremio": 70.17
+      },
+      {
+        "descricao": "3 acertos",
+        "faixa": 5,
+        "ganhadores": 3909,
+        "valorPremio": 6.0
+      }
+    ],
+    "acumulou": true,
+    "fonte": "espelho-guto"
+  },
+  {
+    "loteria": "supersete",
+    "concurso": 927,
+    "data": "27/11/2026",
+    "local": "Espaço da Sorte em SAO PAULO, SP",
+    "dezenas": [
+      "09",
+      "04",
+      "01",
+      "02",
+      "02",
+      "00",
+      "01"
+    ],
+    "dezenasOrdemSorteio": [
+      "09",
+      "04",
+      "01",
+      "02",
+      "02",
+      "00",
+      "01"
+    ],
+    "trevos": [],
+    "timeCoracao": null,
+    "mesSorte": null,
+    "premiacoes": [
+      {
+        "descricao": "7 acertos",
+        "faixa": 1,
+        "ganhadores": 0,
+        "valorPremio": 0.0
+      },
+      {
+        "descricao": "6 acertos",
+        "faixa": 2,
+        "ganhadores": 3,
+        "valorPremio": 6489.05
+      },
+      {
+        "descricao": "5 acertos",
+        "faixa": 3,
+        "ganhadores": 30,
+        "valorPremio": 927.0
+      },
+      {
+        "descricao": "4 acertos",
+        "faixa": 4,
+        "ganhadores": 366,
+        "valorPremio": 75.98
+      },
+      {
+        "descricao": "3 acertos",
+        "faixa": 5,
+        "ganhadores": 3684,
+        "valorPremio": 6.0
+      }
+    ],
+    "acumulou": true,
+    "fonte": "espelho-guto"
+  },
+  {
+    "loteria": "supersete",
     "concurso": 926,
     "data": "25/11/2026",
     "local": "Espaço da Sorte em SAO PAULO, SP",
@@ -485,128 +607,6 @@
       }
     ],
     "acumulou": true,
-    "fonte": "espelho-guto"
-  },
-  {
-    "loteria": "supersete",
-    "concurso": 918,
-    "data": "04/11/2026",
-    "local": "Espaço da Sorte em SAO PAULO, SP",
-    "dezenas": [
-      "00",
-      "05",
-      "00",
-      "06",
-      "01",
-      "04",
-      "01"
-    ],
-    "dezenasOrdemSorteio": [
-      "00",
-      "05",
-      "00",
-      "06",
-      "01",
-      "04",
-      "01"
-    ],
-    "trevos": [],
-    "timeCoracao": null,
-    "mesSorte": null,
-    "premiacoes": [
-      {
-        "descricao": "7 acertos",
-        "faixa": 1,
-        "ganhadores": 0,
-        "valorPremio": 0.0
-      },
-      {
-        "descricao": "6 acertos",
-        "faixa": 2,
-        "ganhadores": 1,
-        "valorPremio": 21715.12
-      },
-      {
-        "descricao": "5 acertos",
-        "faixa": 3,
-        "ganhadores": 34,
-        "valorPremio": 912.39
-      },
-      {
-        "descricao": "4 acertos",
-        "faixa": 4,
-        "ganhadores": 522,
-        "valorPremio": 59.42
-      },
-      {
-        "descricao": "3 acertos",
-        "faixa": 5,
-        "ganhadores": 4326,
-        "valorPremio": 6.0
-      }
-    ],
-    "acumulou": true,
-    "fonte": "espelho-guto"
-  },
-  {
-    "loteria": "supersete",
-    "concurso": 917,
-    "data": "30/10/2026",
-    "local": "Espaço da Sorte em SAO PAULO, SP",
-    "dezenas": [
-      "01",
-      "09",
-      "02",
-      "09",
-      "04",
-      "06",
-      "05"
-    ],
-    "dezenasOrdemSorteio": [
-      "01",
-      "09",
-      "02",
-      "09",
-      "04",
-      "06",
-      "05"
-    ],
-    "trevos": [],
-    "timeCoracao": null,
-    "mesSorte": null,
-    "premiacoes": [
-      {
-        "descricao": "7 acertos",
-        "faixa": 1,
-        "ganhadores": 1,
-        "valorPremio": 12771709.59
-      },
-      {
-        "descricao": "6 acertos",
-        "faixa": 2,
-        "ganhadores": 4,
-        "valorPremio": 16873.79
-      },
-      {
-        "descricao": "5 acertos",
-        "faixa": 3,
-        "ganhadores": 93,
-        "valorPremio": 1036.79
-      },
-      {
-        "descricao": "4 acertos",
-        "faixa": 4,
-        "ganhadores": 1579,
-        "valorPremio": 61.06
-      },
-      {
-        "descricao": "3 acertos",
-        "faixa": 5,
-        "ganhadores": 13568,
-        "valorPremio": 6.0
-      }
-    ],
-    "acumulou": false,
     "fonte": "espelho-guto"
   }
 ]
