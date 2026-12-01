@@ -1,6 +1,186 @@
 [
   {
     "loteria": "loteca",
+    "concurso": 1285,
+    "data": "30/11/2026",
+    "local": "",
+    "concursoEspecial": false,
+    "dezenasOrdemSorteio": [],
+    "dezenas": [],
+    "trevos": [],
+    "timeCoracao": null,
+    "mesSorte": null,
+    "premiacoes": [
+      {
+        "descricao": "1º (14 acertos)",
+        "faixa": 1,
+        "ganhadores": 0,
+        "valorPremio": 0.0
+      },
+      {
+        "descricao": "2º (13 acertos)",
+        "faixa": 2,
+        "ganhadores": 0,
+        "valorPremio": 0.0
+      }
+    ],
+    "estadosPremiados": [],
+    "observacao": "",
+    "acumulou": false,
+    "proximoConcurso": 1286,
+    "dataProximoConcurso": "02/12/2026",
+    "localGanhadores": [],
+    "valorArrecadado": 3650212.0,
+    "valorAcumuladoConcurso_0_5": 0.0,
+    "valorAcumuladoConcursoEspecial": 0.0,
+    "valorAcumuladoProximoConcurso": 1405331.62,
+    "valorEstimadoProximoConcurso": 2500000.0,
+    "fonte": "caixa",
+    "jogos": [
+      {
+        "jogo": 1,
+        "casa": "PALMEIRAS",
+        "visitante": "ESTUDIANTES",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 2,
+        "casa": "REAL MADRID",
+        "visitante": "DEPORTIVO ALAVES",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 3,
+        "casa": "BOTAFOGO",
+        "visitante": "BAHIA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 4,
+        "casa": "EVERTON",
+        "visitante": "LIVERPOOL",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 5,
+        "casa": "CELTA DE VIGO",
+        "visitante": "VILLARREAL",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 6,
+        "casa": "VALENCIA CLUB",
+        "visitante": "OSASUNA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 7,
+        "casa": "CORITIBA",
+        "visitante": "FLAMENGO",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 8,
+        "casa": "VITORIA",
+        "visitante": "SANTOS",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 9,
+        "casa": "ARSENAL",
+        "visitante": "MANCHESTER CITY",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 10,
+        "casa": "CORINTHIANS",
+        "visitante": "GREMIO",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 11,
+        "casa": "MIRASSOL",
+        "visitante": "ATHLETICO",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 12,
+        "casa": "INTERNACIONAL",
+        "visitante": "BRAGANTINO",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 13,
+        "casa": "ATLETICO",
+        "visitante": "VASCO DA GAMA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 14,
+        "casa": "REAL SOCIEDAD",
+        "visitante": "SEVILLA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      }
+    ]
+  },
+  {
+    "loteria": "loteca",
     "concurso": 1284,
     "data": "23/11/2026",
     "local": "",
@@ -2098,387 +2278,6 @@
         "jogo": 14,
         "casa": "SPORTING PORTUGAL",
         "visitante": "LASK",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      }
-    ]
-  },
-  {
-    "loteria": "loteca",
-    "concurso": 1275,
-    "data": "19/10/2026",
-    "local": "",
-    "concursoEspecial": true,
-    "dezenasOrdemSorteio": [],
-    "dezenas": [],
-    "trevos": [],
-    "timeCoracao": null,
-    "mesSorte": null,
-    "premiacoes": [
-      {
-        "descricao": "1º (14 acertos)",
-        "faixa": 1,
-        "ganhadores": 56,
-        "valorPremio": 25316.94
-      },
-      {
-        "descricao": "2º (13 acertos)",
-        "faixa": 2,
-        "ganhadores": 1069,
-        "valorPremio": 174.32
-      }
-    ],
-    "estadosPremiados": [],
-    "observacao": "",
-    "acumulou": false,
-    "proximoConcurso": 1276,
-    "dataProximoConcurso": "20/10/2026",
-    "localGanhadores": [
-      {
-        "ganhadores": 26,
-        "municipio": "CANAL ELETRONICO",
-        "nomeFatansiaUL": "",
-        "serie": "",
-        "posicao": 1,
-        "uf": "--"
-      },
-      {
-        "ganhadores": 1,
-        "municipio": "BRASILIA",
-        "nomeFatansiaUL": "",
-        "serie": "",
-        "posicao": 1,
-        "uf": "DF"
-      },
-      {
-        "ganhadores": 1,
-        "municipio": "DOM PEDRO",
-        "nomeFatansiaUL": "",
-        "serie": "",
-        "posicao": 1,
-        "uf": "MA"
-      },
-      {
-        "ganhadores": 1,
-        "municipio": "BELO HORIZONTE",
-        "nomeFatansiaUL": "",
-        "serie": "",
-        "posicao": 1,
-        "uf": "MG"
-      },
-      {
-        "ganhadores": 1,
-        "municipio": "CONTAGEM",
-        "nomeFatansiaUL": "",
-        "serie": "",
-        "posicao": 1,
-        "uf": "MG"
-      },
-      {
-        "ganhadores": 1,
-        "municipio": "NOVORIZONTE",
-        "nomeFatansiaUL": "",
-        "serie": "",
-        "posicao": 1,
-        "uf": "MG"
-      },
-      {
-        "ganhadores": 1,
-        "municipio": "ALMIRANTE TAMANDARE",
-        "nomeFatansiaUL": "",
-        "serie": "",
-        "posicao": 1,
-        "uf": "PR"
-      },
-      {
-        "ganhadores": 1,
-        "municipio": "CURITIBA",
-        "nomeFatansiaUL": "",
-        "serie": "",
-        "posicao": 1,
-        "uf": "PR"
-      },
-      {
-        "ganhadores": 1,
-        "municipio": "RIO DE JANEIRO",
-        "nomeFatansiaUL": "",
-        "serie": "",
-        "posicao": 1,
-        "uf": "RJ"
-      },
-      {
-        "ganhadores": 1,
-        "municipio": "TERESOPOLIS",
-        "nomeFatansiaUL": "",
-        "serie": "",
-        "posicao": 1,
-        "uf": "RJ"
-      },
-      {
-        "ganhadores": 1,
-        "municipio": "VOLTA REDONDA",
-        "nomeFatansiaUL": "",
-        "serie": "",
-        "posicao": 1,
-        "uf": "RJ"
-      },
-      {
-        "ganhadores": 1,
-        "municipio": "NATAL",
-        "nomeFatansiaUL": "",
-        "serie": "",
-        "posicao": 1,
-        "uf": "RN"
-      },
-      {
-        "ganhadores": 1,
-        "municipio": "PORTO ALEGRE",
-        "nomeFatansiaUL": "",
-        "serie": "",
-        "posicao": 1,
-        "uf": "RS"
-      },
-      {
-        "ganhadores": 1,
-        "municipio": "SANTA MARIA",
-        "nomeFatansiaUL": "",
-        "serie": "",
-        "posicao": 1,
-        "uf": "RS"
-      },
-      {
-        "ganhadores": 1,
-        "municipio": "BAURU",
-        "nomeFatansiaUL": "",
-        "serie": "",
-        "posicao": 1,
-        "uf": "SP"
-      },
-      {
-        "ganhadores": 1,
-        "municipio": "IBITINGA",
-        "nomeFatansiaUL": "",
-        "serie": "",
-        "posicao": 1,
-        "uf": "SP"
-      },
-      {
-        "ganhadores": 1,
-        "municipio": "ITUPEVA",
-        "nomeFatansiaUL": "",
-        "serie": "",
-        "posicao": 1,
-        "uf": "SP"
-      },
-      {
-        "ganhadores": 1,
-        "municipio": "MIRASSOL",
-        "nomeFatansiaUL": "",
-        "serie": "",
-        "posicao": 1,
-        "uf": "SP"
-      },
-      {
-        "ganhadores": 2,
-        "municipio": "SANTOS",
-        "nomeFatansiaUL": "",
-        "serie": "",
-        "posicao": 1,
-        "uf": "SP"
-      },
-      {
-        "ganhadores": 2,
-        "municipio": "SAO BERNARDO DO CAMPO",
-        "nomeFatansiaUL": "",
-        "serie": "",
-        "posicao": 1,
-        "uf": "SP"
-      },
-      {
-        "ganhadores": 1,
-        "municipio": "SAO CAETANO DO SUL",
-        "nomeFatansiaUL": "",
-        "serie": "",
-        "posicao": 1,
-        "uf": "SP"
-      },
-      {
-        "ganhadores": 1,
-        "municipio": "SAO JOSE DO RIO PRETO",
-        "nomeFatansiaUL": "",
-        "serie": "",
-        "posicao": 1,
-        "uf": "SP"
-      },
-      {
-        "ganhadores": 2,
-        "municipio": "SAO JOSE DOS CAMPOS",
-        "nomeFatansiaUL": "",
-        "serie": "",
-        "posicao": 1,
-        "uf": "SP"
-      },
-      {
-        "ganhadores": 4,
-        "municipio": "SAO PAULO",
-        "nomeFatansiaUL": "",
-        "serie": "",
-        "posicao": 1,
-        "uf": "SP"
-      },
-      {
-        "ganhadores": 1,
-        "municipio": "SOROCABA",
-        "nomeFatansiaUL": "",
-        "serie": "",
-        "posicao": 1,
-        "uf": "SP"
-      }
-    ],
-    "valorArrecadado": 3388184.0,
-    "valorAcumuladoConcurso_0_5": 130445.09,
-    "valorAcumuladoConcursoEspecial": 967230.35,
-    "valorAcumuladoProximoConcurso": 0.0,
-    "valorEstimadoProximoConcurso": 300000.0,
-    "fonte": "caixa",
-    "jogos": [
-      {
-        "jogo": 1,
-        "casa": "BAHIA",
-        "visitante": "FLAMENGO",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      },
-      {
-        "jogo": 2,
-        "casa": "BOTAFOGO",
-        "visitante": "CHAPECOENSE",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      },
-      {
-        "jogo": 3,
-        "casa": "ATLETICO",
-        "visitante": "CORITIBA",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      },
-      {
-        "jogo": 4,
-        "casa": "ATHLETICO",
-        "visitante": "PALMEIRAS",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      },
-      {
-        "jogo": 5,
-        "casa": "SAO PAULO",
-        "visitante": "VASCO DA GAMA",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      },
-      {
-        "jogo": 6,
-        "casa": "LEEDS UNITED",
-        "visitante": "MANCHESTER UNITED",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      },
-      {
-        "jogo": 7,
-        "casa": "NOTTINGHAM FOREST",
-        "visitante": "ARSENAL",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      },
-      {
-        "jogo": 8,
-        "casa": "MILAN",
-        "visitante": "ATALANTA BERGAMAS",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      },
-      {
-        "jogo": 9,
-        "casa": "GREMIO",
-        "visitante": "CRUZEIRO",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      },
-      {
-        "jogo": 10,
-        "casa": "FLUMINENSE",
-        "visitante": "SANTOS",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      },
-      {
-        "jogo": 11,
-        "casa": "VILA NOVA",
-        "visitante": "NOVORIZONTINO",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      },
-      {
-        "jogo": 12,
-        "casa": "JUVENTUS",
-        "visitante": "LAZIO",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      },
-      {
-        "jogo": 13,
-        "casa": "REMO",
-        "visitante": "BRAGANTINO",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      },
-      {
-        "jogo": 14,
-        "casa": "REAL MADRID",
-        "visitante": "SEVILLA",
         "placar": [
           null,
           null

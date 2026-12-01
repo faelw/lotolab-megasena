@@ -4,7 +4,16 @@
     "concurso": 1360,
     "data": "30/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": false,
+    "concursoEspecial": true,
+    "dezenasOrdemSorteio": [
+      "02",
+      "11",
+      "15",
+      "24",
+      "26",
+      "27",
+      "30"
+    ],
     "dezenas": [
       "02",
       "11",
@@ -14,18 +23,9 @@
       "27",
       "30"
     ],
-    "dezenasOrdemSorteio": [
-      "24",
-      "30",
-      "02",
-      "26",
-      "11",
-      "27",
-      "15"
-    ],
     "trevos": [],
     "timeCoracao": null,
-    "mesSorte": "Outubro",
+    "mesSorte": null,
     "premiacoes": [
       {
         "descricao": "7 acertos",
@@ -63,13 +63,13 @@
     "acumulou": true,
     "proximoConcurso": 1361,
     "dataProximoConcurso": "01/12/2026",
-    "valorEstimadoProximoConcurso": 900000.0,
-    "valorAcumuladoProximoConcurso": 662797.02,
-    "valorAcumuladoConcursoEspecial": 0.0,
-    "valorAcumuladoConcurso_0_5": 0.0,
-    "valorArrecadado": 1432232.5,
     "localGanhadores": [],
-    "fonte": "espelho-guto"
+    "valorArrecadado": 1432232.5,
+    "valorAcumuladoConcurso_0_5": 0.0,
+    "valorAcumuladoConcursoEspecial": 0.0,
+    "valorAcumuladoProximoConcurso": 662797.02,
+    "valorEstimadoProximoConcurso": 900000.0,
+    "fonte": "caixa"
   },
   {
     "loteria": "diadesorte",

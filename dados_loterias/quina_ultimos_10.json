@@ -3,20 +3,20 @@
     "loteria": "quina",
     "concurso": 7174,
     "data": "30/11/2026",
-    "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": false,
-    "dezenas": [
+    "local": "ESPAÇO DA SORTE em SÃO PAULO,  SP",
+    "concursoEspecial": true,
+    "dezenasOrdemSorteio": [
       "02",
       "31",
       "33",
       "35",
       "76"
     ],
-    "dezenasOrdemSorteio": [
+    "dezenas": [
       "02",
+      "31",
       "33",
       "35",
-      "31",
       "76"
     ],
     "trevos": [],
@@ -53,13 +53,13 @@
     "acumulou": true,
     "proximoConcurso": 7175,
     "dataProximoConcurso": "01/12/2026",
-    "valorEstimadoProximoConcurso": 1300000.0,
-    "valorAcumuladoProximoConcurso": 646834.08,
-    "valorAcumuladoConcursoEspecial": 194050.26,
-    "valorAcumuladoConcurso_0_5": 646834.08,
-    "valorArrecadado": 4220364.0,
     "localGanhadores": [],
-    "fonte": "espelho-guto"
+    "valorArrecadado": 4220364.0,
+    "valorAcumuladoConcurso_0_5": 646834.08,
+    "valorAcumuladoConcursoEspecial": 194050.26,
+    "valorAcumuladoProximoConcurso": 646834.08,
+    "valorEstimadoProximoConcurso": 1300000.0,
+    "fonte": "caixa"
   },
   {
     "loteria": "quina",
