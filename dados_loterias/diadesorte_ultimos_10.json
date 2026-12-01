@@ -4,6 +4,7 @@
     "concurso": 1360,
     "data": "30/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
+    "concursoEspecial": false,
     "dezenas": [
       "02",
       "11",
@@ -57,7 +58,17 @@
         "valorPremio": 2.5
       }
     ],
+    "estadosPremiados": [],
+    "observacao": "",
     "acumulou": true,
+    "proximoConcurso": 1361,
+    "dataProximoConcurso": "01/12/2026",
+    "valorEstimadoProximoConcurso": 900000.0,
+    "valorAcumuladoProximoConcurso": 662797.02,
+    "valorAcumuladoConcursoEspecial": 0.0,
+    "valorAcumuladoConcurso_0_5": 0.0,
+    "valorArrecadado": 1432232.5,
+    "localGanhadores": [],
     "fonte": "espelho-guto"
   },
   {
