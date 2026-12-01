@@ -163,7 +163,150 @@
     "valorAcumuladoConcurso_0_5": 0.0,
     "valorAcumuladoConcursoEspecial": 0.0,
     "valorAcumuladoProximoConcurso": 0.0,
-    "valorEstimadoProximoConcurso": 1000000.0
+    "valorEstimadoProximoConcurso": 1000000.0,
+    "fonte": "caixa",
+    "jogos": [
+      {
+        "jogo": 1,
+        "casa": "PALMEIRAS",
+        "visitante": "FLAMENGO",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 2,
+        "casa": "ATHLETICO",
+        "visitante": "REMO",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 3,
+        "casa": "BAHIA",
+        "visitante": "CORITIBA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 4,
+        "casa": "ATLETICO",
+        "visitante": "BOCA JUNIORS",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 5,
+        "casa": "CHAPECOENSE",
+        "visitante": "CRUZEIRO",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 6,
+        "casa": "REAL MADRID",
+        "visitante": "CELTA DE VIGO",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 7,
+        "casa": "JUVENTUS",
+        "visitante": "VENEZIA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 8,
+        "casa": "BARCELONA",
+        "visitante": "VILLARREAL",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 9,
+        "casa": "LIVERPOOL",
+        "visitante": "MANCHESTER UNITED",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 10,
+        "casa": "FLUMINENSE",
+        "visitante": "MIRASSOL",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 11,
+        "casa": "BRAGANTINO",
+        "visitante": "VASCO DA GAMA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 12,
+        "casa": "OSASUNA",
+        "visitante": "MALAGA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 13,
+        "casa": "ATALANTA BERGAMAS",
+        "visitante": "INTER DE MILAO",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 14,
+        "casa": "GETAFE",
+        "visitante": "ATLETICO MADRID",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      }
+    ]
   },
   {
     "loteria": "loteca",
@@ -313,7 +456,150 @@
     "valorAcumuladoConcurso_0_5": 0.0,
     "valorAcumuladoConcursoEspecial": 1770814.43,
     "valorAcumuladoProximoConcurso": 1770814.43,
-    "valorEstimadoProximoConcurso": 3500000.0
+    "valorEstimadoProximoConcurso": 3500000.0,
+    "fonte": "caixa",
+    "jogos": [
+      {
+        "jogo": 1,
+        "casa": "SINGAPURA",
+        "visitante": "BRASIL",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 2,
+        "casa": "GIBRALTAR",
+        "visitante": "MALTA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 3,
+        "casa": "ALEMANHA",
+        "visitante": "HOLANDA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 4,
+        "casa": "GRECIA",
+        "visitante": "SERVIA/SER",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 5,
+        "casa": "MACEDONIA DO NORT",
+        "visitante": "ESLOVENIA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 6,
+        "casa": "SUICA",
+        "visitante": "ESCOCIA/SCT",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 7,
+        "casa": "DINAMARCA",
+        "visitante": "NORUEGA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 8,
+        "casa": "PAIS DE GALES",
+        "visitante": "PORTUGAL",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 9,
+        "casa": "BOSNIA HERZEGOVIN",
+        "visitante": "ROMENIA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 10,
+        "casa": "HUNGRIA",
+        "visitante": "IRLANDA DO NORTE",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 11,
+        "casa": "ISRAEL",
+        "visitante": "AUSTRIA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 12,
+        "casa": "POLONIA",
+        "visitante": "SUECIA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 13,
+        "casa": "UCRANIA",
+        "visitante": "GEORGIA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 14,
+        "casa": "QUENIA",
+        "visitante": "AFRICA DO SUL",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      }
+    ]
   },
   {
     "loteria": "loteca",
@@ -543,7 +829,150 @@
     "valorAcumuladoConcurso_0_5": 206849.19,
     "valorAcumuladoConcursoEspecial": 1446211.46,
     "valorAcumuladoProximoConcurso": 0.0,
-    "valorEstimadoProximoConcurso": 500000.0
+    "valorEstimadoProximoConcurso": 500000.0,
+    "fonte": "caixa",
+    "jogos": [
+      {
+        "jogo": 1,
+        "casa": "ITALIA",
+        "visitante": "FRANCA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 2,
+        "casa": "TURQUIA",
+        "visitante": "BELGICA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 3,
+        "casa": "ALBANIA",
+        "visitante": "FINLANDIA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 4,
+        "casa": "INGLATERRA",
+        "visitante": "CROACIA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 5,
+        "casa": "REPUBLICA TCHECA",
+        "visitante": "ESPANHA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 6,
+        "casa": "MONTENEGRO",
+        "visitante": "LETONIA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 7,
+        "casa": "ARMENIA",
+        "visitante": "CHIPRE",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 8,
+        "casa": "MOLDAVIA",
+        "visitante": "CAZAQUISTAO",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 9,
+        "casa": "BULGARIA",
+        "visitante": "ISLANDIA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 10,
+        "casa": "LUXEMBURGO",
+        "visitante": "ESTONIA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 11,
+        "casa": "HOLANDA",
+        "visitante": "GRECIA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 12,
+        "casa": "SERVIA/SER",
+        "visitante": "ALEMANHA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 13,
+        "casa": "ESCOCIA/SCT",
+        "visitante": "MACEDONIA DO NORT",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 14,
+        "casa": "ESLOVENIA",
+        "visitante": "SUICA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      }
+    ]
   },
   {
     "loteria": "loteca",
@@ -589,7 +1018,150 @@
     "valorAcumuladoConcurso_0_5": 140071.01,
     "valorAcumuladoConcursoEspecial": 1379433.29,
     "valorAcumuladoProximoConcurso": 0.0,
-    "valorEstimadoProximoConcurso": 500000.0
+    "valorEstimadoProximoConcurso": 500000.0,
+    "fonte": "caixa",
+    "jogos": [
+      {
+        "jogo": 1,
+        "casa": "ATLETICO MADRID",
+        "visitante": "BARCELONA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 2,
+        "casa": "BRIGHTON",
+        "visitante": "BRENTFORD",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 3,
+        "casa": "CRYSTAL PALACE",
+        "visitante": "LIVERPOOL",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 4,
+        "casa": "SUNDERLAND",
+        "visitante": "CHELSEA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 5,
+        "casa": "GENOA",
+        "visitante": "MILAN",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 6,
+        "casa": "MONZA",
+        "visitante": "ATALANTA BERGAMAS",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 7,
+        "casa": "REAL SOCIEDAD",
+        "visitante": "RAYO VALLECANO",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 8,
+        "casa": "MANCHESTER UNITED",
+        "visitante": "ASTON VILLA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 9,
+        "casa": "VASCO DA GAMA",
+        "visitante": "PALMEIRAS",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 10,
+        "casa": "INTER DE MILAO",
+        "visitante": "COMO",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 11,
+        "casa": "BRESTOIS",
+        "visitante": "LYON",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 12,
+        "casa": "CEARA",
+        "visitante": "AMERICA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 13,
+        "casa": "GOIAS",
+        "visitante": "PONTE PRETA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 14,
+        "casa": "FIORENTINA",
+        "visitante": "JUVENTUS",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      }
+    ]
   },
   {
     "loteria": "loteca",
@@ -635,7 +1207,150 @@
     "valorAcumuladoConcurso_0_5": 62818.76,
     "valorAcumuladoConcursoEspecial": 1302181.04,
     "valorAcumuladoProximoConcurso": 0.0,
-    "valorEstimadoProximoConcurso": 500000.0
+    "valorEstimadoProximoConcurso": 500000.0,
+    "fonte": "caixa",
+    "jogos": [
+      {
+        "jogo": 1,
+        "casa": "SAO PAULO",
+        "visitante": "CORINTHIANS",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 2,
+        "casa": "ATHLETICO",
+        "visitante": "VASCO DA GAMA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 3,
+        "casa": "FLAMENGO",
+        "visitante": "GREMIO",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 4,
+        "casa": "DORTMUND",
+        "visitante": "REAL BETIS",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 5,
+        "casa": "LENS",
+        "visitante": "COMO",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 6,
+        "casa": "FC PORTO",
+        "visitante": "NAPOLI",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 7,
+        "casa": "RB LEIPZIG",
+        "visitante": "MANCHESTER CITY",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 8,
+        "casa": "SLAVIA PRAGA/CZE",
+        "visitante": "ARSENAL",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 9,
+        "casa": "BOTAFOGO",
+        "visitante": "ATLETICO",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 10,
+        "casa": "MILAN",
+        "visitante": "FERENCVÁROS/HUN",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 11,
+        "casa": "ANDERLECHT/BEL",
+        "visitante": "RED BULL SALZBURG",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 12,
+        "casa": "CRYSTAL PALACE",
+        "visitante": "HOFFENHEIM",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 13,
+        "casa": "REAL SOCIEDAD",
+        "visitante": "LYON",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 14,
+        "casa": "SPARTA PRAGA/CZE",
+        "visitante": "BOURNEMOUTH",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      }
+    ]
   },
   {
     "loteria": "loteca",
@@ -697,7 +1412,150 @@
     "valorAcumuladoConcurso_0_5": 402577.03,
     "valorAcumuladoConcursoEspecial": 1239362.28,
     "valorAcumuladoProximoConcurso": 402577.03,
-    "valorEstimadoProximoConcurso": 1000000.0
+    "valorEstimadoProximoConcurso": 1000000.0,
+    "fonte": "caixa",
+    "jogos": [
+      {
+        "jogo": 1,
+        "casa": "PALMEIRAS",
+        "visitante": "VASCO DA GAMA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 2,
+        "casa": "VILA NOVA",
+        "visitante": "JUVENTUDE",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 3,
+        "casa": "NAUTICO",
+        "visitante": "AVAI",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 4,
+        "casa": "MILAN",
+        "visitante": "INTER DE MILAO",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 5,
+        "casa": "BARCELONA",
+        "visitante": "DEPORTIVO ALAVES",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 6,
+        "casa": "LAZIO",
+        "visitante": "CAGLIARI CALCIO",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 7,
+        "casa": "JUVENTUS",
+        "visitante": "NAPOLI",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 8,
+        "casa": "LONDRINA",
+        "visitante": "AMERICA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 9,
+        "casa": "GREMIO",
+        "visitante": "ATLETICO",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 10,
+        "casa": "NOVORIZONTINO",
+        "visitante": "OPERARIO",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 11,
+        "casa": "CUIABA",
+        "visitante": "SAO BERNARDO",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 12,
+        "casa": "GETAFE",
+        "visitante": "SEVILLA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 13,
+        "casa": "ATHLETIC BILBAO",
+        "visitante": "REAL SOCIEDAD",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 14,
+        "casa": "ELCHE FC",
+        "visitante": "VALENCIA CLUB",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      }
+    ]
   },
   {
     "loteria": "loteca",
@@ -743,7 +1601,150 @@
     "valorAcumuladoConcurso_0_5": 326219.13,
     "valorAcumuladoConcursoEspecial": 1163004.39,
     "valorAcumuladoProximoConcurso": 0.0,
-    "valorEstimadoProximoConcurso": 600000.0
+    "valorEstimadoProximoConcurso": 600000.0,
+    "fonte": "caixa",
+    "jogos": [
+      {
+        "jogo": 1,
+        "casa": "SANTOS",
+        "visitante": "PALMEIRAS",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 2,
+        "casa": "FLUMINENSE",
+        "visitante": "INTERNACIONAL",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 3,
+        "casa": "BRAGANTINO",
+        "visitante": "CHAPECOENSE",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 4,
+        "casa": "MILAN",
+        "visitante": "BOLOGNA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 5,
+        "casa": "PARMA",
+        "visitante": "UDINESE",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 6,
+        "casa": "VENEZIA",
+        "visitante": "INTER DE MILAO",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 7,
+        "casa": "MANCHESTER CITY",
+        "visitante": "BRIGHTON",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 8,
+        "casa": "FULHAM",
+        "visitante": "CRYSTAL PALACE",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 9,
+        "casa": "SUNDERLAND",
+        "visitante": "BRENTFORD",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 10,
+        "casa": "MONZA",
+        "visitante": "NAPOLI",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 11,
+        "casa": "BOURNEMOUTH",
+        "visitante": "ASTON VILLA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 12,
+        "casa": "BAHIA",
+        "visitante": "SAO PAULO",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 13,
+        "casa": "REMO",
+        "visitante": "BOTAFOGO",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 14,
+        "casa": "GENOA",
+        "visitante": "JUVENTUS",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      }
+    ]
   },
   {
     "loteria": "loteca",
@@ -780,7 +1781,150 @@
     "valorAcumuladoConcurso_0_5": 258069.05,
     "valorAcumuladoConcursoEspecial": 1094854.3,
     "valorAcumuladoProximoConcurso": 893367.71,
-    "valorEstimadoProximoConcurso": 1400000.0
+    "valorEstimadoProximoConcurso": 1400000.0,
+    "fonte": "caixa",
+    "jogos": [
+      {
+        "jogo": 1,
+        "casa": "BARCELONA",
+        "visitante": "REAL MADRID",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 2,
+        "casa": "INTERNACIONAL",
+        "visitante": "BOTAFOGO",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 3,
+        "casa": "MIRASSOL",
+        "visitante": "SAO PAULO",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 4,
+        "casa": "VITORIA",
+        "visitante": "ATHLETICO",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 5,
+        "casa": "ATLETICO",
+        "visitante": "NOVORIZONTINO",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 6,
+        "casa": "SAO BERNARDO",
+        "visitante": "VILA NOVA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 7,
+        "casa": "PALMEIRAS",
+        "visitante": "BRAGANTINO",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 8,
+        "casa": "VASCO DA GAMA",
+        "visitante": "CORINTHIANS",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 9,
+        "casa": "CRB",
+        "visitante": "LONDRINA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 10,
+        "casa": "CHAPECOENSE",
+        "visitante": "FLUMINENSE",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 11,
+        "casa": "SANTOS",
+        "visitante": "BAHIA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 12,
+        "casa": "ATHLETIC BILBAO",
+        "visitante": "GETAFE",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 13,
+        "casa": "LECCE",
+        "visitante": "JUVENTUS",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 14,
+        "casa": "CELTA DE VIGO",
+        "visitante": "REAL BETIS",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      }
+    ]
   },
   {
     "loteria": "loteca",
@@ -817,7 +1961,150 @@
     "valorAcumuladoConcurso_0_5": 170328.78,
     "valorAcumuladoConcursoEspecial": 1007114.04,
     "valorAcumuladoProximoConcurso": 279185.83,
-    "valorEstimadoProximoConcurso": 850000.0
+    "valorEstimadoProximoConcurso": 850000.0,
+    "fonte": "caixa",
+    "jogos": [
+      {
+        "jogo": 1,
+        "casa": "PSG",
+        "visitante": "BARCELONA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 2,
+        "casa": "LONDRINA",
+        "visitante": "CUIABA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 3,
+        "casa": "LIVERPOOL",
+        "visitante": "VILLARREAL",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 4,
+        "casa": "STUTTGART",
+        "visitante": "ATLETICO MADRID",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 5,
+        "casa": "FC PORTO",
+        "visitante": "PSV EINDHOVEN",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 6,
+        "casa": "VASCO DA GAMA",
+        "visitante": "BOCA JUNIORS",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 7,
+        "casa": "LILLE",
+        "visitante": "GALATASARAY",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 8,
+        "casa": "CITY TORQUE",
+        "visitante": "ATLETICO",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 9,
+        "casa": "COMO",
+        "visitante": "MANCHESTER UNITED",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 10,
+        "casa": "BAYERN DE MUNIQUE",
+        "visitante": "ARSENAL",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 11,
+        "casa": "INTER DE MILAO",
+        "visitante": "FC SHAKHTAR DONET",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 12,
+        "casa": "REAL MADRID",
+        "visitante": "RB LEIPZIG",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 13,
+        "casa": "REAL BETIS",
+        "visitante": "FEYENOORD",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 14,
+        "casa": "SPORTING PORTUGAL",
+        "visitante": "LASK",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      }
+    ]
   },
   {
     "loteria": "loteca",
@@ -1055,6 +2342,149 @@
     "valorAcumuladoConcurso_0_5": 130445.09,
     "valorAcumuladoConcursoEspecial": 967230.35,
     "valorAcumuladoProximoConcurso": 0.0,
-    "valorEstimadoProximoConcurso": 300000.0
+    "valorEstimadoProximoConcurso": 300000.0,
+    "fonte": "caixa",
+    "jogos": [
+      {
+        "jogo": 1,
+        "casa": "BAHIA",
+        "visitante": "FLAMENGO",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 2,
+        "casa": "BOTAFOGO",
+        "visitante": "CHAPECOENSE",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 3,
+        "casa": "ATLETICO",
+        "visitante": "CORITIBA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 4,
+        "casa": "ATHLETICO",
+        "visitante": "PALMEIRAS",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 5,
+        "casa": "SAO PAULO",
+        "visitante": "VASCO DA GAMA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 6,
+        "casa": "LEEDS UNITED",
+        "visitante": "MANCHESTER UNITED",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 7,
+        "casa": "NOTTINGHAM FOREST",
+        "visitante": "ARSENAL",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 8,
+        "casa": "MILAN",
+        "visitante": "ATALANTA BERGAMAS",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 9,
+        "casa": "GREMIO",
+        "visitante": "CRUZEIRO",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 10,
+        "casa": "FLUMINENSE",
+        "visitante": "SANTOS",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 11,
+        "casa": "VILA NOVA",
+        "visitante": "NOVORIZONTINO",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 12,
+        "casa": "JUVENTUS",
+        "visitante": "LAZIO",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 13,
+        "casa": "REMO",
+        "visitante": "BRAGANTINO",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 14,
+        "casa": "REAL MADRID",
+        "visitante": "SEVILLA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      }
+    ]
   }
 ]
