@@ -1,6 +1,84 @@
 [
   {
     "loteria": "timemania",
+    "concurso": 2475,
+    "data": "01/12/2026",
+    "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
+    "concursoEspecial": true,
+    "dezenasOrdemSorteio": [
+      "09",
+      "13",
+      "21",
+      "23",
+      "59",
+      "61",
+      "68"
+    ],
+    "dezenas": [
+      "09",
+      "13",
+      "21",
+      "23",
+      "59",
+      "61",
+      "68"
+    ],
+    "trevos": [],
+    "timeCoracao": null,
+    "mesSorte": null,
+    "premiacoes": [
+      {
+        "descricao": "7 acertos",
+        "faixa": 1,
+        "ganhadores": 0,
+        "valorPremio": 0.0
+      },
+      {
+        "descricao": "6 acertos",
+        "faixa": 2,
+        "ganhadores": 9,
+        "valorPremio": 22735.19
+      },
+      {
+        "descricao": "5 acertos",
+        "faixa": 3,
+        "ganhadores": 228,
+        "valorPremio": 1282.05
+      },
+      {
+        "descricao": "4 acertos",
+        "faixa": 4,
+        "ganhadores": 3788,
+        "valorPremio": 10.5
+      },
+      {
+        "descricao": "3 acertos",
+        "faixa": 5,
+        "ganhadores": 37975,
+        "valorPremio": 3.5
+      },
+      {
+        "descricao": "Time do Coração",
+        "faixa": 6,
+        "ganhadores": 25118,
+        "valorPremio": 8.5
+      }
+    ],
+    "estadosPremiados": [],
+    "observacao": "",
+    "acumulou": true,
+    "proximoConcurso": 2476,
+    "dataProximoConcurso": "03/12/2026",
+    "localGanhadores": [],
+    "valorArrecadado": 3695475.0,
+    "valorAcumuladoConcurso_0_5": 102308.36,
+    "valorAcumuladoConcursoEspecial": 0.0,
+    "valorAcumuladoProximoConcurso": 31866096.44,
+    "valorEstimadoProximoConcurso": 32500000.0,
+    "fonte": "caixa"
+  },
+  {
+    "loteria": "timemania",
     "concurso": 2474,
     "data": "29/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO,  SP",
@@ -699,84 +777,6 @@
     "valorAcumuladoConcursoEspecial": 0.0,
     "valorAcumuladoProximoConcurso": 26249963.4,
     "valorEstimadoProximoConcurso": 27000000.0,
-    "fonte": "caixa"
-  },
-  {
-    "loteria": "timemania",
-    "concurso": 2465,
-    "data": "08/11/2026",
-    "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
-    "dezenasOrdemSorteio": [
-      "04",
-      "16",
-      "19",
-      "23",
-      "64",
-      "69",
-      "79"
-    ],
-    "dezenas": [
-      "04",
-      "16",
-      "19",
-      "23",
-      "64",
-      "69",
-      "79"
-    ],
-    "trevos": [],
-    "timeCoracao": null,
-    "mesSorte": null,
-    "premiacoes": [
-      {
-        "descricao": "7 acertos",
-        "faixa": 1,
-        "ganhadores": 0,
-        "valorPremio": 0.0
-      },
-      {
-        "descricao": "6 acertos",
-        "faixa": 2,
-        "ganhadores": 6,
-        "valorPremio": 35794.05
-      },
-      {
-        "descricao": "5 acertos",
-        "faixa": 3,
-        "ganhadores": 232,
-        "valorPremio": 1322.44
-      },
-      {
-        "descricao": "4 acertos",
-        "faixa": 4,
-        "ganhadores": 4052,
-        "valorPremio": 10.5
-      },
-      {
-        "descricao": "3 acertos",
-        "faixa": 5,
-        "ganhadores": 37959,
-        "valorPremio": 3.5
-      },
-      {
-        "descricao": "Time do Coração",
-        "faixa": 6,
-        "ganhadores": 9225,
-        "valorPremio": 8.5
-      }
-    ],
-    "estadosPremiados": [],
-    "observacao": "",
-    "acumulou": true,
-    "proximoConcurso": 2466,
-    "dataProximoConcurso": "10/11/2026",
-    "localGanhadores": [],
-    "valorArrecadado": 3575691.0,
-    "valorAcumuladoConcurso_0_5": 107382.14,
-    "valorAcumuladoConcursoEspecial": 0.0,
-    "valorAcumuladoProximoConcurso": 25664359.68,
-    "valorEstimadoProximoConcurso": 26300000.0,
     "fonte": "caixa"
   }
 ]
