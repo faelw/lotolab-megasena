@@ -1,6 +1,78 @@
 [
   {
     "loteria": "supersete",
+    "concurso": 929,
+    "data": "02/12/2026",
+    "local": "Espaço da Sorte em SAO PAULO, SP",
+    "concursoEspecial": false,
+    "dezenasOrdemSorteio": [
+      "04",
+      "05",
+      "00",
+      "02",
+      "00",
+      "03",
+      "04"
+    ],
+    "dezenas": [
+      "04",
+      "05",
+      "00",
+      "02",
+      "00",
+      "03",
+      "04"
+    ],
+    "trevos": [],
+    "timeCoracao": null,
+    "mesSorte": null,
+    "premiacoes": [
+      {
+        "descricao": "7 acertos",
+        "faixa": 1,
+        "ganhadores": 0,
+        "valorPremio": 0.0
+      },
+      {
+        "descricao": "6 acertos",
+        "faixa": 2,
+        "ganhadores": 0,
+        "valorPremio": 0.0
+      },
+      {
+        "descricao": "5 acertos",
+        "faixa": 3,
+        "ganhadores": 28,
+        "valorPremio": 1026.55
+      },
+      {
+        "descricao": "4 acertos",
+        "faixa": 4,
+        "ganhadores": 456,
+        "valorPremio": 63.03
+      },
+      {
+        "descricao": "3 acertos",
+        "faixa": 5,
+        "ganhadores": 3640,
+        "valorPremio": 6.0
+      }
+    ],
+    "estadosPremiados": [],
+    "observacao": "",
+    "acumulou": true,
+    "proximoConcurso": 930,
+    "dataProximoConcurso": "04/12/2026",
+    "localGanhadores": [],
+    "valorArrecadado": 487473.0,
+    "valorAcumuladoConcurso_0_5": 0.0,
+    "valorAcumuladoConcursoEspecial": 0.0,
+    "valorAcumuladoProximoConcurso": 923567.0,
+    "valorEstimadoProximoConcurso": 1000000.0,
+    "fonte": "espelho-guto"
+  },
+  {
+    "loteria": "supersete",
     "concurso": 928,
     "data": "30/11/2026",
     "local": "Espaço da Sorte em SAO PAULO, SP",
@@ -645,78 +717,6 @@
     "valorAcumuladoConcursoEspecial": 0.0,
     "valorAcumuladoProximoConcurso": 205545.39,
     "valorEstimadoProximoConcurso": 300000.0,
-    "fonte": "espelho-guto"
-  },
-  {
-    "loteria": "supersete",
-    "concurso": 919,
-    "data": "06/11/2026",
-    "local": "Espaço da Sorte em SAO PAULO, SP",
-    "concursoEspecial": false,
-    "dezenasOrdemSorteio": [
-      "03",
-      "01",
-      "09",
-      "05",
-      "04",
-      "02",
-      "02"
-    ],
-    "dezenas": [
-      "03",
-      "01",
-      "09",
-      "05",
-      "04",
-      "02",
-      "02"
-    ],
-    "trevos": [],
-    "timeCoracao": null,
-    "mesSorte": null,
-    "premiacoes": [
-      {
-        "descricao": "7 acertos",
-        "faixa": 1,
-        "ganhadores": 0,
-        "valorPremio": 0.0
-      },
-      {
-        "descricao": "6 acertos",
-        "faixa": 2,
-        "ganhadores": 2,
-        "valorPremio": 8140.81
-      },
-      {
-        "descricao": "5 acertos",
-        "faixa": 3,
-        "ganhadores": 18,
-        "valorPremio": 1292.19
-      },
-      {
-        "descricao": "4 acertos",
-        "faixa": 4,
-        "ganhadores": 358,
-        "valorPremio": 64.97
-      },
-      {
-        "descricao": "3 acertos",
-        "faixa": 5,
-        "ganhadores": 3111,
-        "valorPremio": 6.0
-      }
-    ],
-    "estadosPremiados": [],
-    "observacao": "",
-    "acumulou": true,
-    "proximoConcurso": 920,
-    "dataProximoConcurso": "09/11/2026",
-    "localGanhadores": [],
-    "valorArrecadado": 396732.0,
-    "valorAcumuladoConcurso_0_5": 0.0,
-    "valorAcumuladoConcursoEspecial": 0.0,
-    "valorAcumuladoProximoConcurso": 139324.75,
-    "valorEstimadoProximoConcurso": 250000.0,
     "fonte": "espelho-guto"
   }
 ]
