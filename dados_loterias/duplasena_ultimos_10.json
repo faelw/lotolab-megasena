@@ -85,7 +85,15 @@
     "valorAcumuladoConcursoEspecial": 10838988.02,
     "valorAcumuladoProximoConcurso": 16439411.1,
     "valorEstimadoProximoConcurso": 17000000.0,
-    "fonte": "caixa"
+    "fonte": "caixa",
+    "dezenas2": [
+      "02",
+      "08",
+      "10",
+      "21",
+      "26",
+      "35"
+    ]
   },
   {
     "loteria": "duplasena",
@@ -173,7 +181,15 @@
     "valorAcumuladoConcursoEspecial": 10590346.74,
     "valorAcumuladoProximoConcurso": 15802267.92,
     "valorEstimadoProximoConcurso": 16500000.0,
-    "fonte": "caixa"
+    "fonte": "caixa",
+    "dezenas2": [
+      "06",
+      "20",
+      "23",
+      "32",
+      "33",
+      "41"
+    ]
   },
   {
     "loteria": "duplasena",
@@ -261,7 +277,15 @@
     "valorAcumuladoConcursoEspecial": 10372424.79,
     "valorAcumuladoProximoConcurso": 15243842.96,
     "valorEstimadoProximoConcurso": 15700000.0,
-    "fonte": "caixa"
+    "fonte": "caixa",
+    "dezenas2": [
+      "04",
+      "09",
+      "15",
+      "18",
+      "28",
+      "49"
+    ]
   },
   {
     "loteria": "duplasena",
@@ -349,7 +373,15 @@
     "valorAcumuladoConcursoEspecial": 10141907.54,
     "valorAcumuladoProximoConcurso": 14653142.56,
     "valorEstimadoProximoConcurso": 15300000.0,
-    "fonte": "caixa"
+    "fonte": "caixa",
+    "dezenas2": [
+      "02",
+      "14",
+      "15",
+      "22",
+      "33",
+      "38"
+    ]
   },
   {
     "loteria": "duplasena",
@@ -437,7 +469,15 @@
     "valorAcumuladoConcursoEspecial": 9870439.53,
     "valorAcumuladoProximoConcurso": 13957505.9,
     "valorEstimadoProximoConcurso": 14600000.0,
-    "fonte": "caixa"
+    "fonte": "caixa",
+    "dezenas2": [
+      "19",
+      "22",
+      "23",
+      "28",
+      "30",
+      "48"
+    ]
   },
   {
     "loteria": "duplasena",
@@ -525,7 +565,15 @@
     "valorAcumuladoConcursoEspecial": 9657182.18,
     "valorAcumuladoProximoConcurso": 13411033.99,
     "valorEstimadoProximoConcurso": 14000000.0,
-    "fonte": "caixa"
+    "fonte": "caixa",
+    "dezenas2": [
+      "13",
+      "16",
+      "27",
+      "30",
+      "36",
+      "39"
+    ]
   },
   {
     "loteria": "duplasena",
@@ -613,7 +661,15 @@
     "valorAcumuladoConcursoEspecial": 9436695.34,
     "valorAcumuladoProximoConcurso": 12846036.62,
     "valorEstimadoProximoConcurso": 13300000.0,
-    "fonte": "caixa"
+    "fonte": "caixa",
+    "dezenas2": [
+      "09",
+      "13",
+      "35",
+      "37",
+      "39",
+      "49"
+    ]
   },
   {
     "loteria": "duplasena",
@@ -701,7 +757,15 @@
     "valorAcumuladoConcursoEspecial": 9217906.31,
     "valorAcumuladoProximoConcurso": 12285389.81,
     "valorEstimadoProximoConcurso": 13000000.0,
-    "fonte": "caixa"
+    "fonte": "caixa",
+    "dezenas2": [
+      "03",
+      "11",
+      "16",
+      "18",
+      "32",
+      "37"
+    ]
   },
   {
     "loteria": "duplasena",
@@ -789,7 +853,15 @@
     "valorAcumuladoConcursoEspecial": 8997697.87,
     "valorAcumuladoProximoConcurso": 11721105.78,
     "valorEstimadoProximoConcurso": 12200000.0,
-    "fonte": "caixa"
+    "fonte": "caixa",
+    "dezenas2": [
+      "15",
+      "16",
+      "17",
+      "21",
+      "29",
+      "30"
+    ]
   },
   {
     "loteria": "duplasena",
@@ -886,6 +958,14 @@
     "valorAcumuladoConcursoEspecial": 8779579.64,
     "valorAcumuladoProximoConcurso": 11162177.86,
     "valorEstimadoProximoConcurso": 11600000.0,
-    "fonte": "caixa"
+    "fonte": "caixa",
+    "dezenas2": [
+      "10",
+      "12",
+      "22",
+      "25",
+      "38",
+      "41"
+    ]
   }
 ]
