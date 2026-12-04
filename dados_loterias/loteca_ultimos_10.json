@@ -1,6 +1,411 @@
 [
   {
     "loteria": "loteca",
+    "concurso": 1286,
+    "data": "03/12/2026",
+    "local": "",
+    "concursoEspecial": true,
+    "dezenasOrdemSorteio": [],
+    "dezenas": [],
+    "trevos": [],
+    "timeCoracao": null,
+    "mesSorte": null,
+    "premiacoes": [
+      {
+        "descricao": "1º (14 acertos)",
+        "faixa": 1,
+        "ganhadores": 1328,
+        "valorPremio": 1842.33
+      },
+      {
+        "descricao": "2º (13 acertos)",
+        "faixa": 2,
+        "ganhadores": 19000,
+        "valorPremio": 11.18
+      }
+    ],
+    "estadosPremiados": [],
+    "observacao": "",
+    "acumulou": false,
+    "proximoConcurso": 1287,
+    "dataProximoConcurso": "05/12/2026",
+    "localGanhadores": [
+      {
+        "ganhadores": 662,
+        "municipio": "CANAL ELETRONICO",
+        "nomeFatansiaUL": "",
+        "serie": "",
+        "posicao": 1,
+        "uf": "--"
+      },
+      {
+        "ganhadores": 2,
+        "municipio": "",
+        "nomeFatansiaUL": "",
+        "serie": "",
+        "posicao": 1,
+        "uf": "AC"
+      },
+      {
+        "ganhadores": 3,
+        "municipio": "",
+        "nomeFatansiaUL": "",
+        "serie": "",
+        "posicao": 1,
+        "uf": "AL"
+      },
+      {
+        "ganhadores": 6,
+        "municipio": "",
+        "nomeFatansiaUL": "",
+        "serie": "",
+        "posicao": 1,
+        "uf": "AM"
+      },
+      {
+        "ganhadores": 1,
+        "municipio": "",
+        "nomeFatansiaUL": "",
+        "serie": "",
+        "posicao": 1,
+        "uf": "AP"
+      },
+      {
+        "ganhadores": 44,
+        "municipio": "",
+        "nomeFatansiaUL": "",
+        "serie": "",
+        "posicao": 1,
+        "uf": "BA"
+      },
+      {
+        "ganhadores": 9,
+        "municipio": "",
+        "nomeFatansiaUL": "",
+        "serie": "",
+        "posicao": 1,
+        "uf": "CE"
+      },
+      {
+        "ganhadores": 17,
+        "municipio": "",
+        "nomeFatansiaUL": "",
+        "serie": "",
+        "posicao": 1,
+        "uf": "DF"
+      },
+      {
+        "ganhadores": 13,
+        "municipio": "",
+        "nomeFatansiaUL": "",
+        "serie": "",
+        "posicao": 1,
+        "uf": "ES"
+      },
+      {
+        "ganhadores": 30,
+        "municipio": "",
+        "nomeFatansiaUL": "",
+        "serie": "",
+        "posicao": 1,
+        "uf": "GO"
+      },
+      {
+        "ganhadores": 11,
+        "municipio": "",
+        "nomeFatansiaUL": "",
+        "serie": "",
+        "posicao": 1,
+        "uf": "MA"
+      },
+      {
+        "ganhadores": 81,
+        "municipio": "",
+        "nomeFatansiaUL": "",
+        "serie": "",
+        "posicao": 1,
+        "uf": "MG"
+      },
+      {
+        "ganhadores": 12,
+        "municipio": "",
+        "nomeFatansiaUL": "",
+        "serie": "",
+        "posicao": 1,
+        "uf": "MS"
+      },
+      {
+        "ganhadores": 10,
+        "municipio": "",
+        "nomeFatansiaUL": "",
+        "serie": "",
+        "posicao": 1,
+        "uf": "MT"
+      },
+      {
+        "ganhadores": 7,
+        "municipio": "",
+        "nomeFatansiaUL": "",
+        "serie": "",
+        "posicao": 1,
+        "uf": "PA"
+      },
+      {
+        "ganhadores": 2,
+        "municipio": "",
+        "nomeFatansiaUL": "",
+        "serie": "",
+        "posicao": 1,
+        "uf": "PB"
+      },
+      {
+        "ganhadores": 6,
+        "municipio": "",
+        "nomeFatansiaUL": "",
+        "serie": "",
+        "posicao": 1,
+        "uf": "PE"
+      },
+      {
+        "ganhadores": 2,
+        "municipio": "",
+        "nomeFatansiaUL": "",
+        "serie": "",
+        "posicao": 1,
+        "uf": "PI"
+      },
+      {
+        "ganhadores": 50,
+        "municipio": "",
+        "nomeFatansiaUL": "",
+        "serie": "",
+        "posicao": 1,
+        "uf": "PR"
+      },
+      {
+        "ganhadores": 70,
+        "municipio": "",
+        "nomeFatansiaUL": "",
+        "serie": "",
+        "posicao": 1,
+        "uf": "RJ"
+      },
+      {
+        "ganhadores": 7,
+        "municipio": "",
+        "nomeFatansiaUL": "",
+        "serie": "",
+        "posicao": 1,
+        "uf": "RN"
+      },
+      {
+        "ganhadores": 5,
+        "municipio": "",
+        "nomeFatansiaUL": "",
+        "serie": "",
+        "posicao": 1,
+        "uf": "RO"
+      },
+      {
+        "ganhadores": 1,
+        "municipio": "",
+        "nomeFatansiaUL": "",
+        "serie": "",
+        "posicao": 1,
+        "uf": "RR"
+      },
+      {
+        "ganhadores": 37,
+        "municipio": "",
+        "nomeFatansiaUL": "",
+        "serie": "",
+        "posicao": 1,
+        "uf": "RS"
+      },
+      {
+        "ganhadores": 36,
+        "municipio": "",
+        "nomeFatansiaUL": "",
+        "serie": "",
+        "posicao": 1,
+        "uf": "SC"
+      },
+      {
+        "ganhadores": 3,
+        "municipio": "",
+        "nomeFatansiaUL": "",
+        "serie": "",
+        "posicao": 1,
+        "uf": "SE"
+      },
+      {
+        "ganhadores": 195,
+        "municipio": "",
+        "nomeFatansiaUL": "",
+        "serie": "",
+        "posicao": 1,
+        "uf": "SP"
+      },
+      {
+        "ganhadores": 6,
+        "municipio": "",
+        "nomeFatansiaUL": "",
+        "serie": "",
+        "posicao": 1,
+        "uf": "TO"
+      }
+    ],
+    "valorArrecadado": 3863752.0,
+    "valorAcumuladoConcurso_0_5": 148754.46,
+    "valorAcumuladoConcursoEspecial": 148754.46,
+    "valorAcumuladoProximoConcurso": 0.0,
+    "valorEstimadoProximoConcurso": 600000.0,
+    "fonte": "caixa",
+    "jogos": [
+      {
+        "jogo": 1,
+        "casa": "BARCELONA",
+        "visitante": "ATLETICO MADRID",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 2,
+        "casa": "REAL SOCIEDAD",
+        "visitante": "REAL MADRID",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 3,
+        "casa": "BRENTFORD",
+        "visitante": "ARSENAL",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 4,
+        "casa": "NEW CASTLE",
+        "visitante": "MANCHESTER UNITED",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 5,
+        "casa": "CHELSEA",
+        "visitante": "CRYSTAL PALACE",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 6,
+        "casa": "LIVERPOOL",
+        "visitante": "SUNDERLAND",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 7,
+        "casa": "MANCHESTER CITY",
+        "visitante": "LEEDS UNITED",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 8,
+        "casa": "ATHLETICO",
+        "visitante": "SAO PAULO",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 9,
+        "casa": "CRUZEIRO",
+        "visitante": "INTERNACIONAL",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 10,
+        "casa": "GREMIO",
+        "visitante": "MIRASSOL",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 11,
+        "casa": "BRAGANTINO",
+        "visitante": "FLUMINENSE",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 12,
+        "casa": "REMO",
+        "visitante": "CORINTHIANS",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 13,
+        "casa": "SANTOS",
+        "visitante": "BOTAFOGO",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 14,
+        "casa": "VASCO DA GAMA",
+        "visitante": "VITORIA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      }
+    ]
+  },
+  {
+    "loteria": "loteca",
     "concurso": 1285,
     "data": "30/11/2026",
     "local": "",
@@ -2098,186 +2503,6 @@
         "jogo": 14,
         "casa": "CELTA DE VIGO",
         "visitante": "REAL BETIS",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      }
-    ]
-  },
-  {
-    "loteria": "loteca",
-    "concurso": 1276,
-    "data": "21/10/2026",
-    "local": "",
-    "concursoEspecial": true,
-    "dezenasOrdemSorteio": [],
-    "dezenas": [],
-    "trevos": [],
-    "timeCoracao": null,
-    "mesSorte": null,
-    "premiacoes": [
-      {
-        "descricao": "1º (14 acertos)",
-        "faixa": 1,
-        "ganhadores": 0,
-        "valorPremio": 0.0
-      },
-      {
-        "descricao": "2º (13 acertos)",
-        "faixa": 2,
-        "ganhadores": 1,
-        "valorPremio": 39883.69
-      }
-    ],
-    "estadosPremiados": [],
-    "observacao": "",
-    "acumulou": true,
-    "proximoConcurso": 1277,
-    "dataProximoConcurso": "24/10/2026",
-    "localGanhadores": [],
-    "valorArrecadado": 1035940.0,
-    "valorAcumuladoConcurso_0_5": 170328.78,
-    "valorAcumuladoConcursoEspecial": 1007114.04,
-    "valorAcumuladoProximoConcurso": 279185.83,
-    "valorEstimadoProximoConcurso": 850000.0,
-    "fonte": "caixa",
-    "jogos": [
-      {
-        "jogo": 1,
-        "casa": "PSG",
-        "visitante": "BARCELONA",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      },
-      {
-        "jogo": 2,
-        "casa": "LONDRINA",
-        "visitante": "CUIABA",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      },
-      {
-        "jogo": 3,
-        "casa": "LIVERPOOL",
-        "visitante": "VILLARREAL",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      },
-      {
-        "jogo": 4,
-        "casa": "STUTTGART",
-        "visitante": "ATLETICO MADRID",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      },
-      {
-        "jogo": 5,
-        "casa": "FC PORTO",
-        "visitante": "PSV EINDHOVEN",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      },
-      {
-        "jogo": 6,
-        "casa": "VASCO DA GAMA",
-        "visitante": "BOCA JUNIORS",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      },
-      {
-        "jogo": 7,
-        "casa": "LILLE",
-        "visitante": "GALATASARAY",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      },
-      {
-        "jogo": 8,
-        "casa": "CITY TORQUE",
-        "visitante": "ATLETICO",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      },
-      {
-        "jogo": 9,
-        "casa": "COMO",
-        "visitante": "MANCHESTER UNITED",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      },
-      {
-        "jogo": 10,
-        "casa": "BAYERN DE MUNIQUE",
-        "visitante": "ARSENAL",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      },
-      {
-        "jogo": 11,
-        "casa": "INTER DE MILAO",
-        "visitante": "FC SHAKHTAR DONET",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      },
-      {
-        "jogo": 12,
-        "casa": "REAL MADRID",
-        "visitante": "RB LEIPZIG",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      },
-      {
-        "jogo": 13,
-        "casa": "REAL BETIS",
-        "visitante": "FEYENOORD",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      },
-      {
-        "jogo": 14,
-        "casa": "SPORTING PORTUGAL",
-        "visitante": "LASK",
         "placar": [
           null,
           null
