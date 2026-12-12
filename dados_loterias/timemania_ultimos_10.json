@@ -3,17 +3,7 @@
     "loteria": "timemania",
     "concurso": 2479,
     "data": "10/12/2026",
-    "local": "ESPAÇO DA SORTE em SÃO PAULO,  SP",
-    "concursoEspecial": true,
-    "dezenasOrdemSorteio": [
-      "01",
-      "08",
-      "09",
-      "14",
-      "35",
-      "49",
-      "65"
-    ],
+    "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
     "dezenas": [
       "01",
       "08",
@@ -23,8 +13,17 @@
       "49",
       "65"
     ],
+    "dezenasOrdemSorteio": [
+      "49",
+      "08",
+      "14",
+      "35",
+      "09",
+      "01",
+      "65"
+    ],
     "trevos": [],
-    "timeCoracao": "AMERICA          /RN",
+    "timeCoracao": "AMERICA /RN",
     "mesSorte": null,
     "premiacoes": [
       {
@@ -64,34 +63,14 @@
         "valorPremio": 8.5
       }
     ],
-    "estadosPremiados": [],
-    "observacao": "",
     "acumulou": true,
-    "proximoConcurso": 2480,
-    "dataProximoConcurso": "13/12/2026",
-    "localGanhadores": [],
-    "valorArrecadado": 4161993.5,
-    "valorAcumuladoConcurso_0_5": 34813673.91,
-    "valorAcumuladoConcursoEspecial": 0.0,
-    "valorAcumuladoProximoConcurso": 34813673.91,
-    "valorEstimadoProximoConcurso": 35500000.0,
-    "fonte": "caixa"
+    "fonte": "espelho-guto"
   },
   {
     "loteria": "timemania",
     "concurso": 2478,
     "data": "08/12/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
-    "dezenasOrdemSorteio": [
-      "05",
-      "23",
-      "49",
-      "59",
-      "62",
-      "64",
-      "71"
-    ],
     "dezenas": [
       "05",
       "23",
@@ -101,8 +80,17 @@
       "64",
       "71"
     ],
+    "dezenasOrdemSorteio": [
+      "23",
+      "49",
+      "59",
+      "62",
+      "05",
+      "71",
+      "64"
+    ],
     "trevos": [],
-    "timeCoracao": "MANAUS           /AM",
+    "timeCoracao": "MANAUS /AM",
     "mesSorte": null,
     "premiacoes": [
       {
@@ -142,34 +130,14 @@
         "valorPremio": 8.5
       }
     ],
-    "estadosPremiados": [],
-    "observacao": "",
     "acumulou": true,
-    "proximoConcurso": 2479,
-    "dataProximoConcurso": "10/12/2026",
-    "localGanhadores": [],
-    "valorArrecadado": 4182671.5,
-    "valorAcumuladoConcurso_0_5": 454527.65,
-    "valorAcumuladoConcursoEspecial": 0.0,
-    "valorAcumuladoProximoConcurso": 33627192.83,
-    "valorEstimadoProximoConcurso": 34500000.0,
-    "fonte": "caixa"
+    "fonte": "espelho-guto"
   },
   {
     "loteria": "timemania",
     "concurso": 2477,
     "data": "06/12/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
-    "dezenasOrdemSorteio": [
-      "16",
-      "20",
-      "28",
-      "29",
-      "39",
-      "42",
-      "46"
-    ],
     "dezenas": [
       "16",
       "20",
@@ -179,8 +147,17 @@
       "42",
       "46"
     ],
+    "dezenasOrdemSorteio": [
+      "29",
+      "20",
+      "46",
+      "16",
+      "39",
+      "42",
+      "28"
+    ],
     "trevos": [],
-    "timeCoracao": "CUIABA           /MT",
+    "timeCoracao": "CUIABA /MT",
     "mesSorte": null,
     "premiacoes": [
       {
@@ -220,34 +197,14 @@
         "valorPremio": 8.5
       }
     ],
-    "estadosPremiados": [],
-    "observacao": "",
     "acumulou": true,
-    "proximoConcurso": 2478,
-    "dataProximoConcurso": "08/12/2026",
-    "localGanhadores": [],
-    "valorArrecadado": 3909843.0,
-    "valorAcumuladoConcurso_0_5": 326767.87,
-    "valorAcumuladoConcursoEspecial": 0.0,
-    "valorAcumuladoProximoConcurso": 32988393.93,
-    "valorEstimadoProximoConcurso": 33500000.0,
-    "fonte": "caixa"
+    "fonte": "espelho-guto"
   },
   {
     "loteria": "timemania",
     "concurso": 2476,
     "data": "03/12/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
-    "dezenasOrdemSorteio": [
-      "06",
-      "25",
-      "29",
-      "34",
-      "53",
-      "59",
-      "69"
-    ],
     "dezenas": [
       "06",
       "25",
@@ -257,8 +214,17 @@
       "59",
       "69"
     ],
+    "dezenasOrdemSorteio": [
+      "59",
+      "06",
+      "25",
+      "53",
+      "34",
+      "69",
+      "29"
+    ],
     "trevos": [],
-    "timeCoracao": "AMERICA          /MG",
+    "timeCoracao": "AMERICA /MG",
     "mesSorte": null,
     "premiacoes": [
       {
@@ -298,34 +264,14 @@
         "valorPremio": 8.5
       }
     ],
-    "estadosPremiados": [],
-    "observacao": "",
     "acumulou": true,
-    "proximoConcurso": 2477,
-    "dataProximoConcurso": "06/12/2026",
-    "localGanhadores": [],
-    "valorArrecadado": 3676578.5,
-    "valorAcumuladoConcurso_0_5": 209706.83,
-    "valorAcumuladoConcursoEspecial": 0.0,
-    "valorAcumuladoProximoConcurso": 32403088.75,
-    "valorEstimadoProximoConcurso": 33000000.0,
-    "fonte": "caixa"
+    "fonte": "espelho-guto"
   },
   {
     "loteria": "timemania",
     "concurso": 2475,
     "data": "01/12/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
-    "dezenasOrdemSorteio": [
-      "09",
-      "13",
-      "21",
-      "23",
-      "59",
-      "61",
-      "68"
-    ],
     "dezenas": [
       "09",
       "13",
@@ -335,8 +281,17 @@
       "61",
       "68"
     ],
+    "dezenasOrdemSorteio": [
+      "68",
+      "23",
+      "21",
+      "13",
+      "61",
+      "09",
+      "59"
+    ],
     "trevos": [],
-    "timeCoracao": "VASCO DA GAMA    /RJ",
+    "timeCoracao": "VASCO DA GAMA /RJ",
     "mesSorte": null,
     "premiacoes": [
       {
@@ -376,34 +331,14 @@
         "valorPremio": 8.5
       }
     ],
-    "estadosPremiados": [],
-    "observacao": "",
     "acumulou": true,
-    "proximoConcurso": 2476,
-    "dataProximoConcurso": "03/12/2026",
-    "localGanhadores": [],
-    "valorArrecadado": 3695475.0,
-    "valorAcumuladoConcurso_0_5": 102308.36,
-    "valorAcumuladoConcursoEspecial": 0.0,
-    "valorAcumuladoProximoConcurso": 31866096.44,
-    "valorEstimadoProximoConcurso": 32500000.0,
-    "fonte": "caixa"
+    "fonte": "espelho-guto"
   },
   {
     "loteria": "timemania",
     "concurso": 2474,
     "data": "29/11/2026",
-    "local": "ESPAÇO DA SORTE em SÃO PAULO,  SP",
-    "concursoEspecial": true,
-    "dezenasOrdemSorteio": [
-      "07",
-      "17",
-      "18",
-      "20",
-      "27",
-      "50",
-      "75"
-    ],
+    "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
     "dezenas": [
       "07",
       "17",
@@ -413,8 +348,17 @@
       "50",
       "75"
     ],
+    "dezenasOrdemSorteio": [
+      "50",
+      "20",
+      "17",
+      "18",
+      "75",
+      "27",
+      "07"
+    ],
     "trevos": [],
-    "timeCoracao": "NAUTICO          /PE",
+    "timeCoracao": "NAUTICO /PE",
     "mesSorte": null,
     "premiacoes": [
       {
@@ -454,34 +398,14 @@
         "valorPremio": 8.5
       }
     ],
-    "estadosPremiados": [],
-    "observacao": "",
     "acumulou": true,
-    "proximoConcurso": 2475,
-    "dataProximoConcurso": "01/12/2026",
-    "localGanhadores": [],
-    "valorArrecadado": 3247079.5,
-    "valorAcumuladoConcurso_0_5": 31354554.64,
-    "valorAcumuladoConcursoEspecial": 0.0,
-    "valorAcumuladoProximoConcurso": 31354554.64,
-    "valorEstimadoProximoConcurso": 32000000.0,
-    "fonte": "caixa"
+    "fonte": "espelho-guto"
   },
   {
     "loteria": "timemania",
     "concurso": 2473,
     "data": "26/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
-    "dezenasOrdemSorteio": [
-      "07",
-      "11",
-      "16",
-      "20",
-      "23",
-      "41",
-      "42"
-    ],
     "dezenas": [
       "07",
       "11",
@@ -491,8 +415,17 @@
       "41",
       "42"
     ],
+    "dezenasOrdemSorteio": [
+      "23",
+      "41",
+      "07",
+      "16",
+      "11",
+      "20",
+      "42"
+    ],
     "trevos": [],
-    "timeCoracao": "SAO JOSE         /RS",
+    "timeCoracao": "SAO JOSE /RS",
     "mesSorte": null,
     "premiacoes": [
       {
@@ -532,34 +465,14 @@
         "valorPremio": 8.5
       }
     ],
-    "estadosPremiados": [],
-    "observacao": "",
     "acumulou": true,
-    "proximoConcurso": 2474,
-    "dataProximoConcurso": "29/11/2026",
-    "localGanhadores": [],
-    "valorArrecadado": 3528122.5,
-    "valorAcumuladoConcurso_0_5": 405796.23,
-    "valorAcumuladoConcursoEspecial": 0.0,
-    "valorAcumuladoProximoConcurso": 30367603.05,
-    "valorEstimadoProximoConcurso": 31000000.0,
-    "fonte": "caixa"
+    "fonte": "espelho-guto"
   },
   {
     "loteria": "timemania",
     "concurso": 2472,
     "data": "24/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
-    "dezenasOrdemSorteio": [
-      "19",
-      "44",
-      "46",
-      "55",
-      "65",
-      "67",
-      "79"
-    ],
     "dezenas": [
       "19",
       "44",
@@ -569,8 +482,17 @@
       "67",
       "79"
     ],
+    "dezenasOrdemSorteio": [
+      "67",
+      "79",
+      "55",
+      "19",
+      "65",
+      "44",
+      "46"
+    ],
     "trevos": [],
-    "timeCoracao": "CASCAVEL         /PR",
+    "timeCoracao": "CASCAVEL /PR",
     "mesSorte": null,
     "premiacoes": [
       {
@@ -610,34 +532,14 @@
         "valorPremio": 8.5
       }
     ],
-    "estadosPremiados": [],
-    "observacao": "",
     "acumulou": true,
-    "proximoConcurso": 2473,
-    "dataProximoConcurso": "26/11/2026",
-    "localGanhadores": [],
-    "valorArrecadado": 3413091.5,
-    "valorAcumuladoConcurso_0_5": 300284.61,
-    "valorAcumuladoConcursoEspecial": 0.0,
-    "valorAcumuladoProximoConcurso": 29840044.99,
-    "valorEstimadoProximoConcurso": 30500000.0,
-    "fonte": "caixa"
+    "fonte": "espelho-guto"
   },
   {
     "loteria": "timemania",
     "concurso": 2471,
     "data": "22/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
-    "dezenasOrdemSorteio": [
-      "18",
-      "19",
-      "32",
-      "34",
-      "43",
-      "67",
-      "70"
-    ],
     "dezenas": [
       "18",
       "19",
@@ -647,8 +549,17 @@
       "67",
       "70"
     ],
+    "dezenasOrdemSorteio": [
+      "70",
+      "18",
+      "67",
+      "32",
+      "43",
+      "19",
+      "34"
+    ],
     "trevos": [],
-    "timeCoracao": "SANTOS           /SP",
+    "timeCoracao": "SANTOS /SP",
     "mesSorte": null,
     "premiacoes": [
       {
@@ -688,34 +599,14 @@
         "valorPremio": 8.5
       }
     ],
-    "estadosPremiados": [],
-    "observacao": "",
     "acumulou": true,
-    "proximoConcurso": 2472,
-    "dataProximoConcurso": "24/11/2026",
-    "localGanhadores": [],
-    "valorArrecadado": 3232036.5,
-    "valorAcumuladoConcurso_0_5": 195912.7,
-    "valorAcumuladoConcursoEspecial": 0.0,
-    "valorAcumuladoProximoConcurso": 29318185.46,
-    "valorEstimadoProximoConcurso": 30000000.0,
-    "fonte": "caixa"
+    "fonte": "espelho-guto"
   },
   {
     "loteria": "timemania",
     "concurso": 2470,
     "data": "19/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
-    "dezenasOrdemSorteio": [
-      "03",
-      "04",
-      "06",
-      "22",
-      "51",
-      "71",
-      "79"
-    ],
     "dezenas": [
       "03",
       "04",
@@ -725,8 +616,17 @@
       "71",
       "79"
     ],
+    "dezenasOrdemSorteio": [
+      "22",
+      "71",
+      "79",
+      "06",
+      "51",
+      "04",
+      "03"
+    ],
     "trevos": [],
-    "timeCoracao": "CUIABA           /MT",
+    "timeCoracao": "CUIABA /MT",
     "mesSorte": null,
     "premiacoes": [
       {
@@ -766,17 +666,7 @@
         "valorPremio": 8.5
       }
     ],
-    "estadosPremiados": [],
-    "observacao": "",
     "acumulou": true,
-    "proximoConcurso": 2471,
-    "dataProximoConcurso": "22/11/2026",
-    "localGanhadores": [],
-    "valorArrecadado": 3599673.0,
-    "valorAcumuladoConcurso_0_5": 106812.06,
-    "valorAcumuladoConcursoEspecial": 0.0,
-    "valorAcumuladoProximoConcurso": 28872682.28,
-    "valorEstimadoProximoConcurso": 29600000.0,
-    "fonte": "caixa"
+    "fonte": "espelho-guto"
   }
 ]
