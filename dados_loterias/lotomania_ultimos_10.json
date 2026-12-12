@@ -1,10 +1,121 @@
 [
   {
     "loteria": "lotomania",
+    "concurso": 3010,
+    "data": "11/12/2026",
+    "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
+    "concursoEspecial": true,
+    "dezenasOrdemSorteio": [
+      "06",
+      "08",
+      "10",
+      "11",
+      "12",
+      "14",
+      "20",
+      "26",
+      "28",
+      "37",
+      "51",
+      "54",
+      "56",
+      "57",
+      "68",
+      "74",
+      "84",
+      "85",
+      "91",
+      "99"
+    ],
+    "dezenas": [
+      "06",
+      "08",
+      "10",
+      "11",
+      "12",
+      "14",
+      "20",
+      "26",
+      "28",
+      "37",
+      "51",
+      "54",
+      "56",
+      "57",
+      "68",
+      "74",
+      "84",
+      "85",
+      "91",
+      "99"
+    ],
+    "trevos": [],
+    "timeCoracao": null,
+    "mesSorte": null,
+    "premiacoes": [
+      {
+        "descricao": "20 acertos",
+        "faixa": 1,
+        "ganhadores": 0,
+        "valorPremio": 0.0
+      },
+      {
+        "descricao": "19 acertos",
+        "faixa": 2,
+        "ganhadores": 3,
+        "valorPremio": 70001.1
+      },
+      {
+        "descricao": "18 acertos",
+        "faixa": 3,
+        "ganhadores": 66,
+        "valorPremio": 1988.67
+      },
+      {
+        "descricao": "17 acertos",
+        "faixa": 4,
+        "ganhadores": 476,
+        "valorPremio": 275.73
+      },
+      {
+        "descricao": "16 acertos",
+        "faixa": 5,
+        "ganhadores": 3044,
+        "valorPremio": 43.11
+      },
+      {
+        "descricao": "15 acertos",
+        "faixa": 6,
+        "ganhadores": 12731,
+        "valorPremio": 10.3
+      },
+      {
+        "descricao": "0 acertos",
+        "faixa": 7,
+        "ganhadores": 0,
+        "valorPremio": 0.0
+      }
+    ],
+    "estadosPremiados": [],
+    "observacao": "",
+    "acumulou": true,
+    "proximoConcurso": 3011,
+    "dataProximoConcurso": "14/12/2026",
+    "localGanhadores": [],
+    "valorArrecadado": 4281867.0,
+    "valorAcumuladoConcurso_0_5": 0.0,
+    "valorAcumuladoConcursoEspecial": 0.0,
+    "valorAcumuladoProximoConcurso": 2546648.26,
+    "valorEstimadoProximoConcurso": 3200000.0,
+    "fonte": "caixa"
+  },
+  {
+    "loteria": "lotomania",
     "concurso": 3009,
     "data": "09/12/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "dezenas": [
+    "concursoEspecial": true,
+    "dezenasOrdemSorteio": [
       "00",
       "02",
       "11",
@@ -26,27 +137,27 @@
       "89",
       "96"
     ],
-    "dezenasOrdemSorteio": [
+    "dezenas": [
+      "00",
+      "02",
+      "11",
+      "12",
+      "14",
+      "19",
+      "20",
+      "30",
+      "34",
+      "38",
+      "50",
+      "56",
+      "62",
+      "65",
       "66",
       "68",
-      "00",
-      "19",
-      "12",
-      "72",
-      "02",
-      "96",
-      "50",
-      "38",
-      "30",
-      "62",
-      "14",
       "70",
-      "65",
-      "20",
-      "11",
+      "72",
       "89",
-      "56",
-      "34"
+      "96"
     ],
     "trevos": [],
     "timeCoracao": null,
@@ -95,15 +206,26 @@
         "valorPremio": 0.0
       }
     ],
+    "estadosPremiados": [],
+    "observacao": "",
     "acumulou": true,
-    "fonte": "espelho-guto"
+    "proximoConcurso": 3010,
+    "dataProximoConcurso": "11/12/2026",
+    "localGanhadores": [],
+    "valorArrecadado": 3845025.0,
+    "valorAcumuladoConcurso_0_5": 0.0,
+    "valorAcumuladoConcursoEspecial": 0.0,
+    "valorAcumuladoProximoConcurso": 1851012.27,
+    "valorEstimadoProximoConcurso": 2500000.0,
+    "fonte": "caixa"
   },
   {
     "loteria": "lotomania",
     "concurso": 3008,
     "data": "07/12/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "dezenas": [
+    "concursoEspecial": true,
+    "dezenasOrdemSorteio": [
       "04",
       "07",
       "09",
@@ -125,27 +247,27 @@
       "96",
       "99"
     ],
-    "dezenasOrdemSorteio": [
-      "86",
-      "53",
-      "61",
-      "64",
-      "96",
-      "99",
-      "68",
-      "18",
-      "95",
-      "09",
-      "34",
-      "32",
-      "07",
-      "39",
-      "60",
-      "37",
-      "79",
+    "dezenas": [
       "04",
+      "07",
+      "09",
+      "18",
+      "32",
+      "34",
+      "37",
+      "39",
+      "53",
+      "60",
+      "61",
       "62",
-      "69"
+      "64",
+      "68",
+      "69",
+      "79",
+      "86",
+      "95",
+      "96",
+      "99"
     ],
     "trevos": [],
     "timeCoracao": null,
@@ -194,15 +316,26 @@
         "valorPremio": 0.0
       }
     ],
+    "estadosPremiados": [],
+    "observacao": "",
     "acumulou": true,
-    "fonte": "espelho-guto"
+    "proximoConcurso": 3009,
+    "dataProximoConcurso": "09/12/2026",
+    "localGanhadores": [],
+    "valorArrecadado": 4004835.0,
+    "valorAcumuladoConcurso_0_5": 0.0,
+    "valorAcumuladoConcursoEspecial": 0.0,
+    "valorAcumuladoProximoConcurso": 1226346.05,
+    "valorEstimadoProximoConcurso": 1800000.0,
+    "fonte": "caixa"
   },
   {
     "loteria": "lotomania",
     "concurso": 3007,
     "data": "04/12/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "dezenas": [
+    "concursoEspecial": true,
+    "dezenasOrdemSorteio": [
       "02",
       "07",
       "10",
@@ -224,27 +357,27 @@
       "95",
       "99"
     ],
-    "dezenasOrdemSorteio": [
-      "78",
-      "61",
+    "dezenas": [
+      "02",
+      "07",
       "10",
-      "95",
       "12",
       "16",
-      "58",
+      "22",
+      "29",
+      "38",
       "40",
       "54",
-      "80",
-      "93",
-      "07",
-      "22",
-      "90",
-      "99",
-      "02",
+      "58",
+      "61",
       "67",
+      "78",
+      "80",
       "88",
-      "38",
-      "29"
+      "90",
+      "93",
+      "95",
+      "99"
     ],
     "trevos": [],
     "timeCoracao": null,
@@ -293,15 +426,26 @@
         "valorPremio": 0.0
       }
     ],
+    "estadosPremiados": [],
+    "observacao": "",
     "acumulou": true,
-    "fonte": "espelho-guto"
+    "proximoConcurso": 3008,
+    "dataProximoConcurso": "07/12/2026",
+    "localGanhadores": [],
+    "valorArrecadado": 3543726.0,
+    "valorAcumuladoConcurso_0_5": 0.0,
+    "valorAcumuladoConcursoEspecial": 0.0,
+    "valorAcumuladoProximoConcurso": 575716.93,
+    "valorEstimadoProximoConcurso": 1100000.0,
+    "fonte": "caixa"
   },
   {
     "loteria": "lotomania",
     "concurso": 3006,
     "data": "02/12/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "dezenas": [
+    "concursoEspecial": true,
+    "dezenasOrdemSorteio": [
       "01",
       "02",
       "07",
@@ -323,27 +467,27 @@
       "91",
       "97"
     ],
-    "dezenasOrdemSorteio": [
-      "84",
-      "65",
-      "20",
-      "62",
-      "83",
-      "50",
-      "81",
-      "97",
-      "14",
-      "86",
-      "21",
-      "13",
-      "38",
-      "91",
-      "07",
-      "28",
-      "02",
-      "59",
+    "dezenas": [
       "01",
-      "12"
+      "02",
+      "07",
+      "12",
+      "13",
+      "14",
+      "20",
+      "21",
+      "28",
+      "38",
+      "50",
+      "59",
+      "62",
+      "65",
+      "81",
+      "83",
+      "84",
+      "86",
+      "91",
+      "97"
     ],
     "trevos": [],
     "timeCoracao": null,
@@ -392,15 +536,43 @@
         "valorPremio": 131459.54
       }
     ],
+    "estadosPremiados": [],
+    "observacao": "",
     "acumulou": false,
-    "fonte": "espelho-guto"
+    "proximoConcurso": 3007,
+    "dataProximoConcurso": "04/12/2026",
+    "localGanhadores": [
+      {
+        "ganhadores": 1,
+        "municipio": "SAO PAULO",
+        "nomeFatansiaUL": "",
+        "serie": "",
+        "posicao": 1,
+        "uf": "SP"
+      },
+      {
+        "ganhadores": 1,
+        "municipio": "SAO PAULO",
+        "nomeFatansiaUL": "",
+        "serie": "",
+        "posicao": 2,
+        "uf": "SP"
+      }
+    ],
+    "valorArrecadado": 5360793.0,
+    "valorAcumuladoConcurso_0_5": 0.0,
+    "valorAcumuladoConcursoEspecial": 0.0,
+    "valorAcumuladoProximoConcurso": 0.0,
+    "valorEstimadoProximoConcurso": 500000.0,
+    "fonte": "caixa"
   },
   {
     "loteria": "lotomania",
     "concurso": 3005,
     "data": "30/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "dezenas": [
+    "concursoEspecial": true,
+    "dezenasOrdemSorteio": [
       "05",
       "08",
       "15",
@@ -422,27 +594,27 @@
       "93",
       "96"
     ],
-    "dezenasOrdemSorteio": [
-      "15",
-      "45",
-      "75",
-      "92",
-      "96",
-      "16",
-      "46",
+    "dezenas": [
       "05",
-      "19",
-      "80",
-      "52",
-      "30",
-      "57",
-      "84",
-      "74",
-      "34",
-      "93",
       "08",
+      "15",
+      "16",
+      "19",
+      "30",
+      "34",
+      "45",
+      "46",
+      "52",
+      "57",
+      "58",
+      "74",
+      "75",
+      "80",
+      "84",
       "85",
-      "58"
+      "92",
+      "93",
+      "96"
     ],
     "trevos": [],
     "timeCoracao": null,
@@ -491,15 +663,26 @@
         "valorPremio": 0.0
       }
     ],
+    "estadosPremiados": [],
+    "observacao": "",
     "acumulou": true,
-    "fonte": "espelho-guto"
+    "proximoConcurso": 3006,
+    "dataProximoConcurso": "02/12/2026",
+    "localGanhadores": [],
+    "valorArrecadado": 5155566.0,
+    "valorAcumuladoConcurso_0_5": 0.0,
+    "valorAcumuladoConcursoEspecial": 0.0,
+    "valorAcumuladoProximoConcurso": 4310094.8,
+    "valorEstimadoProximoConcurso": 5000000.0,
+    "fonte": "caixa"
   },
   {
     "loteria": "lotomania",
     "concurso": 3004,
     "data": "27/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "dezenas": [
+    "concursoEspecial": true,
+    "dezenasOrdemSorteio": [
       "10",
       "17",
       "18",
@@ -521,27 +704,27 @@
       "87",
       "94"
     ],
-    "dezenasOrdemSorteio": [
-      "32",
-      "35",
-      "60",
+    "dezenas": [
+      "10",
+      "17",
+      "18",
       "28",
+      "32",
+      "34",
+      "35",
+      "43",
       "46",
+      "51",
+      "54",
+      "58",
+      "60",
+      "61",
+      "65",
+      "77",
       "79",
       "82",
-      "77",
-      "58",
       "87",
-      "94",
-      "43",
-      "34",
-      "10",
-      "54",
-      "18",
-      "65",
-      "61",
-      "17",
-      "51"
+      "94"
     ],
     "trevos": [],
     "timeCoracao": null,
@@ -590,15 +773,26 @@
         "valorPremio": 0.0
       }
     ],
+    "estadosPremiados": [],
+    "observacao": "",
     "acumulou": true,
-    "fonte": "espelho-guto"
+    "proximoConcurso": 3005,
+    "dataProximoConcurso": "30/11/2026",
+    "localGanhadores": [],
+    "valorArrecadado": 4582782.0,
+    "valorAcumuladoConcurso_0_5": 0.0,
+    "valorAcumuladoConcursoEspecial": 0.0,
+    "valorAcumuladoProximoConcurso": 3472516.89,
+    "valorEstimadoProximoConcurso": 4200000.0,
+    "fonte": "caixa"
   },
   {
     "loteria": "lotomania",
     "concurso": 3003,
     "data": "25/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "dezenas": [
+    "concursoEspecial": true,
+    "dezenasOrdemSorteio": [
       "15",
       "16",
       "20",
@@ -620,27 +814,27 @@
       "92",
       "98"
     ],
-    "dezenasOrdemSorteio": [
-      "64",
-      "36",
-      "67",
-      "92",
+    "dezenas": [
+      "15",
       "16",
       "20",
       "21",
-      "72",
-      "51",
-      "15",
-      "98",
-      "35",
-      "79",
-      "68",
-      "56",
-      "66",
-      "58",
-      "90",
       "28",
-      "71"
+      "35",
+      "36",
+      "51",
+      "56",
+      "58",
+      "64",
+      "66",
+      "67",
+      "68",
+      "71",
+      "72",
+      "79",
+      "90",
+      "92",
+      "98"
     ],
     "trevos": [],
     "timeCoracao": null,
@@ -689,15 +883,26 @@
         "valorPremio": 0.0
       }
     ],
+    "estadosPremiados": [],
+    "observacao": "",
     "acumulou": true,
-    "fonte": "espelho-guto"
+    "proximoConcurso": 3004,
+    "dataProximoConcurso": "27/11/2026",
+    "localGanhadores": [],
+    "valorArrecadado": 4214913.0,
+    "valorAcumuladoConcurso_0_5": 0.0,
+    "valorAcumuladoConcursoEspecial": 0.0,
+    "valorAcumuladoProximoConcurso": 2727993.99,
+    "valorEstimadoProximoConcurso": 3400000.0,
+    "fonte": "caixa"
   },
   {
     "loteria": "lotomania",
     "concurso": 3002,
     "data": "23/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "dezenas": [
+    "concursoEspecial": true,
+    "dezenasOrdemSorteio": [
       "22",
       "23",
       "28",
@@ -719,27 +924,27 @@
       "93",
       "98"
     ],
-    "dezenasOrdemSorteio": [
-      "83",
-      "48",
-      "77",
-      "58",
-      "23",
+    "dezenas": [
       "22",
-      "41",
-      "98",
-      "44",
-      "74",
-      "35",
-      "62",
-      "91",
-      "34",
-      "93",
+      "23",
       "28",
+      "34",
+      "35",
       "37",
-      "73",
+      "41",
+      "44",
+      "48",
       "49",
-      "85"
+      "58",
+      "62",
+      "73",
+      "74",
+      "77",
+      "83",
+      "85",
+      "91",
+      "93",
+      "98"
     ],
     "trevos": [],
     "timeCoracao": null,
@@ -788,15 +993,26 @@
         "valorPremio": 0.0
       }
     ],
+    "estadosPremiados": [],
+    "observacao": "",
     "acumulou": true,
-    "fonte": "espelho-guto"
+    "proximoConcurso": 3003,
+    "dataProximoConcurso": "25/11/2026",
+    "localGanhadores": [],
+    "valorArrecadado": 4804041.0,
+    "valorAcumuladoConcurso_0_5": 0.0,
+    "valorAcumuladoConcursoEspecial": 0.0,
+    "valorAcumuladoProximoConcurso": 2043235.41,
+    "valorEstimadoProximoConcurso": 2800000.0,
+    "fonte": "caixa"
   },
   {
     "loteria": "lotomania",
     "concurso": 3001,
     "data": "18/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "dezenas": [
+    "concursoEspecial": true,
+    "dezenasOrdemSorteio": [
       "04",
       "06",
       "12",
@@ -818,27 +1034,27 @@
       "97",
       "98"
     ],
-    "dezenasOrdemSorteio": [
-      "45",
+    "dezenas": [
+      "04",
+      "06",
+      "12",
+      "14",
+      "25",
       "44",
+      "45",
+      "49",
+      "51",
+      "54",
       "56",
-      "97",
+      "66",
+      "69",
+      "72",
+      "73",
       "79",
       "89",
-      "06",
-      "98",
-      "69",
-      "14",
-      "66",
-      "12",
-      "25",
-      "04",
-      "54",
       "94",
-      "51",
-      "73",
-      "49",
-      "72"
+      "97",
+      "98"
     ],
     "trevos": [],
     "timeCoracao": null,
@@ -887,106 +1103,17 @@
         "valorPremio": 0.0
       }
     ],
+    "estadosPremiados": [],
+    "observacao": "",
     "acumulou": true,
-    "fonte": "espelho-guto"
-  },
-  {
-    "loteria": "lotomania",
-    "concurso": 3000,
-    "data": "16/11/2026",
-    "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "dezenas": [
-      "00",
-      "05",
-      "07",
-      "11",
-      "19",
-      "21",
-      "24",
-      "36",
-      "37",
-      "38",
-      "46",
-      "48",
-      "59",
-      "69",
-      "74",
-      "75",
-      "81",
-      "92",
-      "95",
-      "99"
-    ],
-    "dezenasOrdemSorteio": [
-      "74",
-      "46",
-      "05",
-      "92",
-      "11",
-      "36",
-      "69",
-      "37",
-      "81",
-      "48",
-      "75",
-      "21",
-      "38",
-      "99",
-      "95",
-      "24",
-      "07",
-      "19",
-      "00",
-      "59"
-    ],
-    "trevos": [],
-    "timeCoracao": null,
-    "mesSorte": null,
-    "premiacoes": [
-      {
-        "descricao": "20 acertos",
-        "faixa": 1,
-        "ganhadores": 0,
-        "valorPremio": 0.0
-      },
-      {
-        "descricao": "19 acertos",
-        "faixa": 2,
-        "ganhadores": 5,
-        "valorPremio": 32997.24
-      },
-      {
-        "descricao": "18 acertos",
-        "faixa": 3,
-        "ganhadores": 32,
-        "valorPremio": 3222.39
-      },
-      {
-        "descricao": "17 acertos",
-        "faixa": 4,
-        "ganhadores": 324,
-        "valorPremio": 318.26
-      },
-      {
-        "descricao": "16 acertos",
-        "faixa": 5,
-        "ganhadores": 2177,
-        "valorPremio": 47.36
-      },
-      {
-        "descricao": "15 acertos",
-        "faixa": 6,
-        "ganhadores": 8993,
-        "valorPremio": 11.46
-      },
-      {
-        "descricao": "0 acertos",
-        "faixa": 7,
-        "ganhadores": 0,
-        "valorPremio": 0.0
-      }
-    ],
-    "acumulou": true,
-    "fonte": "espelho-guto"
+    "proximoConcurso": 3002,
+    "dataProximoConcurso": "23/11/2026",
+    "localGanhadores": [],
+    "valorArrecadado": 3566106.0,
+    "valorAcumuladoConcurso_0_5": 0.0,
+    "valorAcumuladoConcursoEspecial": 0.0,
+    "valorAcumuladoProximoConcurso": 1262766.56,
+    "valorEstimadoProximoConcurso": 2000000.0,
+    "fonte": "caixa"
   }
 ]
