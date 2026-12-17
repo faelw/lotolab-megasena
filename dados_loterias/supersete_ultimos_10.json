@@ -1,6 +1,67 @@
 [
   {
     "loteria": "supersete",
+    "concurso": 935,
+    "data": "16/12/2026",
+    "local": "Espaço da Sorte em SAO PAULO, SP",
+    "dezenas": [
+      "06",
+      "08",
+      "01",
+      "00",
+      "01",
+      "09",
+      "08"
+    ],
+    "dezenasOrdemSorteio": [
+      "06",
+      "08",
+      "01",
+      "00",
+      "01",
+      "09",
+      "08"
+    ],
+    "trevos": [],
+    "timeCoracao": null,
+    "mesSorte": null,
+    "premiacoes": [
+      {
+        "descricao": "7 acertos",
+        "faixa": 1,
+        "ganhadores": 0,
+        "valorPremio": 0.0
+      },
+      {
+        "descricao": "6 acertos",
+        "faixa": 2,
+        "ganhadores": 1,
+        "valorPremio": 24137.59
+      },
+      {
+        "descricao": "5 acertos",
+        "faixa": 3,
+        "ganhadores": 36,
+        "valorPremio": 957.84
+      },
+      {
+        "descricao": "4 acertos",
+        "faixa": 4,
+        "ganhadores": 514,
+        "valorPremio": 67.08
+      },
+      {
+        "descricao": "3 acertos",
+        "faixa": 5,
+        "ganhadores": 4593,
+        "valorPremio": 6.0
+      }
+    ],
+    "acumulou": true,
+    "fonte": "espelho-guto"
+  },
+  {
+    "loteria": "supersete",
     "concurso": 934,
     "data": "14/12/2026",
     "local": "Espaço da Sorte em SAO PAULO, SP",
@@ -542,67 +603,6 @@
         "descricao": "3 acertos",
         "faixa": 5,
         "ganhadores": 3399,
-        "valorPremio": 6.0
-      }
-    ],
-    "acumulou": true,
-    "fonte": "espelho-guto"
-  },
-  {
-    "loteria": "supersete",
-    "concurso": 925,
-    "data": "23/11/2026",
-    "local": "Espaço da Sorte em SAO PAULO, SP",
-    "dezenas": [
-      "08",
-      "03",
-      "06",
-      "00",
-      "08",
-      "03",
-      "09"
-    ],
-    "dezenasOrdemSorteio": [
-      "08",
-      "03",
-      "06",
-      "00",
-      "08",
-      "03",
-      "09"
-    ],
-    "trevos": [],
-    "timeCoracao": null,
-    "mesSorte": null,
-    "premiacoes": [
-      {
-        "descricao": "7 acertos",
-        "faixa": 1,
-        "ganhadores": 0,
-        "valorPremio": 0.0
-      },
-      {
-        "descricao": "6 acertos",
-        "faixa": 2,
-        "ganhadores": 1,
-        "valorPremio": 23796.04
-      },
-      {
-        "descricao": "5 acertos",
-        "faixa": 3,
-        "ganhadores": 23,
-        "valorPremio": 1478.01
-      },
-      {
-        "descricao": "4 acertos",
-        "faixa": 4,
-        "ganhadores": 409,
-        "valorPremio": 83.11
-      },
-      {
-        "descricao": "3 acertos",
-        "faixa": 5,
-        "ganhadores": 3889,
         "valorPremio": 6.0
       }
     ],

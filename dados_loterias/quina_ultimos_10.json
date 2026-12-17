@@ -1,23 +1,73 @@
 [
   {
     "loteria": "quina",
+    "concurso": 7188,
+    "data": "16/12/2026",
+    "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
+    "dezenas": [
+      "01",
+      "02",
+      "14",
+      "27",
+      "50"
+    ],
+    "dezenasOrdemSorteio": [
+      "01",
+      "50",
+      "14",
+      "27",
+      "02"
+    ],
+    "trevos": [],
+    "timeCoracao": null,
+    "mesSorte": null,
+    "premiacoes": [
+      {
+        "descricao": "5 acertos",
+        "faixa": 1,
+        "ganhadores": 0,
+        "valorPremio": 0.0
+      },
+      {
+        "descricao": "4 acertos",
+        "faixa": 2,
+        "ganhadores": 74,
+        "valorPremio": 7324.38
+      },
+      {
+        "descricao": "3 acertos",
+        "faixa": 3,
+        "ganhadores": 6101,
+        "valorPremio": 84.6
+      },
+      {
+        "descricao": "2 acertos",
+        "faixa": 4,
+        "ganhadores": 132526,
+        "valorPremio": 3.89
+      }
+    ],
+    "acumulou": true,
+    "fonte": "espelho-guto"
+  },
+  {
+    "loteria": "quina",
     "concurso": 7187,
     "data": "15/12/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
-    "dezenasOrdemSorteio": [
-      "15",
-      "19",
-      "44",
-      "52",
-      "53"
-    ],
     "dezenas": [
       "15",
       "19",
       "44",
       "52",
       "53"
+    ],
+    "dezenasOrdemSorteio": [
+      "15",
+      "44",
+      "53",
+      "19",
+      "52"
     ],
     "trevos": [],
     "timeCoracao": null,
@@ -48,18 +98,8 @@
         "valorPremio": 3.64
       }
     ],
-    "estadosPremiados": [],
-    "observacao": "",
     "acumulou": true,
-    "proximoConcurso": 7188,
-    "dataProximoConcurso": "16/12/2026",
-    "localGanhadores": [],
-    "valorArrecadado": 11514003.0,
-    "valorAcumuladoConcurso_0_5": 1499638.22,
-    "valorAcumuladoConcursoEspecial": 5328634.41,
-    "valorAcumuladoProximoConcurso": 16262475.5,
-    "valorEstimadoProximoConcurso": 17500000.0,
-    "fonte": "caixa"
+    "fonte": "espelho-guto"
   },
   {
     "loteria": "quina",
@@ -464,57 +504,6 @@
         "faixa": 4,
         "ganhadores": 86649,
         "valorPremio": 4.33
-      }
-    ],
-    "acumulou": true,
-    "fonte": "espelho-guto"
-  },
-  {
-    "loteria": "quina",
-    "concurso": 7178,
-    "data": "04/12/2026",
-    "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "dezenas": [
-      "20",
-      "23",
-      "26",
-      "48",
-      "79"
-    ],
-    "dezenasOrdemSorteio": [
-      "20",
-      "23",
-      "48",
-      "26",
-      "79"
-    ],
-    "trevos": [],
-    "timeCoracao": null,
-    "mesSorte": null,
-    "premiacoes": [
-      {
-        "descricao": "5 acertos",
-        "faixa": 1,
-        "ganhadores": 0,
-        "valorPremio": 0.0
-      },
-      {
-        "descricao": "4 acertos",
-        "faixa": 2,
-        "ganhadores": 31,
-        "valorPremio": 10808.91
-      },
-      {
-        "descricao": "3 acertos",
-        "faixa": 3,
-        "ganhadores": 2740,
-        "valorPremio": 116.46
-      },
-      {
-        "descricao": "2 acertos",
-        "faixa": 4,
-        "ganhadores": 69400,
-        "valorPremio": 4.59
       }
     ],
     "acumulou": true,

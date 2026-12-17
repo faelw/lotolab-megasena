@@ -4,15 +4,6 @@
     "concurso": 3099,
     "data": "15/12/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
-    "dezenasOrdemSorteio": [
-      "28",
-      "30",
-      "33",
-      "43",
-      "51",
-      "57"
-    ],
     "dezenas": [
       "28",
       "30",
@@ -20,6 +11,14 @@
       "43",
       "51",
       "57"
+    ],
+    "dezenasOrdemSorteio": [
+      "28",
+      "33",
+      "43",
+      "57",
+      "51",
+      "30"
     ],
     "trevos": [],
     "timeCoracao": null,
@@ -44,27 +43,8 @@
         "valorPremio": 795.2
       }
     ],
-    "estadosPremiados": [],
-    "observacao": "",
     "acumulou": false,
-    "proximoConcurso": 3100,
-    "dataProximoConcurso": "01/01/2027",
-    "localGanhadores": [
-      {
-        "ganhadores": 1,
-        "municipio": "CAMPO GRANDE",
-        "nomeFatansiaUL": "",
-        "serie": "",
-        "posicao": 1,
-        "uf": "MS"
-      }
-    ],
-    "valorArrecadado": 35925480.0,
-    "valorAcumuladoConcurso_0_5": 198928671.22,
-    "valorAcumuladoConcursoEspecial": 198928671.22,
-    "valorAcumuladoProximoConcurso": 198928671.22,
-    "valorEstimadoProximoConcurso": 1000000000.0,
-    "fonte": "caixa"
+    "fonte": "espelho-guto"
   },
   {
     "loteria": "megasena",

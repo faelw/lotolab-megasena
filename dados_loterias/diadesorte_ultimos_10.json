@@ -1,11 +1,71 @@
 [
   {
     "loteria": "diadesorte",
+    "concurso": 1374,
+    "data": "16/12/2026",
+    "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
+    "dezenas": [
+      "06",
+      "07",
+      "15",
+      "18",
+      "25",
+      "28",
+      "29"
+    ],
+    "dezenasOrdemSorteio": [
+      "18",
+      "29",
+      "25",
+      "07",
+      "06",
+      "15",
+      "28"
+    ],
+    "trevos": [],
+    "timeCoracao": null,
+    "mesSorte": "Janeiro",
+    "premiacoes": [
+      {
+        "descricao": "7 acertos",
+        "faixa": 1,
+        "ganhadores": 0,
+        "valorPremio": 0.0
+      },
+      {
+        "descricao": "6 acertos",
+        "faixa": 2,
+        "ganhadores": 16,
+        "valorPremio": 3197.29
+      },
+      {
+        "descricao": "5 acertos",
+        "faixa": 3,
+        "ganhadores": 705,
+        "valorPremio": 25.0
+      },
+      {
+        "descricao": "4 acertos",
+        "faixa": 4,
+        "ganhadores": 9610,
+        "valorPremio": 5.0
+      },
+      {
+        "descricao": "Mês da Sorte",
+        "faixa": 5,
+        "ganhadores": 25083,
+        "valorPremio": 2.5
+      }
+    ],
+    "acumulou": true,
+    "fonte": "espelho-guto"
+  },
+  {
+    "loteria": "diadesorte",
     "concurso": 1373,
     "data": "15/12/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
-    "dezenasOrdemSorteio": [
+    "dezenas": [
       "03",
       "04",
       "05",
@@ -14,13 +74,13 @@
       "20",
       "24"
     ],
-    "dezenas": [
-      "03",
+    "dezenasOrdemSorteio": [
       "04",
-      "05",
-      "07",
+      "03",
       "19",
       "20",
+      "05",
+      "07",
       "24"
     ],
     "trevos": [],
@@ -58,27 +118,8 @@
         "valorPremio": 2.5
       }
     ],
-    "estadosPremiados": [],
-    "observacao": "",
     "acumulou": false,
-    "proximoConcurso": 1374,
-    "dataProximoConcurso": "16/12/2026",
-    "localGanhadores": [
-      {
-        "ganhadores": 1,
-        "municipio": "CANAL ELETRONICO",
-        "nomeFatansiaUL": "",
-        "serie": "",
-        "posicao": 1,
-        "uf": "--"
-      }
-    ],
-    "valorArrecadado": 2126395.0,
-    "valorAcumuladoConcurso_0_5": 0.0,
-    "valorAcumuladoConcursoEspecial": 0.0,
-    "valorAcumuladoProximoConcurso": 0.0,
-    "valorEstimadoProximoConcurso": 100000.0,
-    "fonte": "caixa"
+    "fonte": "espelho-guto"
   },
   {
     "loteria": "diadesorte",
@@ -562,67 +603,6 @@
         "descricao": "Mês da Sorte",
         "faixa": 5,
         "ganhadores": 90588,
-        "valorPremio": 2.5
-      }
-    ],
-    "acumulou": true,
-    "fonte": "espelho-guto"
-  },
-  {
-    "loteria": "diadesorte",
-    "concurso": 1364,
-    "data": "04/12/2026",
-    "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "dezenas": [
-      "02",
-      "04",
-      "05",
-      "09",
-      "13",
-      "26",
-      "30"
-    ],
-    "dezenasOrdemSorteio": [
-      "30",
-      "04",
-      "02",
-      "26",
-      "09",
-      "05",
-      "13"
-    ],
-    "trevos": [],
-    "timeCoracao": null,
-    "mesSorte": "Dezembro",
-    "premiacoes": [
-      {
-        "descricao": "7 acertos",
-        "faixa": 1,
-        "ganhadores": 0,
-        "valorPremio": 0.0
-      },
-      {
-        "descricao": "6 acertos",
-        "faixa": 2,
-        "ganhadores": 55,
-        "valorPremio": 2002.95
-      },
-      {
-        "descricao": "5 acertos",
-        "faixa": 3,
-        "ganhadores": 2061,
-        "valorPremio": 25.0
-      },
-      {
-        "descricao": "4 acertos",
-        "faixa": 4,
-        "ganhadores": 24971,
-        "valorPremio": 5.0
-      },
-      {
-        "descricao": "Mês da Sorte",
-        "faixa": 5,
-        "ganhadores": 89952,
         "valorPremio": 2.5
       }
     ],

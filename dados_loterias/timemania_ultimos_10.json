@@ -4,16 +4,6 @@
     "concurso": 2481,
     "data": "15/12/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
-    "dezenasOrdemSorteio": [
-      "02",
-      "05",
-      "06",
-      "36",
-      "41",
-      "57",
-      "58"
-    ],
     "dezenas": [
       "02",
       "05",
@@ -23,8 +13,17 @@
       "57",
       "58"
     ],
+    "dezenasOrdemSorteio": [
+      "58",
+      "02",
+      "06",
+      "41",
+      "36",
+      "57",
+      "05"
+    ],
     "trevos": [],
-    "timeCoracao": "NOVA IGUACU      /RJ",
+    "timeCoracao": "NOVA IGUACU /RJ",
     "mesSorte": null,
     "premiacoes": [
       {
@@ -64,27 +63,8 @@
         "valorPremio": 8.5
       }
     ],
-    "estadosPremiados": [],
-    "observacao": "",
     "acumulou": false,
-    "proximoConcurso": 2482,
-    "dataProximoConcurso": "17/12/2026",
-    "localGanhadores": [
-      {
-        "ganhadores": 1,
-        "municipio": "CAMPINA GRANDE",
-        "nomeFatansiaUL": "",
-        "serie": "",
-        "posicao": 1,
-        "uf": "PB"
-      }
-    ],
-    "valorArrecadado": 4116924.0,
-    "valorAcumuladoConcurso_0_5": 230546.64,
-    "valorAcumuladoConcursoEspecial": 0.0,
-    "valorAcumuladoProximoConcurso": 0.0,
-    "valorEstimadoProximoConcurso": 200000.0,
-    "fonte": "caixa"
+    "fonte": "espelho-guto"
   },
   {
     "loteria": "timemania",

@@ -1,6 +1,100 @@
 [
   {
     "loteria": "maismilionaria",
+    "concurso": 416,
+    "data": "16/12/2026",
+    "local": "Espaço da Sorte em SAO PAULO, SP",
+    "dezenas": [
+      "05",
+      "12",
+      "26",
+      "32",
+      "35",
+      "36"
+    ],
+    "dezenasOrdemSorteio": [
+      "32",
+      "12",
+      "36",
+      "35",
+      "05",
+      "26",
+      "01",
+      "04"
+    ],
+    "trevos": [
+      "01",
+      "04"
+    ],
+    "timeCoracao": null,
+    "mesSorte": null,
+    "premiacoes": [
+      {
+        "descricao": "6 acertos + 2 trevos",
+        "faixa": 1,
+        "ganhadores": 0,
+        "valorPremio": 0.0
+      },
+      {
+        "descricao": "6 acertos + 1 ou nenhum trevo",
+        "faixa": 2,
+        "ganhadores": 0,
+        "valorPremio": 0.0
+      },
+      {
+        "descricao": "5 acertos + 2 trevos",
+        "faixa": 3,
+        "ganhadores": 5,
+        "valorPremio": 88370.38
+      },
+      {
+        "descricao": "5 acertos + 1 ou nenhum trevo",
+        "faixa": 4,
+        "ganhadores": 44,
+        "valorPremio": 4463.15
+      },
+      {
+        "descricao": "4 acertos + 2 trevos",
+        "faixa": 5,
+        "ganhadores": 78,
+        "valorPremio": 1888.25
+      },
+      {
+        "descricao": "4 acertos + 1 ou nenhum trevo",
+        "faixa": 6,
+        "ganhadores": 1378,
+        "valorPremio": 152.68
+      },
+      {
+        "descricao": "3 acertos + 2 trevos",
+        "faixa": 7,
+        "ganhadores": 1839,
+        "valorPremio": 50.0
+      },
+      {
+        "descricao": "3 acertos + 1 trevo",
+        "faixa": 8,
+        "ganhadores": 15585,
+        "valorPremio": 24.0
+      },
+      {
+        "descricao": "2 acertos + 2 trevos",
+        "faixa": 9,
+        "ganhadores": 14428,
+        "valorPremio": 12.0
+      },
+      {
+        "descricao": "2 acertos + 1 trevo",
+        "faixa": 10,
+        "ganhadores": 125984,
+        "valorPremio": 6.0
+      }
+    ],
+    "acumulou": true,
+    "fonte": "espelho-guto"
+  },
+  {
+    "loteria": "maismilionaria",
     "concurso": 415,
     "data": "11/12/2026",
     "local": "Espaço da Sorte em SAO PAULO, SP",
@@ -839,100 +933,6 @@
         "descricao": "2 acertos + 1 trevo",
         "faixa": 10,
         "ganhadores": 103541,
-        "valorPremio": 6.0
-      }
-    ],
-    "acumulou": true,
-    "fonte": "espelho-guto"
-  },
-  {
-    "loteria": "maismilionaria",
-    "concurso": 406,
-    "data": "11/11/2026",
-    "local": "Espaço da Sorte em SAO PAULO, SP",
-    "dezenas": [
-      "03",
-      "06",
-      "14",
-      "26",
-      "36",
-      "42"
-    ],
-    "dezenasOrdemSorteio": [
-      "26",
-      "14",
-      "06",
-      "36",
-      "42",
-      "03",
-      "05",
-      "03"
-    ],
-    "trevos": [
-      "03",
-      "05"
-    ],
-    "timeCoracao": null,
-    "mesSorte": null,
-    "premiacoes": [
-      {
-        "descricao": "6 acertos + 2 trevos",
-        "faixa": 1,
-        "ganhadores": 0,
-        "valorPremio": 0.0
-      },
-      {
-        "descricao": "6 acertos + 1 ou nenhum trevo",
-        "faixa": 2,
-        "ganhadores": 0,
-        "valorPremio": 0.0
-      },
-      {
-        "descricao": "5 acertos + 2 trevos",
-        "faixa": 3,
-        "ganhadores": 4,
-        "valorPremio": 114065.83
-      },
-      {
-        "descricao": "5 acertos + 1 ou nenhum trevo",
-        "faixa": 4,
-        "ganhadores": 18,
-        "valorPremio": 11265.76
-      },
-      {
-        "descricao": "4 acertos + 2 trevos",
-        "faixa": 5,
-        "ganhadores": 122,
-        "valorPremio": 1780.88
-      },
-      {
-        "descricao": "4 acertos + 1 ou nenhum trevo",
-        "faixa": 6,
-        "ganhadores": 1790,
-        "valorPremio": 121.37
-      },
-      {
-        "descricao": "3 acertos + 2 trevos",
-        "faixa": 7,
-        "ganhadores": 2504,
-        "valorPremio": 50.0
-      },
-      {
-        "descricao": "3 acertos + 1 trevo",
-        "faixa": 8,
-        "ganhadores": 19019,
-        "valorPremio": 24.0
-      },
-      {
-        "descricao": "2 acertos + 2 trevos",
-        "faixa": 9,
-        "ganhadores": 20670,
-        "valorPremio": 12.0
-      },
-      {
-        "descricao": "2 acertos + 1 trevo",
-        "faixa": 10,
-        "ganhadores": 145058,
         "valorPremio": 6.0
       }
     ],
