@@ -1,6 +1,102 @@
 [
   {
     "loteria": "duplasena",
+    "concurso": 3045,
+    "data": "16/12/2026",
+    "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
+    "concursoEspecial": true,
+    "dezenasOrdemSorteio": [
+      "23",
+      "31",
+      "35",
+      "39",
+      "41",
+      "45"
+    ],
+    "dezenas": [
+      "23",
+      "31",
+      "35",
+      "39",
+      "41",
+      "45"
+    ],
+    "trevos": [],
+    "timeCoracao": null,
+    "mesSorte": null,
+    "premiacoes": [
+      {
+        "descricao": "6 acertos",
+        "faixa": 1,
+        "ganhadores": 0,
+        "valorPremio": 0.0
+      },
+      {
+        "descricao": "5 acertos",
+        "faixa": 2,
+        "ganhadores": 8,
+        "valorPremio": 4635.73
+      },
+      {
+        "descricao": "4 acertos",
+        "faixa": 3,
+        "ganhadores": 330,
+        "valorPremio": 128.43
+      },
+      {
+        "descricao": "3 acertos",
+        "faixa": 4,
+        "ganhadores": 5969,
+        "valorPremio": 3.55
+      },
+      {
+        "descricao": "6 acertos",
+        "faixa": 5,
+        "ganhadores": 0,
+        "valorPremio": 0.0
+      },
+      {
+        "descricao": "5 acertos",
+        "faixa": 6,
+        "ganhadores": 6,
+        "valorPremio": 5562.87
+      },
+      {
+        "descricao": "4 acertos",
+        "faixa": 7,
+        "ganhadores": 326,
+        "valorPremio": 130.01
+      },
+      {
+        "descricao": "3 acertos",
+        "faixa": 8,
+        "ganhadores": 6449,
+        "valorPremio": 3.28
+      }
+    ],
+    "estadosPremiados": [],
+    "observacao": "",
+    "acumulou": true,
+    "proximoConcurso": 3046,
+    "dataProximoConcurso": "18/12/2026",
+    "localGanhadores": [],
+    "valorArrecadado": 1271106.0,
+    "valorAcumuladoConcurso_0_5": 0.0,
+    "valorAcumuladoConcursoEspecial": 12580117.55,
+    "valorAcumuladoProximoConcurso": 355263.42,
+    "valorEstimadoProximoConcurso": 500000.0,
+    "fonte": "caixa",
+    "dezenas2": [
+      "06",
+      "22",
+      "25",
+      "32",
+      "39",
+      "47"
+    ]
+  },
+  {
+    "loteria": "duplasena",
     "concurso": 3044,
     "data": "14/12/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
@@ -685,14 +781,20 @@
     "concurso": 3037,
     "data": "27/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
+    "concursoEspecial": false,
     "dezenasOrdemSorteio": [
+      "28",
+      "27",
       "05",
       "23",
-      "27",
-      "28",
+      "42",
       "33",
-      "42"
+      "33",
+      "32",
+      "20",
+      "41",
+      "23",
+      "06"
     ],
     "dezenas": [
       "05",
@@ -766,7 +868,7 @@
     "valorAcumuladoConcursoEspecial": 10590346.74,
     "valorAcumuladoProximoConcurso": 15802267.92,
     "valorEstimadoProximoConcurso": 16500000.0,
-    "fonte": "caixa",
+    "fonte": "espelho-guto",
     "dezenas2": [
       "06",
       "20",
@@ -870,102 +972,6 @@
       "18",
       "28",
       "49"
-    ]
-  },
-  {
-    "loteria": "duplasena",
-    "concurso": 3035,
-    "data": "23/11/2026",
-    "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
-    "dezenasOrdemSorteio": [
-      "01",
-      "05",
-      "12",
-      "25",
-      "43",
-      "45"
-    ],
-    "dezenas": [
-      "01",
-      "05",
-      "12",
-      "25",
-      "43",
-      "45"
-    ],
-    "trevos": [],
-    "timeCoracao": null,
-    "mesSorte": null,
-    "premiacoes": [
-      {
-        "descricao": "6 acertos",
-        "faixa": 1,
-        "ganhadores": 0,
-        "valorPremio": 0.0
-      },
-      {
-        "descricao": "5 acertos",
-        "faixa": 2,
-        "ganhadores": 25,
-        "valorPremio": 6786.7
-      },
-      {
-        "descricao": "4 acertos",
-        "faixa": 3,
-        "ganhadores": 1831,
-        "valorPremio": 105.9
-      },
-      {
-        "descricao": "3 acertos",
-        "faixa": 4,
-        "ganhadores": 32770,
-        "valorPremio": 2.95
-      },
-      {
-        "descricao": "6 acertos",
-        "faixa": 5,
-        "ganhadores": 0,
-        "valorPremio": 0.0
-      },
-      {
-        "descricao": "5 acertos",
-        "faixa": 6,
-        "ganhadores": 21,
-        "valorPremio": 7271.46
-      },
-      {
-        "descricao": "4 acertos",
-        "faixa": 7,
-        "ganhadores": 1586,
-        "valorPremio": 122.26
-      },
-      {
-        "descricao": "3 acertos",
-        "faixa": 8,
-        "ganhadores": 31521,
-        "valorPremio": 3.07
-      }
-    ],
-    "estadosPremiados": [],
-    "observacao": "",
-    "acumulou": true,
-    "proximoConcurso": 3036,
-    "dataProximoConcurso": "25/11/2026",
-    "localGanhadores": [],
-    "valorArrecadado": 5535102.0,
-    "valorAcumuladoConcurso_0_5": 0.0,
-    "valorAcumuladoConcursoEspecial": 10141907.54,
-    "valorAcumuladoProximoConcurso": 14653142.56,
-    "valorEstimadoProximoConcurso": 15300000.0,
-    "fonte": "caixa",
-    "dezenas2": [
-      "02",
-      "14",
-      "15",
-      "22",
-      "33",
-      "38"
     ]
   }
 ]
