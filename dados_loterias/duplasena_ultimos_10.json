@@ -781,20 +781,14 @@
     "concurso": 3037,
     "data": "27/11/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": false,
+    "concursoEspecial": true,
     "dezenasOrdemSorteio": [
-      "28",
-      "27",
       "05",
       "23",
-      "42",
+      "27",
+      "28",
       "33",
-      "33",
-      "32",
-      "20",
-      "41",
-      "23",
-      "06"
+      "42"
     ],
     "dezenas": [
       "05",
@@ -868,7 +862,7 @@
     "valorAcumuladoConcursoEspecial": 10590346.74,
     "valorAcumuladoProximoConcurso": 15802267.92,
     "valorEstimadoProximoConcurso": 16500000.0,
-    "fonte": "espelho-guto",
+    "fonte": "caixa",
     "dezenas2": [
       "06",
       "20",
