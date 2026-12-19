@@ -1,6 +1,105 @@
 [
   {
     "loteria": "lotomania",
+    "concurso": 3013,
+    "data": "18/12/2026",
+    "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
+    "dezenas": [
+      "04",
+      "06",
+      "18",
+      "19",
+      "20",
+      "21",
+      "23",
+      "30",
+      "32",
+      "36",
+      "42",
+      "44",
+      "47",
+      "55",
+      "62",
+      "70",
+      "76",
+      "78",
+      "84",
+      "90"
+    ],
+    "dezenasOrdemSorteio": [
+      "44",
+      "19",
+      "06",
+      "90",
+      "55",
+      "21",
+      "62",
+      "76",
+      "47",
+      "18",
+      "36",
+      "78",
+      "04",
+      "70",
+      "23",
+      "20",
+      "84",
+      "30",
+      "32",
+      "42"
+    ],
+    "trevos": [],
+    "timeCoracao": null,
+    "mesSorte": null,
+    "premiacoes": [
+      {
+        "descricao": "20 acertos",
+        "faixa": 1,
+        "ganhadores": 0,
+        "valorPremio": 0.0
+      },
+      {
+        "descricao": "19 acertos",
+        "faixa": 2,
+        "ganhadores": 1,
+        "valorPremio": 269684.83
+      },
+      {
+        "descricao": "18 acertos",
+        "faixa": 3,
+        "ganhadores": 82,
+        "valorPremio": 2055.53
+      },
+      {
+        "descricao": "17 acertos",
+        "faixa": 4,
+        "ganhadores": 628,
+        "valorPremio": 268.39
+      },
+      {
+        "descricao": "16 acertos",
+        "faixa": 5,
+        "ganhadores": 3856,
+        "valorPremio": 43.71
+      },
+      {
+        "descricao": "15 acertos",
+        "faixa": 6,
+        "ganhadores": 18084,
+        "valorPremio": 9.32
+      },
+      {
+        "descricao": "0 acertos",
+        "faixa": 7,
+        "ganhadores": 0,
+        "valorPremio": 0.0
+      }
+    ],
+    "acumulou": true,
+    "fonte": "espelho-guto"
+  },
+  {
+    "loteria": "lotomania",
     "concurso": 3012,
     "data": "16/12/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
@@ -879,105 +978,6 @@
         "faixa": 6,
         "ganhadores": 12398,
         "valorPremio": 11.33
-      },
-      {
-        "descricao": "0 acertos",
-        "faixa": 7,
-        "ganhadores": 0,
-        "valorPremio": 0.0
-      }
-    ],
-    "acumulou": true,
-    "fonte": "espelho-guto"
-  },
-  {
-    "loteria": "lotomania",
-    "concurso": 3003,
-    "data": "25/11/2026",
-    "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "dezenas": [
-      "15",
-      "16",
-      "20",
-      "21",
-      "28",
-      "35",
-      "36",
-      "51",
-      "56",
-      "58",
-      "64",
-      "66",
-      "67",
-      "68",
-      "71",
-      "72",
-      "79",
-      "90",
-      "92",
-      "98"
-    ],
-    "dezenasOrdemSorteio": [
-      "64",
-      "36",
-      "67",
-      "92",
-      "16",
-      "20",
-      "21",
-      "72",
-      "51",
-      "15",
-      "98",
-      "35",
-      "79",
-      "68",
-      "56",
-      "66",
-      "58",
-      "90",
-      "28",
-      "71"
-    ],
-    "trevos": [],
-    "timeCoracao": null,
-    "mesSorte": null,
-    "premiacoes": [
-      {
-        "descricao": "20 acertos",
-        "faixa": 1,
-        "ganhadores": 0,
-        "valorPremio": 0.0
-      },
-      {
-        "descricao": "19 acertos",
-        "faixa": 2,
-        "ganhadores": 2,
-        "valorPremio": 103359.79
-      },
-      {
-        "descricao": "18 acertos",
-        "faixa": 3,
-        "ganhadores": 37,
-        "valorPremio": 3491.88
-      },
-      {
-        "descricao": "17 acertos",
-        "faixa": 4,
-        "ganhadores": 367,
-        "valorPremio": 352.04
-      },
-      {
-        "descricao": "16 acertos",
-        "faixa": 5,
-        "ganhadores": 2309,
-        "valorPremio": 55.95
-      },
-      {
-        "descricao": "15 acertos",
-        "faixa": 6,
-        "ganhadores": 10628,
-        "valorPremio": 12.15
       },
       {
         "descricao": "0 acertos",

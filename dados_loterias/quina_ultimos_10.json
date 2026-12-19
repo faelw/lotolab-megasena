@@ -1,6 +1,57 @@
 [
   {
     "loteria": "quina",
+    "concurso": 7190,
+    "data": "18/12/2026",
+    "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
+    "dezenas": [
+      "24",
+      "38",
+      "60",
+      "65",
+      "67"
+    ],
+    "dezenasOrdemSorteio": [
+      "60",
+      "24",
+      "65",
+      "38",
+      "67"
+    ],
+    "trevos": [],
+    "timeCoracao": null,
+    "mesSorte": null,
+    "premiacoes": [
+      {
+        "descricao": "5 acertos",
+        "faixa": 1,
+        "ganhadores": 0,
+        "valorPremio": 0.0
+      },
+      {
+        "descricao": "4 acertos",
+        "faixa": 2,
+        "ganhadores": 21,
+        "valorPremio": 11782.01
+      },
+      {
+        "descricao": "3 acertos",
+        "faixa": 3,
+        "ganhadores": 1621,
+        "valorPremio": 145.36
+      },
+      {
+        "descricao": "2 acertos",
+        "faixa": 4,
+        "ganhadores": 42404,
+        "valorPremio": 5.55
+      }
+    ],
+    "acumulou": true,
+    "fonte": "espelho-guto"
+  },
+  {
+    "loteria": "quina",
     "concurso": 7189,
     "data": "17/12/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
@@ -453,57 +504,6 @@
         "faixa": 4,
         "ganhadores": 68189,
         "valorPremio": 5.35
-      }
-    ],
-    "acumulou": true,
-    "fonte": "espelho-guto"
-  },
-  {
-    "loteria": "quina",
-    "concurso": 7180,
-    "data": "07/12/2026",
-    "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "dezenas": [
-      "15",
-      "23",
-      "29",
-      "30",
-      "74"
-    ],
-    "dezenasOrdemSorteio": [
-      "74",
-      "30",
-      "15",
-      "29",
-      "23"
-    ],
-    "trevos": [],
-    "timeCoracao": null,
-    "mesSorte": null,
-    "premiacoes": [
-      {
-        "descricao": "5 acertos",
-        "faixa": 1,
-        "ganhadores": 0,
-        "valorPremio": 0.0
-      },
-      {
-        "descricao": "4 acertos",
-        "faixa": 2,
-        "ganhadores": 35,
-        "valorPremio": 11538.2
-      },
-      {
-        "descricao": "3 acertos",
-        "faixa": 3,
-        "ganhadores": 3309,
-        "valorPremio": 116.23
-      },
-      {
-        "descricao": "2 acertos",
-        "faixa": 4,
-        "ganhadores": 83341,
-        "valorPremio": 4.61
       }
     ],
     "acumulou": true,
