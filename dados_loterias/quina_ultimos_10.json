@@ -4,20 +4,19 @@
     "concurso": 7191,
     "data": "19/12/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
-    "dezenasOrdemSorteio": [
-      "04",
-      "24",
-      "45",
-      "54",
-      "66"
-    ],
     "dezenas": [
       "04",
       "24",
       "45",
       "54",
       "66"
+    ],
+    "dezenasOrdemSorteio": [
+      "04",
+      "24",
+      "45",
+      "66",
+      "54"
     ],
     "trevos": [],
     "timeCoracao": null,
@@ -48,37 +47,26 @@
         "valorPremio": 4.09
       }
     ],
-    "estadosPremiados": [],
-    "observacao": "",
     "acumulou": true,
-    "proximoConcurso": 7192,
-    "dataProximoConcurso": "21/12/2026",
-    "localGanhadores": [],
-    "valorArrecadado": 7497627.0,
-    "valorAcumuladoConcurso_0_5": 3257550.78,
-    "valorAcumuladoConcursoEspecial": 7086547.05,
-    "valorAcumuladoProximoConcurso": 1342945.99,
-    "valorEstimadoProximoConcurso": 2200000.0,
-    "fonte": "caixa"
+    "fonte": "espelho-guto"
   },
   {
     "loteria": "quina",
     "concurso": 7190,
     "data": "18/12/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
-    "dezenasOrdemSorteio": [
+    "dezenas": [
       "24",
       "38",
       "60",
       "65",
       "67"
     ],
-    "dezenas": [
-      "24",
-      "38",
+    "dezenasOrdemSorteio": [
       "60",
+      "24",
       "65",
+      "38",
       "67"
     ],
     "trevos": [],
@@ -110,38 +98,27 @@
         "valorPremio": 5.55
       }
     ],
-    "estadosPremiados": [],
-    "observacao": "",
     "acumulou": true,
-    "proximoConcurso": 7191,
-    "dataProximoConcurso": "19/12/2026",
-    "localGanhadores": [],
-    "valorArrecadado": 5653554.0,
-    "valorAcumuladoConcurso_0_5": 2929424.64,
-    "valorAcumuladoConcursoEspecial": 6758420.88,
-    "valorAcumuladoProximoConcurso": 577318.32,
-    "valorEstimadoProximoConcurso": 1200000.0,
-    "fonte": "caixa"
+    "fonte": "espelho-guto"
   },
   {
     "loteria": "quina",
     "concurso": 7189,
     "data": "17/12/2026",
-    "local": "ESPAÇO DA SORTE em SÃO PAULO,  SP",
-    "concursoEspecial": true,
-    "dezenasOrdemSorteio": [
-      "21",
-      "33",
-      "38",
-      "64",
-      "75"
-    ],
+    "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
     "dezenas": [
       "21",
       "33",
       "38",
       "64",
       "75"
+    ],
+    "dezenasOrdemSorteio": [
+      "21",
+      "33",
+      "75",
+      "38",
+      "64"
     ],
     "trevos": [],
     "timeCoracao": null,
@@ -172,47 +149,27 @@
         "valorPremio": 4.56
       }
     ],
-    "estadosPremiados": [],
-    "observacao": "",
     "acumulou": false,
-    "proximoConcurso": 7190,
-    "dataProximoConcurso": "18/12/2026",
-    "localGanhadores": [
-      {
-        "ganhadores": 1,
-        "municipio": "CANAL ELETRONICO",
-        "nomeFatansiaUL": "",
-        "serie": "",
-        "posicao": 1,
-        "uf": "--"
-      }
-    ],
-    "valorArrecadado": 14632113.0,
-    "valorAcumuladoConcurso_0_5": 2682002.5,
-    "valorAcumuladoConcursoEspecial": 6510998.73,
-    "valorAcumuladoProximoConcurso": 0.0,
-    "valorEstimadoProximoConcurso": 600000.0,
-    "fonte": "caixa"
+    "fonte": "espelho-guto"
   },
   {
     "loteria": "quina",
     "concurso": 7188,
     "data": "16/12/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
-    "dezenasOrdemSorteio": [
-      "01",
-      "02",
-      "14",
-      "27",
-      "50"
-    ],
     "dezenas": [
       "01",
       "02",
       "14",
       "27",
       "50"
+    ],
+    "dezenasOrdemSorteio": [
+      "01",
+      "50",
+      "14",
+      "27",
+      "02"
     ],
     "trevos": [],
     "timeCoracao": null,
@@ -243,38 +200,27 @@
         "valorPremio": 3.89
       }
     ],
-    "estadosPremiados": [],
-    "observacao": "",
     "acumulou": true,
-    "proximoConcurso": 7189,
-    "dataProximoConcurso": "17/12/2026",
-    "localGanhadores": [],
-    "valorArrecadado": 12384711.0,
-    "valorAcumuladoConcurso_0_5": 2041642.71,
-    "valorAcumuladoConcursoEspecial": 5870638.92,
-    "valorAcumuladoProximoConcurso": 17527152.64,
-    "valorEstimadoProximoConcurso": 19000000.0,
-    "fonte": "caixa"
+    "fonte": "espelho-guto"
   },
   {
     "loteria": "quina",
     "concurso": 7187,
     "data": "15/12/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
-    "dezenasOrdemSorteio": [
-      "15",
-      "19",
-      "44",
-      "52",
-      "53"
-    ],
     "dezenas": [
       "15",
       "19",
       "44",
       "52",
       "53"
+    ],
+    "dezenasOrdemSorteio": [
+      "15",
+      "44",
+      "53",
+      "19",
+      "52"
     ],
     "trevos": [],
     "timeCoracao": null,
@@ -305,37 +251,26 @@
         "valorPremio": 3.64
       }
     ],
-    "estadosPremiados": [],
-    "observacao": "",
     "acumulou": true,
-    "proximoConcurso": 7188,
-    "dataProximoConcurso": "16/12/2026",
-    "localGanhadores": [],
-    "valorArrecadado": 11514003.0,
-    "valorAcumuladoConcurso_0_5": 1499638.22,
-    "valorAcumuladoConcursoEspecial": 5328634.41,
-    "valorAcumuladoProximoConcurso": 16262475.5,
-    "valorEstimadoProximoConcurso": 17500000.0,
-    "fonte": "caixa"
+    "fonte": "espelho-guto"
   },
   {
     "loteria": "quina",
     "concurso": 7186,
     "data": "14/12/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
-    "dezenasOrdemSorteio": [
+    "dezenas": [
       "22",
       "23",
       "39",
       "41",
       "72"
     ],
-    "dezenas": [
-      "22",
-      "23",
+    "dezenasOrdemSorteio": [
       "39",
+      "23",
       "41",
+      "22",
       "72"
     ],
     "trevos": [],
@@ -367,38 +302,27 @@
         "valorPremio": 4.81
       }
     ],
-    "estadosPremiados": [],
-    "observacao": "",
     "acumulou": true,
-    "proximoConcurso": 7187,
-    "dataProximoConcurso": "15/12/2026",
-    "localGanhadores": [],
-    "valorArrecadado": 11072025.0,
-    "valorAcumuladoConcurso_0_5": 995739.4,
-    "valorAcumuladoConcursoEspecial": 4824735.56,
-    "valorAcumuladoProximoConcurso": 15086711.57,
-    "valorEstimadoProximoConcurso": 16300000.0,
-    "fonte": "caixa"
+    "fonte": "espelho-guto"
   },
   {
     "loteria": "quina",
     "concurso": 7185,
     "data": "13/12/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
-    "dezenasOrdemSorteio": [
-      "13",
-      "18",
-      "66",
-      "76",
-      "78"
-    ],
     "dezenas": [
       "13",
       "18",
       "66",
       "76",
       "78"
+    ],
+    "dezenasOrdemSorteio": [
+      "66",
+      "78",
+      "76",
+      "18",
+      "13"
     ],
     "trevos": [],
     "timeCoracao": null,
@@ -429,38 +353,27 @@
         "valorPremio": 4.61
       }
     ],
-    "estadosPremiados": [],
-    "observacao": "",
     "acumulou": true,
-    "proximoConcurso": 7186,
-    "dataProximoConcurso": "14/12/2026",
-    "localGanhadores": [],
-    "valorArrecadado": 11680452.0,
-    "valorAcumuladoConcurso_0_5": 511183.3,
-    "valorAcumuladoConcursoEspecial": 4340179.45,
-    "valorAcumuladoProximoConcurso": 13956080.67,
-    "valorEstimadoProximoConcurso": 15200000.0,
-    "fonte": "caixa"
+    "fonte": "espelho-guto"
   },
   {
     "loteria": "quina",
     "concurso": 7184,
     "data": "11/12/2026",
-    "local": "ESPAÇO DA SORTE em SÃO PAULO,  SP",
-    "concursoEspecial": true,
-    "dezenasOrdemSorteio": [
-      "03",
-      "27",
-      "36",
-      "42",
-      "79"
-    ],
+    "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
     "dezenas": [
       "03",
       "27",
       "36",
       "42",
       "79"
+    ],
+    "dezenasOrdemSorteio": [
+      "03",
+      "36",
+      "79",
+      "27",
+      "42"
     ],
     "trevos": [],
     "timeCoracao": null,
@@ -491,38 +404,27 @@
         "valorPremio": 4.45
       }
     ],
-    "estadosPremiados": [],
-    "observacao": "",
     "acumulou": true,
-    "proximoConcurso": 7185,
-    "dataProximoConcurso": "13/12/2026",
-    "localGanhadores": [],
-    "valorArrecadado": 9728241.0,
-    "valorAcumuladoConcurso_0_5": 12763319.64,
-    "valorAcumuladoConcursoEspecial": 3828996.12,
-    "valorAcumuladoProximoConcurso": 12763319.64,
-    "valorEstimadoProximoConcurso": 14000000.0,
-    "fonte": "caixa"
+    "fonte": "espelho-guto"
   },
   {
     "loteria": "quina",
     "concurso": 7183,
     "data": "10/12/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
-    "dezenasOrdemSorteio": [
-      "24",
-      "35",
-      "40",
-      "50",
-      "71"
-    ],
     "dezenas": [
       "24",
       "35",
       "40",
       "50",
       "71"
+    ],
+    "dezenasOrdemSorteio": [
+      "50",
+      "71",
+      "40",
+      "35",
+      "24"
     ],
     "trevos": [],
     "timeCoracao": null,
@@ -553,38 +455,27 @@
         "valorPremio": 5.87
       }
     ],
-    "estadosPremiados": [],
-    "observacao": "",
     "acumulou": true,
-    "proximoConcurso": 7184,
-    "dataProximoConcurso": "11/12/2026",
-    "localGanhadores": [],
-    "valorArrecadado": 9535689.0,
-    "valorAcumuladoConcurso_0_5": 3187646.01,
-    "valorAcumuladoConcursoEspecial": 3381696.44,
-    "valorAcumuladoProximoConcurso": 8084674.79,
-    "valorEstimadoProximoConcurso": 9200000.0,
-    "fonte": "caixa"
+    "fonte": "espelho-guto"
   },
   {
     "loteria": "quina",
     "concurso": 7182,
     "data": "09/12/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "concursoEspecial": true,
-    "dezenasOrdemSorteio": [
-      "02",
-      "06",
-      "16",
-      "18",
-      "29"
-    ],
     "dezenas": [
       "02",
       "06",
       "16",
       "18",
       "29"
+    ],
+    "dezenasOrdemSorteio": [
+      "06",
+      "02",
+      "29",
+      "16",
+      "18"
     ],
     "trevos": [],
     "timeCoracao": null,
@@ -615,17 +506,7 @@
         "valorPremio": 3.72
       }
     ],
-    "estadosPremiados": [],
-    "observacao": "",
     "acumulou": true,
-    "proximoConcurso": 7183,
-    "dataProximoConcurso": "10/12/2026",
-    "localGanhadores": [],
-    "valorArrecadado": 8904891.0,
-    "valorAcumuladoConcurso_0_5": 2749199.8,
-    "valorAcumuladoConcursoEspecial": 2943250.22,
-    "valorAcumuladoProximoConcurso": 7061633.63,
-    "valorEstimadoProximoConcurso": 8000000.0,
-    "fonte": "caixa"
+    "fonte": "espelho-guto"
   }
 ]
