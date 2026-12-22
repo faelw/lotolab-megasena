@@ -1,6 +1,235 @@
 [
   {
     "loteria": "loteca",
+    "concurso": 1290,
+    "data": "21/12/2026",
+    "local": "",
+    "concursoEspecial": true,
+    "dezenasOrdemSorteio": [],
+    "dezenas": [],
+    "trevos": [],
+    "timeCoracao": null,
+    "mesSorte": null,
+    "premiacoes": [
+      {
+        "descricao": "1º (14 acertos)",
+        "faixa": 1,
+        "ganhadores": 6,
+        "valorPremio": 653566.8
+      },
+      {
+        "descricao": "2º (13 acertos)",
+        "faixa": 2,
+        "ganhadores": 218,
+        "valorPremio": 1344.36
+      }
+    ],
+    "estadosPremiados": [],
+    "observacao": "",
+    "acumulou": false,
+    "proximoConcurso": 1291,
+    "dataProximoConcurso": "26/12/2026",
+    "localGanhadores": [
+      {
+        "ganhadores": 1,
+        "municipio": "CANAL ELETRONICO",
+        "nomeFatansiaUL": "",
+        "serie": "",
+        "posicao": 1,
+        "uf": "--"
+      },
+      {
+        "ganhadores": 1,
+        "municipio": "BELO HORIZONTE",
+        "nomeFatansiaUL": "",
+        "serie": "",
+        "posicao": 1,
+        "uf": "MG"
+      },
+      {
+        "ganhadores": 1,
+        "municipio": "GOVERNADOR VALADARES",
+        "nomeFatansiaUL": "",
+        "serie": "",
+        "posicao": 1,
+        "uf": "MG"
+      },
+      {
+        "ganhadores": 1,
+        "municipio": "SANTA MARIA DO SUACUI",
+        "nomeFatansiaUL": "",
+        "serie": "",
+        "posicao": 1,
+        "uf": "MG"
+      },
+      {
+        "ganhadores": 1,
+        "municipio": "RIO DE JANEIRO",
+        "nomeFatansiaUL": "",
+        "serie": "",
+        "posicao": 1,
+        "uf": "RJ"
+      },
+      {
+        "ganhadores": 1,
+        "municipio": "PARAISO DO TOCANTINS",
+        "nomeFatansiaUL": "",
+        "serie": "",
+        "posicao": 1,
+        "uf": "TO"
+      }
+    ],
+    "valorArrecadado": 5328586.0,
+    "valorAcumuladoConcurso_0_5": 205150.57,
+    "valorAcumuladoConcursoEspecial": 637866.0,
+    "valorAcumuladoProximoConcurso": 0.0,
+    "valorEstimadoProximoConcurso": 600000.0,
+    "fonte": "caixa",
+    "jogos": [
+      {
+        "jogo": 1,
+        "casa": "BARCELONA",
+        "visitante": "REAL SOCIEDAD",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 2,
+        "casa": "ROMA",
+        "visitante": "JUVENTUS",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 3,
+        "casa": "FIORENTINA",
+        "visitante": "BOLOGNA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 4,
+        "casa": "RAYO VALLECANO",
+        "visitante": "MALAGA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 5,
+        "casa": "BRIGHTON",
+        "visitante": "IPSWICH",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 6,
+        "casa": "NOTTINGHAM FOREST",
+        "visitante": "EVERTON",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 7,
+        "casa": "SUNDERLAND",
+        "visitante": "CRYSTAL PALACE",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 8,
+        "casa": "TORINO",
+        "visitante": "CAGLIARI CALCIO",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 9,
+        "casa": "CELTA DE VIGO",
+        "visitante": "ATLETICO MADRID",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 10,
+        "casa": "ARSENAL",
+        "visitante": "MANCHESTER UNITED",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 11,
+        "casa": "GENOA",
+        "visitante": "UDINESE",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 12,
+        "casa": "ATALANTA BERGAMAS",
+        "visitante": "NAPOLI",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 13,
+        "casa": "CHELSEA",
+        "visitante": "ASTON VILLA",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      },
+      {
+        "jogo": 14,
+        "casa": "ATHLETIC BILBAO",
+        "visitante": "REAL BETIS",
+        "placar": [
+          null,
+          null
+        ],
+        "coluna": ""
+      }
+    ]
+  },
+  {
+    "loteria": "loteca",
     "concurso": 1289,
     "data": "14/12/2026",
     "local": "",
@@ -2280,195 +2509,6 @@
         "jogo": 14,
         "casa": "FIORENTINA",
         "visitante": "JUVENTUS",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      }
-    ]
-  },
-  {
-    "loteria": "loteca",
-    "concurso": 1280,
-    "data": "05/11/2026",
-    "local": "",
-    "concursoEspecial": true,
-    "dezenasOrdemSorteio": [],
-    "dezenas": [],
-    "trevos": [],
-    "timeCoracao": null,
-    "mesSorte": null,
-    "premiacoes": [
-      {
-        "descricao": "1º (14 acertos)",
-        "faixa": 1,
-        "ganhadores": 1,
-        "valorPremio": 842308.32
-      },
-      {
-        "descricao": "2º (13 acertos)",
-        "faixa": 2,
-        "ganhadores": 54,
-        "valorPremio": 1661.87
-      }
-    ],
-    "estadosPremiados": [],
-    "observacao": "",
-    "acumulou": false,
-    "proximoConcurso": 1281,
-    "dataProximoConcurso": "08/11/2026",
-    "localGanhadores": [
-      {
-        "ganhadores": 1,
-        "municipio": "BRASILIA",
-        "nomeFatansiaUL": "",
-        "serie": "",
-        "posicao": 1,
-        "uf": "DF"
-      }
-    ],
-    "valorArrecadado": 1631656.0,
-    "valorAcumuladoConcurso_0_5": 62818.76,
-    "valorAcumuladoConcursoEspecial": 1302181.04,
-    "valorAcumuladoProximoConcurso": 0.0,
-    "valorEstimadoProximoConcurso": 500000.0,
-    "fonte": "caixa",
-    "jogos": [
-      {
-        "jogo": 1,
-        "casa": "SAO PAULO",
-        "visitante": "CORINTHIANS",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      },
-      {
-        "jogo": 2,
-        "casa": "ATHLETICO",
-        "visitante": "VASCO DA GAMA",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      },
-      {
-        "jogo": 3,
-        "casa": "FLAMENGO",
-        "visitante": "GREMIO",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      },
-      {
-        "jogo": 4,
-        "casa": "DORTMUND",
-        "visitante": "REAL BETIS",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      },
-      {
-        "jogo": 5,
-        "casa": "LENS",
-        "visitante": "COMO",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      },
-      {
-        "jogo": 6,
-        "casa": "FC PORTO",
-        "visitante": "NAPOLI",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      },
-      {
-        "jogo": 7,
-        "casa": "RB LEIPZIG",
-        "visitante": "MANCHESTER CITY",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      },
-      {
-        "jogo": 8,
-        "casa": "SLAVIA PRAGA/CZE",
-        "visitante": "ARSENAL",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      },
-      {
-        "jogo": 9,
-        "casa": "BOTAFOGO",
-        "visitante": "ATLETICO",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      },
-      {
-        "jogo": 10,
-        "casa": "MILAN",
-        "visitante": "FERENCVÁROS/HUN",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      },
-      {
-        "jogo": 11,
-        "casa": "ANDERLECHT/BEL",
-        "visitante": "RED BULL SALZBURG",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      },
-      {
-        "jogo": 12,
-        "casa": "CRYSTAL PALACE",
-        "visitante": "HOFFENHEIM",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      },
-      {
-        "jogo": 13,
-        "casa": "REAL SOCIEDAD",
-        "visitante": "LYON",
-        "placar": [
-          null,
-          null
-        ],
-        "coluna": ""
-      },
-      {
-        "jogo": 14,
-        "casa": "SPARTA PRAGA/CZE",
-        "visitante": "BOURNEMOUTH",
         "placar": [
           null,
           null
