@@ -1,6 +1,73 @@
 [
   {
     "loteria": "timemania",
+    "concurso": 2484,
+    "data": "22/12/2026",
+    "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
+    "dezenas": [
+      "08",
+      "28",
+      "32",
+      "36",
+      "53",
+      "54",
+      "55"
+    ],
+    "dezenasOrdemSorteio": [
+      "08",
+      "28",
+      "54",
+      "32",
+      "55",
+      "53",
+      "36"
+    ],
+    "trevos": [],
+    "timeCoracao": "BRASIL DE PELOTAS/RS",
+    "mesSorte": null,
+    "premiacoes": [
+      {
+        "descricao": "7 acertos",
+        "faixa": 1,
+        "ganhadores": 0,
+        "valorPremio": 0.0
+      },
+      {
+        "descricao": "6 acertos",
+        "faixa": 2,
+        "ganhadores": 0,
+        "valorPremio": 0.0
+      },
+      {
+        "descricao": "5 acertos",
+        "faixa": 3,
+        "ganhadores": 52,
+        "valorPremio": 1777.43
+      },
+      {
+        "descricao": "4 acertos",
+        "faixa": 4,
+        "ganhadores": 1126,
+        "valorPremio": 10.5
+      },
+      {
+        "descricao": "3 acertos",
+        "faixa": 5,
+        "ganhadores": 10448,
+        "valorPremio": 3.5
+      },
+      {
+        "descricao": "Time do Coração",
+        "faixa": 6,
+        "ganhadores": 2223,
+        "valorPremio": 8.5
+      }
+    ],
+    "acumulou": true,
+    "fonte": "espelho-guto"
+  },
+  {
+    "loteria": "timemania",
     "concurso": 2483,
     "data": "19/12/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
@@ -596,73 +663,6 @@
         "descricao": "Time do Coração",
         "faixa": 6,
         "ganhadores": 25118,
-        "valorPremio": 8.5
-      }
-    ],
-    "acumulou": true,
-    "fonte": "espelho-guto"
-  },
-  {
-    "loteria": "timemania",
-    "concurso": 2474,
-    "data": "29/11/2026",
-    "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "dezenas": [
-      "07",
-      "17",
-      "18",
-      "20",
-      "27",
-      "50",
-      "75"
-    ],
-    "dezenasOrdemSorteio": [
-      "50",
-      "20",
-      "17",
-      "18",
-      "75",
-      "27",
-      "07"
-    ],
-    "trevos": [],
-    "timeCoracao": "NAUTICO /PE",
-    "mesSorte": null,
-    "premiacoes": [
-      {
-        "descricao": "7 acertos",
-        "faixa": 1,
-        "ganhadores": 0,
-        "valorPremio": 0.0
-      },
-      {
-        "descricao": "6 acertos",
-        "faixa": 2,
-        "ganhadores": 6,
-        "valorPremio": 32286.41
-      },
-      {
-        "descricao": "5 acertos",
-        "faixa": 3,
-        "ganhadores": 204,
-        "valorPremio": 1356.57
-      },
-      {
-        "descricao": "4 acertos",
-        "faixa": 4,
-        "ganhadores": 3681,
-        "valorPremio": 10.5
-      },
-      {
-        "descricao": "3 acertos",
-        "faixa": 5,
-        "ganhadores": 33978,
-        "valorPremio": 3.5
-      },
-      {
-        "descricao": "Time do Coração",
-        "faixa": 6,
-        "ganhadores": 9678,
         "valorPremio": 8.5
       }
     ],
