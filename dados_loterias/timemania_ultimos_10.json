@@ -1,6 +1,73 @@
 [
   {
     "loteria": "timemania",
+    "concurso": 2487,
+    "data": "29/12/2026",
+    "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
+    "dezenas": [
+      "05",
+      "09",
+      "16",
+      "38",
+      "43",
+      "49",
+      "51"
+    ],
+    "dezenasOrdemSorteio": [
+      "38",
+      "49",
+      "05",
+      "16",
+      "09",
+      "51",
+      "43"
+    ],
+    "trevos": [],
+    "timeCoracao": "TOMBENSE /MG",
+    "mesSorte": null,
+    "premiacoes": [
+      {
+        "descricao": "7 acertos",
+        "faixa": 1,
+        "ganhadores": 0,
+        "valorPremio": 0.0
+      },
+      {
+        "descricao": "6 acertos",
+        "faixa": 2,
+        "ganhadores": 1,
+        "valorPremio": 76239.8
+      },
+      {
+        "descricao": "5 acertos",
+        "faixa": 3,
+        "ganhadores": 67,
+        "valorPremio": 1625.58
+      },
+      {
+        "descricao": "4 acertos",
+        "faixa": 4,
+        "ganhadores": 1315,
+        "valorPremio": 10.5
+      },
+      {
+        "descricao": "3 acertos",
+        "faixa": 5,
+        "ganhadores": 12762,
+        "valorPremio": 3.5
+      },
+      {
+        "descricao": "Time do Coração",
+        "faixa": 6,
+        "ganhadores": 2288,
+        "valorPremio": 8.5
+      }
+    ],
+    "acumulou": true,
+    "fonte": "espelho-guto"
+  },
+  {
+    "loteria": "timemania",
     "concurso": 2486,
     "data": "27/12/2026",
     "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
@@ -596,73 +663,6 @@
         "descricao": "Time do Coração",
         "faixa": 6,
         "ganhadores": 9387,
-        "valorPremio": 8.5
-      }
-    ],
-    "acumulou": true,
-    "fonte": "espelho-guto"
-  },
-  {
-    "loteria": "timemania",
-    "concurso": 2477,
-    "data": "06/12/2026",
-    "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
-    "dezenas": [
-      "16",
-      "20",
-      "28",
-      "29",
-      "39",
-      "42",
-      "46"
-    ],
-    "dezenasOrdemSorteio": [
-      "29",
-      "20",
-      "46",
-      "16",
-      "39",
-      "42",
-      "28"
-    ],
-    "trevos": [],
-    "timeCoracao": "CUIABA /MT",
-    "mesSorte": null,
-    "premiacoes": [
-      {
-        "descricao": "7 acertos",
-        "faixa": 1,
-        "ganhadores": 0,
-        "valorPremio": 0.0
-      },
-      {
-        "descricao": "6 acertos",
-        "faixa": 2,
-        "ganhadores": 8,
-        "valorPremio": 29265.26
-      },
-      {
-        "descricao": "5 acertos",
-        "faixa": 3,
-        "ganhadores": 171,
-        "valorPremio": 1955.9
-      },
-      {
-        "descricao": "4 acertos",
-        "faixa": 4,
-        "ganhadores": 3800,
-        "valorPremio": 10.5
-      },
-      {
-        "descricao": "3 acertos",
-        "faixa": 5,
-        "ganhadores": 36942,
-        "valorPremio": 3.5
-      },
-      {
-        "descricao": "Time do Coração",
-        "faixa": 6,
-        "ganhadores": 13344,
         "valorPremio": 8.5
       }
     ],
